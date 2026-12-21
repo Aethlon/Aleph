@@ -1,0 +1,41 @@
+/* This-machine card and browser-accessible layout.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* -- This machine ---------------------------------------------------------- */
+
+.haru-remote-page { container-type: inline-size; }
+.haru-remote-page__head {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.haru-remote-page__head h3 { margin: 0 0 6px; font-size: var(--font-xl); font-weight: 600; }
+.haru-remote-page__head p,
+.haru-remote-devices__intro { margin: 0; color: var(--text-muted); font-size: var(--font-xs); line-height: 1.55; }
+.haru-remote-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.haru-remote-devices { min-width: 0; }
+.haru-remote-devices__intro { margin-bottom: 12px; }
+.haru-remote-devices__item { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+
+/* Remote header quick links (Aleph dashboard + remote view). */
+.haru-remote-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.haru-remote-page__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}

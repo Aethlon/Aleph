@@ -1,0 +1,100 @@
+# --- HARU app data (kept in OS appdata, never in the repo) ---
+.haru/
+.nori/
+.kiro/
+.agents/
+.qodo/
+
+# --- Dependencies & Package Managers ---
+node_modules/
+.npm/
+.yarn/
+package-lock.json.log
+yarn-error.log
+
+# --- Rust Build Artifacts ---
+target/
+target_cli/
+target-check/
+**/*.rs.bk
+# Cargo.lock should NOT be ignored for projects/applications
+
+# --- Vite / Frontend Build ---
+dist/
+dist-ssr/
+dist-release/
+# Portable CLI/server binaries from scripts/build-binaries.ps1
+dist-binaries/
+apps/desktop/dist/
+apps/desktop/dist-ade/
+.vite/
+apps/desktop/build-log.txt
+
+# --- Playwright e2e output ---
+apps/desktop/playwright-report/
+apps/desktop/test-results/
+
+# --- IDEs / Editors ---
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Environment & Configuration ---
+.env
+.env.*
+!.env.example
+
+# --- Tauri updater signing material ---
+# The minisign PRIVATE key that signs release artifacts. Losing it means you can
+# never publish another update to users who already run the app; leaking it means
+# anyone can ship them an "update". Never commit, never paste into an issue.
+*.key
+# Default keypair location for the Tauri CLI (`tauri signer generate`).
+.tauri/
+
+# --- OS Specific ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+
+# --- Log files ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Vendored submodule build artifacts ---
+crates/mermaid-rs-renderer/target/
+
+# --- Vanta index stores ---
+# The store belongs under the app-data project hash
+# (`%APPDATA%/com.aethlon.haru/projects/<hash>/vanta.db`), never in a project
+# root. This is here so that if one ever does land in a checkout, it cannot be
+# committed: it is a derived cache, it is machine-specific, and it is tens of
+# megabytes for a large repository.
+vanta.db
+vanta.db-wal
+vanta.db-shm
+
+# --- Reference checkouts ---
+# Local, fresh clones used for reading upstream code. They are never build
+# inputs; keeping them untracked stops a `git add .` from swallowing them.
+/ref/
+
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Tauri build helper (copied next to the exe at build time) ---
+WebView2Loader.dll

@@ -1,0 +1,981 @@
+/* â”€â”€ Conversation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.haw-conversation {
+  /* Wide-window measure, scoped to the conversation subtree only. shell.css
+     defines --haw-column (1040px) on .haru-agent-shell for every surface;
+     redefining it here widens the transcript column, header, composer dock
+     and question stage together (they all read the same token) while the
+     home/scheduled surfaces keep the global measure. Below 1180px the
+     column is simply 100% wide, so narrow windows are unchanged. */
+  --haw-column: 1180px;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.haw-conv-header {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border-bottom: none;
+  background: transparent;
+}
+
+.haw-conv-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--haw-column);
+  margin: 0 auto;
+  /* Same inline gutter as the transcript column and composer dock below, so
+     the three measures share one left edge at every width. The right edge is
+     still owned by background-jobs.css when the workspace pane is closed. */
+  padding: 0 clamp(1.25rem, 2.4vw, 2rem);
+  min-width: 0;
+}
+
+.haw-conv-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.haw-conv-project {
+  flex-shrink: 0;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  color: var(--text-dim);
+}
+
+.haw-conv-breadcrumb-sep {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-size: var(--haw-fs-sm);
+}
+
+.haw-conv-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.haw-conv-title {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.haw-conv-body-row {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.haw-conv-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.haw-conv-chat {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haw-conv-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.haw-conv-column {
+  width: 100%;
+  max-width: var(--haw-column);
+  margin: 0 auto;
+  /* Gutters grow slightly with the window; the <=760px rule in responsive.css
+     still owns the narrow layout. Bottom padding is breathing room above the
+     docked composer, not a second gap: the composer is in flow, so 5rem is
+     enough to lift the last turn clear of it. */
+  padding: 2rem clamp(1.25rem, 2.4vw, 2rem) 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+}
+
+/* The AnimatePresence wrapper is a flex row child, so it has to be a flex
+   container itself - otherwise it stretches full width and the user bubble's
+   `align-self: flex-end` has nothing to align against. */
+/* `content-visibility: auto` lets the engine skip layout, paint and
+   compositing for anything scrolled out of view, which is the dominant cost in
+   a long thread: every message holds rendered markdown, code blocks and an
+   async diff, and all of it was being laid out for a viewport that shows a
+   handful of turns. `contain-intrinsic-size` keeps the scrollbar honest by
+   reserving a plausible height before an item has ever been measured, so the
+   scroll position does not jump as items enter the viewport. */
+.haw-worker-outcome .haru-marker-line-detail {
+  font: inherit;
+  color: var(--text-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.haw-conv-item {
+  display: flex;
+  flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+/* The optimistic tail of a live assistant turn. It is replaced by the durable
+   row once the backend stores the message, so it gets the same typography and
+   only a thin caret to say "still writing". */
+.haw-conv-item-draft .haw-bubble-assistant::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 2px;
+  border-radius: 1px;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: haw-live-caret 1s steps(2, start) infinite;
+}
+
+.haw-conv-item-steer {
+  opacity: 0.7;
+}
+
+/* Tool + changed-file chips under an assistant turn. The backend already
+   records both; showing them turns a wall of prose into a reviewable run. */
+.haw-tool-row,
+.haw-files-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.haw-tool-chip,
+.haw-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+}
+
+button.haw-file-chip {
+  cursor: pointer;
+}
+
+button.haw-file-chip:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-tool-chip[data-status='error'],
+.haw-tool-chip[data-status='failed'] {
+  color: var(--error);
+}
+
+.haw-tool-chip[data-status='running'] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.haw-live-tools {
+  margin-top: 0;
+}
+
+.haw-file-chip[data-action='create'] .haw-file-action {
+  color: var(--success);
+}
+
+.haw-file-chip[data-action='delete'] .haw-file-action {
+  color: var(--error);
+}
+
+.haw-file-action {
+  color: var(--text-faint);
+  text-transform: lowercase;
+}
+
+.haw-conv-queued-tag {
+  align-self: flex-end;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-xs);
+  color: var(--text-dim);
+}
+
+@keyframes haw-live-caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.haw-conv-dock {
+  height: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+}
+
+.haw-bubble {
+  /* The message measure gets the larger reading size; inline Markdown styles
+     resolve these custom properties, so both prose and code inherit it. */
+  --font-md: clamp(16px, calc(var(--font-size-base) * 1.16), 18px);
+  --font-sm: clamp(14px, calc(var(--font-size-base) * 1.05), 16px);
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-md);
+  line-height: 1.72;
+  letter-spacing: -0.004em;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.haw-conv-composer .haw-composer-textarea {
+  /* Two lines of headroom; the shell auto-grows from here. 56px of forced
+     height was dead space under a one-line draft. */
+  min-height: 46px;
+  font-size: calc(var(--font-md) + 0.5px);
+  line-height: 1.6;
+}
+
+/* Tighter input wrap in the docked composer. Scoped past the compact rules in
+   composer.css / composer-branch.css (both lower or later-equal specificity)
+   so the dock stays compact without touching the home composer. */
+.haw-conv-composer .haw-composer-compact .haw-composer-input-wrap {
+  padding: 0.55rem 1rem 0.25rem;
+}
+
+/* Every message owns its rhythm; the Markdown renderer already supplies
+   paragraph/list margins, so the first and last blocks must not add a second
+   gap inside the bubble. */
+.haw-bubble-assistant .markdown-body > :first-child,
+.haw-bubble-user .markdown-body > :first-child {
+  margin-top: 0 !important;
+}
+
+.haw-bubble-assistant .markdown-body > :last-child,
+.haw-bubble-user .markdown-body > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.haw-bubble .markdown-body p {
+  text-wrap: pretty;
+}
+
+/* Wide-window measure split: prose keeps the assistant reading measure
+   (render-markdown.css caps these blocks at --font-assistant-measure; the
+   rule is re-asserted here, scoped to the conversation column, so widening
+   --haw-column above can never stretch paragraphs), while structured blocks
+   that are hard to read narrow - tables, reports, diffs, genui cards - take
+   the full column width. Code blocks are plain block cards with no cap, so
+   they already use the wider measure. */
+.haw-conv-column .haw-bubble-assistant .markdown-body > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  max-width: var(--font-assistant-measure);
+}
+
+.haw-conv-column .haw-bubble-assistant .markdown-body table,
+.haw-conv-column .haw-bubble-assistant .markdown-body .haru-md-table-wrap,
+.haw-conv-column .haw-bubble-assistant .markdown-body .haru-report,
+.haw-conv-column .haw-bubble-assistant .markdown-body .haru-diff,
+.haw-conv-column .haw-bubble-assistant .markdown-body .haru-genui,
+.haw-conv-column .haw-bubble-assistant .markdown-body .haru-lazy-widget {
+  max-width: none;
+}
+
+.haw-conv-column .haw-bubble-assistant .markdown-body .haru-md-table-wrap {
+  width: 100%;
+}
+
+.haw-bubble-user {
+  align-self: flex-end;
+  max-width: min(88%, 65ch);
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--text-main) 6%, transparent);
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+/* A background wake-up is written by the harness, not the user. Keep it on the
+   transcript measure as a quiet notice instead of a right-aligned prompt. */
+.haw-bubble-background {
+  align-self: stretch;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  color: var(--text-muted);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.5;
+}
+
+.haw-background-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haw-background-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.haw-background-label {
+  flex-shrink: 0;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haw-background-detail {
+  overflow: hidden;
+  color: var(--text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-bubble-assistant {
+  align-self: flex-start;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-main);
+}
+
+/* Attachment chips on a sent prompt: same registry chip as the composer, so a
+   reloaded thread shows exactly what was attached. */
+.haw-bubble-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 0.5rem;
+  white-space: normal;
+}
+
+.haw-bubble-attachments .haru-attachment-media {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-input);
+}
+
+/* Reasoning and tool lines belong to the turn, so they sit on the same left
+   edge as the prose they produced. */
+.haw-conv-traces {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 0.5rem;
+}
+
+/* Every tool call in a turn is one line in a shell-like log. */
+.haw-tool-activity-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A collapsed work burst replaces many one-tool bubbles, so it also gives
+   back the thread gap those bubbles used to create. Containment comes from
+   `.haw-conv-item`; only the size estimate changes here. 220px was reserving
+   far more than a folded trace line needs, so the scrollbar ran short until
+   each burst was measured. `auto` keeps the last real height after the first
+   measure, so scroll anchoring is unaffected once a row has been seen.
+   Offscreen rows stay skipped because `content-visibility: auto` still applies
+   via the shared class - no sticky control lives inside a row. */
+.haw-conv-item-work {
+  margin-block: -0.35rem;
+  contain-intrinsic-size: auto 120px;
+}
+
+.haw-work-burst {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.haw-work-burst .haru-trace,
+.haw-work-burst .haru-reasoning {
+  margin: 0;
+}
+
+.haw-work-burst .haru-tool-group-content {
+  margin-left: 0.55rem;
+}
+
+.haw-work-burst-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.haw-work-burst-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.haw-work-burst-message .haru-trace-line {
+  min-height: 21px;
+}
+
+.haw-work-burst-message .haru-trace-content {
+  padding-top: 2px;
+  padding-bottom: 4px;
+}
+
+.haw-work-burst-message .markdown-body {
+  margin: 2px 0;
+}
+
+.haw-tool-activity {
+  min-width: 0;
+  border-inline-start: 1px solid var(--border-subtle);
+  padding-inline-start: 0.65rem;
+}
+
+.haw-tool-activity > summary,
+.haw-conv-failure-details > summary {
+  width: fit-content;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-tool-activity > summary:focus-visible,
+.haw-conv-failure-details > summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.haw-tool-activity > summary .haw-tool-summary {
+  display: inline-flex;
+  vertical-align: middle;
+  padding-inline-start: 0.25rem;
+}
+
+/* One quiet line that answers "how much work, of what kind, still running?" */
+.haw-tool-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  padding: 2px 0 4px;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  color: var(--text-faint);
+}
+
+.haw-tool-summary-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.haw-tool-summary[data-working='true'] .haw-tool-summary-state {
+  color: var(--accent);
+}
+
+.haw-tool-summary[data-failed='true'] .haw-tool-summary-state {
+  color: var(--error);
+}
+
+.haw-tool-summary-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.haw-tool-summary[data-working='true'] .haw-tool-summary-dot {
+  animation: haw-tool-pulse 1.3s ease-in-out infinite;
+}
+
+.haw-tool-summary-total {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+.haw-tool-summary-parts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+}
+
+.haw-tool-summary-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.haw-tool-summary-part[data-kind='write'] {
+  color: color-mix(in srgb, var(--accent) 75%, var(--text-dim));
+}
+
+.haw-tool-summary-part[data-kind='edit'] {
+  color: color-mix(in srgb, var(--warning) 72%, var(--text-dim));
+}
+
+.haw-tool-summary-part[data-kind='run'] {
+  color: color-mix(in srgb, var(--success) 68%, var(--text-dim));
+}
+
+@keyframes haw-tool-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-tool-summary[data-working='true'] .haw-tool-summary-dot {
+    animation: none;
+  }
+}
+
+/* Changed files live in one enclosed card: the summary row is the header and
+   the file list opens inside it, so the turn ends with a single object. */
+.haw-files {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  overflow: hidden;
+}
+
+.haw-files-card {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  margin-top: 0;
+  padding: 0.625rem 0.75rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.13s ease-out,
+    background 0.13s ease-out;
+}
+
+.haw-files-card:hover {
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 3%, transparent);
+}
+
+.haw-files-card-label {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.haw-files-card-preview {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  color: var(--text-dim);
+}
+
+.haw-files-card-chevon,
+.haw-files-card-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: transform 0.15s ease;
+}
+
+.haw-files-card-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.haw-files-list {
+  margin-top: 0;
+  padding: 0.375rem 0.5rem 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-files-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0.375rem;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haw-files-list-row {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.haw-files-list-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-files-list-status {
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.haw-files-list-status[data-action*='add'],
+.haw-files-list-status[data-action*='creat'] {
+  color: var(--success);
+}
+
+.haw-files-list-status[data-action*='del'],
+.haw-files-list-status[data-action*='remov'] {
+  color: var(--error);
+}
+
+.haw-files-list-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  color: var(--text-muted);
+}
+
+.haw-files-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.375rem 0.25rem 0.125rem auto;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.haw-files-review:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-conv-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  max-width: 42rem;
+  padding-top: 1.25rem;
+}
+
+.haw-conv-empty-title {
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-md);
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.haw-conv-empty-sub {
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: 30rem;
+}
+
+/* The live row while the run waits on the plan gate: the state pill stays the
+   one quiet line, and the hint says what unblocks it. No card chrome - the
+   plan surface above the composer is the object; this is only its caption. */
+.haw-conv-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.haw-conv-waiting-hint {
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: var(--font-assistant-measure);
+}
+
+.haw-conv-composer {
+  flex-shrink: 0;
+  /* One quiet step off the window edge. The old 3.1rem was dead vertical
+     space under the composer on wide windows; the hairline-free dock reads
+     fine at 1.15rem because the canvas card already insets it. */
+  padding: 0 0 1.15rem;
+  background: transparent;
+}
+
+.haw-conv-composer-inner {
+  max-width: var(--haw-column);
+  margin: 0 auto;
+  /* Inline gutters match .haw-conv-column exactly, so the composer box and
+     the transcript share both edges. The pane-open override in
+     home-suggestions.css (higher specificity) still wins when the right
+     pane owns the header. */
+  padding: 0.5rem clamp(1.25rem, 2.4vw, 2rem) 0;
+}
+
+/* The reconcile/queue strip above the composer renders this same class; when
+   neither banner is up it must not leave an empty padded row behind. */
+.haw-conv-composer-inner:empty {
+  display: none;
+}
+
+/* The questionnaire takes the composer's place while it is open. Same measure,
+   same bottom padding, so the input and the card share one dock. */
+.haw-question-stage {
+  width: 100%;
+  max-width: var(--haw-column);
+  margin: 0 auto;
+  padding: 0.5rem clamp(1.25rem, 2.4vw, 2rem) 0;
+}
+
+.haw-question-stage .haru-question {
+  margin: 0;
+}
+
+.haw-question-stage .haru-question[data-variant='docked'] {
+  width: 100%;
+  max-width: 880px;
+  max-height: min(74vh, 700px);
+  margin-inline: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Secure SSH credential card: same dock and surface as the questionnaire. */
+.haw-remote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.haw-remote-card__target {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.haw-remote-card__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: var(--radius-input);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.haw-remote-card__target strong,
+.haw-remote-card__target span {
+  display: block;
+}
+
+.haw-remote-card__target strong {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 550;
+}
+
+.haw-remote-card__target div > span {
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-remote-card__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haw-remote-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.haw-remote-card__fields label {
+  color: var(--text-dim);
+  font-size: var(--font-3xs);
+}
+
+.haw-remote-card__fields input,
+.haw-remote-card__fields textarea {
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.haw-remote-card__fields textarea {
+  min-height: 92px;
+}
+
+.haw-remote-card__fields input:focus,
+.haw-remote-card__fields textarea:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-remote-card__fingerprint {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+}
+
+.haw-remote-card__fingerprint > span {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haw-remote-card__fingerprint code {
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-remote-card__fingerprint label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haw-remote-card__fingerprint input {
+  accent-color: var(--accent);
+}
+
+.haw-remote-card__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--warning);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haw-remote-card__error {
+  color: var(--error);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.haw-remote-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding-top: 4px;
+}
+
+.haw-remote-card .haru-question-dismiss {
+  color: var(--text-muted);
+}
+
+.haw-remote-card .haru-question-dismiss:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+

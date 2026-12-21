@@ -1,0 +1,733 @@
+/* Settings polish — unified minimal shell, typography and controls across
+   every tab. Loaded after the base settings, table and responsive sheets. */
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+
+.haru-settings-screen {
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-settings-rail {
+  width: 248px;
+  flex: 0 0 248px;
+  gap: 8px;
+  padding: 14px 12px 16px;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.haru-settings-rail-top {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 2px;
+}
+
+.haru-settings-back {
+  height: 32px;
+  gap: 7px;
+  padding: 0 9px;
+  border-radius: 9px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.haru-settings-back:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-settings-search {
+  min-height: 36px;
+  margin: 6px 0 10px;
+  padding: 0 10px;
+  gap: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-faint);
+  transition: border-color 0.14s ease-out, color 0.14s ease-out;
+}
+
+.haru-settings-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border-subtle));
+  color: var(--text-main);
+}
+
+.haru-settings-search input {
+  font-size: 12.5px;
+}
+
+.haru-settings-search input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-settings-nav {
+  gap: 18px;
+  padding: 2px 0 12px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-main) 14%, transparent) transparent;
+}
+
+.haru-settings-nav-group {
+  gap: 3px;
+}
+
+.haru-settings-nav-group-label {
+  padding: 8px 8px 4px;
+  color: var(--text-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.haru-settings-nav-item {
+  min-height: 34px;
+  padding: 6px 9px;
+  gap: 9px;
+  border-radius: 9px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  transition: background 0.13s ease-out, color 0.13s ease-out, box-shadow 0.13s ease-out;
+}
+
+.haru-settings-nav-item svg {
+  flex-shrink: 0;
+  opacity: 0.82;
+}
+
+.haru-settings-nav-item:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-settings-nav-item.active {
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  color: var(--text-main);
+}
+
+.haru-settings-nav-item.active svg {
+  opacity: 1;
+}
+
+.haru-settings-nav-label {
+  font-weight: 500;
+}
+
+.haru-settings-nav-item.active .haru-settings-nav-label {
+  font-weight: 550;
+}
+
+.haru-settings-nav-empty {
+  padding: 8px 8px 10px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+/* ── Detail page ───────────────────────────────────────────────────────── */
+
+.haru-settings-detail {
+  background: var(--bg-base);
+}
+
+.haru-settings-pagebar {
+  height: 56px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.haru-settings-pagebar-rule {
+  display: none;
+}
+
+.haru-settings-pagebar-inner {
+  max-width: 1040px;
+  padding: 0 32px;
+}
+
+.haru-settings-heading {
+  align-items: center;
+  gap: 8px;
+}
+
+.haru-settings-heading-root {
+  color: var(--text-faint);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.haru-settings-heading-sep {
+  color: var(--text-faint);
+}
+
+.haru-settings-page-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-settings-pagebar-actions {
+  gap: 6px;
+}
+
+.haru-settings-detail-inner {
+  max-width: 1040px;
+  padding: 26px 32px 72px;
+  color: var(--text-main);
+  font-size: 12.5px;
+  line-height: 1.5;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-main) 14%, transparent) transparent;
+}
+
+.haru-settings-screen.is-embedded {
+  background: var(--bg-base);
+}
+
+/* ── Sections + rows ───────────────────────────────────────────────────── */
+
+.haru-settings-section {
+  margin-bottom: 28px;
+}
+
+.haru-settings-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.haru-settings-section-title {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.haru-setting-row {
+  gap: 12px 24px;
+  padding: 12px 0;
+  align-items: center;
+}
+
+.haru-setting-row + .haru-setting-row {
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 72%, transparent);
+}
+
+.haru-setting-label {
+  display: block;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.haru-setting-hint {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.haru-setting-control {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ── Inputs, selects, textareas ────────────────────────────────────────── */
+
+.haru-settings-detail-inner input:not([type='range']):not([type='checkbox']):not([type='radio']):not([type='file']):not([type='color']),
+.haru-settings-detail-inner select,
+.haru-settings-detail-inner textarea {
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 9px !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+  transition: border-color 0.14s ease-out, background 0.14s ease-out;
+}
+
+.haru-settings-detail-inner input:not([type='range']):not([type='checkbox']):not([type='radio']):not([type='file']):not([type='color']):hover,
+.haru-settings-detail-inner select:hover,
+.haru-settings-detail-inner textarea:hover {
+  border-color: color-mix(in srgb, var(--text-main) 13%, var(--border-subtle)) !important;
+}
+
+.haru-settings-detail-inner input:not([type='range']):not([type='checkbox']):not([type='radio']):not([type='file']):not([type='color']):focus,
+.haru-settings-detail-inner select:focus,
+.haru-settings-detail-inner textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle)) !important;
+  outline: none !important;
+}
+
+.haru-settings-detail-inner input::placeholder,
+.haru-settings-detail-inner textarea::placeholder {
+  color: var(--text-faint) !important;
+}
+
+.haru-settings-detail-inner input[type='range'] {
+  accent-color: var(--accent) !important;
+}
+
+.haru-settings-detail-inner button:focus-visible,
+.haru-settings-detail-inner a:focus-visible,
+.haru-settings-detail-inner summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shared controls */
+.haru-setting-switch {
+  min-width: 70px;
+  height: 32px;
+  padding: 0 11px !important;
+  border-radius: 9px !important;
+  background: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 550 !important;
+  transition: background 0.14s ease-out, border-color 0.14s ease-out, color 0.14s ease-out !important;
+}
+
+.haru-setting-switch:hover {
+  border-color: color-mix(in srgb, var(--text-main) 14%, var(--border-subtle)) !important;
+  color: var(--text-main) !important;
+}
+
+.haru-setting-switch[aria-checked='true'] {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface)) !important;
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border-subtle)) !important;
+  color: var(--text-main) !important;
+}
+
+.haru-setting-ghost {
+  height: 32px;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+}
+
+.haru-setting-ghost:hover:not(:disabled) {
+  background: var(--overlay-hover) !important;
+}
+
+.haru-settings-tab-error {
+  padding: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--error) 7%, var(--bg-surface));
+  font-size: 12px;
+}
+
+/* ── Tables (Skills, Storage, etc.) ────────────────────────────────────── */
+
+.haru-settings-table {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.haru-settings-head {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  background: var(--bg-card) !important;
+}
+
+.haru-settings-head th {
+  height: 32px;
+  padding: 0 12px;
+  color: var(--text-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.haru-settings-table .haru-settings-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 68%, transparent) !important;
+}
+
+.haru-settings-table .haru-settings-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-settings-table .haru-settings-row td {
+  padding: 10px 12px;
+}
+
+.haru-settings-name {
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.haru-settings-desc {
+  color: var(--text-faint);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.haru-settings-tag {
+  padding: 2px 7px;
+  font-size: 9.5px;
+}
+
+.haru-settings-pre {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-deep);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ── Providers tab ─────────────────────────────────────────────────────── */
+
+.haru-providers-page {
+  gap: 14px;
+}
+
+.haru-providers-search {
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.haru-providers-shell {
+  border-radius: 14px;
+  background: var(--bg-card);
+  min-height: 460px;
+}
+
+.haru-providers-list {
+  padding: 10px;
+  gap: 4px;
+  background: var(--bg-deep);
+}
+
+.haru-provider-item {
+  min-height: 44px;
+  padding: 8px 9px;
+  gap: 10px;
+  border-radius: 9px;
+}
+
+.haru-provider-item:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-provider-item[aria-current='true'] {
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.haru-provider-item-name {
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.haru-provider-item-status {
+  font-size: 10.5px;
+}
+
+.haru-provider-detail {
+  padding: 20px;
+}
+
+.haru-provider-detail-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-provider-detail-section {
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-deep);
+}
+
+.haru-provider-action {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.haru-provider-action.primary {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  color: var(--text-main);
+}
+
+.haru-providers-failover {
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+/* ── Appearance tab ────────────────────────────────────────────────────── */
+
+.haru-appearance-intro h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-appearance-intro p {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.haru-appearance-surface {
+  max-width: 760px;
+  margin-bottom: 18px;
+  padding: 2px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-card);
+}
+
+.haru-appearance-control {
+  width: 300px;
+}
+
+/* ── Remote tab header safety ──────────────────────────────────────────── */
+
+.haru-remote-page__head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .haru-settings-rail {
+    width: 224px;
+    flex-basis: 224px;
+  }
+
+  .haru-settings-pagebar-inner,
+  .haru-settings-detail-inner {
+    max-width: 880px;
+  }
+}
+
+@media (max-width: 860px) {
+  .haru-settings-rail {
+    width: 204px;
+    flex-basis: 204px;
+  }
+
+  .haru-settings-pagebar-inner,
+  .haru-settings-detail-inner {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .haru-settings-screen {
+    flex-direction: column;
+  }
+
+  .haru-settings-rail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+    padding: 8px 10px 6px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: 6px 10px;
+  }
+
+  .haru-settings-rail-top {
+    height: 30px;
+    min-height: 30px;
+  }
+
+  .haru-settings-search {
+    margin: 0;
+    min-height: 32px;
+  }
+
+  .haru-settings-nav {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 0 2px;
+    gap: 4px;
+  }
+
+  .haru-settings-nav-group {
+    flex-direction: row;
+    flex: 0 0 auto;
+    gap: 2px;
+  }
+
+  .haru-settings-nav-group-label {
+    display: none;
+  }
+
+  .haru-settings-nav-item {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .haru-settings-pagebar {
+    height: 46px;
+    min-height: 46px;
+  }
+
+  .haru-settings-pagebar-inner {
+    padding: 0 14px;
+  }
+
+  .haru-settings-page-title {
+    font-size: 13.5px;
+  }
+
+  .haru-settings-detail-inner {
+    padding: 18px 14px 56px;
+  }
+
+  .haru-settings-section {
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .haru-settings-back span {
+    display: none;
+  }
+
+  .haru-settings-heading-root,
+  .haru-settings-heading-sep {
+    display: none;
+  }
+
+  .haru-setting-copy {
+    flex-basis: 12rem;
+  }
+}
+
+/* -- Shared inline details across tabs ----------------------------------- */
+
+.haru-settings-detail-inner code {
+  padding: 1px 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.haru-settings-detail-inner pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.haru-settings-detail-inner hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-settings-detail-inner input[type='checkbox'],
+.haru-settings-detail-inner input[type='radio'] {
+  accent-color: var(--accent);
+}
+
+.haru-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.haru-settings-detail-inner details > summary {
+  cursor: pointer;
+}
+
+.haru-settings-detail-inner details > summary:hover {
+  color: var(--text-main);
+}
+
+/* Env / secrets tab: match the calmer settings typography. */
+.haru-env-intro h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-env-intro p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.haru-env-page .haru-env-btn,
+.haru-env-page .haru-env-editor-save,
+.haru-env-page .haru-env-row-action,
+.haru-env-page .haru-env-row-delete {
+  border-radius: 8px;
+  font-size: 11.5px;
+}
+
+/* Storage tab bar + misc inline settings controls. */
+.haru-storage-bar {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.haru-mcp-transport {
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.haru-mcp-transport-help {
+  margin-block-start: 0;
+  color: var(--text-faint);
+  font-size: 11px;
+  line-height: 1.45;
+}

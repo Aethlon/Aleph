@@ -1,0 +1,89 @@
+/* -- Run failure banner ------------------------------------------------------ */
+
+.haw-conv-failure {
+  margin: 14px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--error) 28%, var(--border-subtle));
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--error) 7%, var(--bg-surface));
+}
+
+.haw-conv-failure-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--error);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+}
+
+.haw-conv-failure-msg {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.haw-conv-failure-hint {
+  margin: 7px 0 0;
+  color: var(--text-dim);
+  font-size: var(--haw-fs-sm);
+  line-height: 1.5;
+}
+
+.haw-conv-failure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.haw-conv-failure-details {
+  margin-top: 0.5rem;
+}
+
+.haw-conv-failure-details pre {
+  max-height: 12rem;
+  margin: 0.5rem 0 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--haw-fs-xs)/1.55 var(--font-mono);
+  color: var(--text-muted);
+}
+
+.haw-run-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2rem;
+  margin-bottom: 0.375rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-run-status-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+
+.haw-run-status-attempt {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.haw-run-status[data-stalled] {
+  color: var(--text-main);
+}
+
+.haw-run-status > button {
+  flex-shrink: 0;
+}

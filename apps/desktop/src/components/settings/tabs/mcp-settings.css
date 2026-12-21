@@ -1,0 +1,16 @@
+.haru-mcp-transport {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.haru-mcp-transport .haru-select {
+  width: 100%;
+}
+
+.haru-mcp-transport-help {
+  margin-block-start: -0.5rem;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}

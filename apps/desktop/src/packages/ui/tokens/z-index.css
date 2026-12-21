@@ -1,0 +1,18 @@
+/* ── Z-index scale ──────────────────────────────────────────────────────────
+   One ordered ladder for every stacked surface. Existing components already
+   use these rough bands (dropdown 500, hover-card 1000, tooltip 1001, context
+   menu 1200); the tokens name them so a new surface picks a slot instead of
+   inventing a number. */
+:root {
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-dropdown: 500;
+  --z-overlay: 800;
+  --z-popover: 1000;
+  --z-tooltip: 1100;
+  --z-context-menu: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+  --z-max: 9999;
+}

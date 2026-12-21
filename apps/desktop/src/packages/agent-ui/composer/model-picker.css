@@ -1,0 +1,554 @@
+/* Shared model browser: independently scrolling providers and models. */
+.haru-model-picker__trigger:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-model-picker-popover {
+  z-index: 1200;
+  width: min(600px, calc(100vw - 24px));
+  /* Fixed height ceiling: the list scrolls inside, so switching providers
+     or searching never resizes the popover. */
+  max-height: min(440px, 58vh);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle) !important;
+  /* 8px card radius (--radius-input). */
+  border-radius: var(--radius-input) !important;
+  background: var(--bg-panel) !important;
+  box-shadow: var(--elevation-modal) !important;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-model-picker__body {
+  display: flex;
+  flex-direction: column;
+  height: min(440px, 58vh);
+  min-height: 0;
+}
+
+.haru-model-picker__search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-faint);
+}
+
+.haru-model-picker__search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+}
+
+.haru-model-picker__search input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-model-picker__meta {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haru-model-picker__meta.mono {
+  font-family: var(--font-mono);
+}
+
+.haru-model-picker__browser {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+
+.haru-model-picker__providers,
+.haru-model-picker__list {
+  min-width: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+}
+
+.haru-model-picker__providers {
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-model-picker__provider,
+.haru-model-picker__row,
+.haru-model-picker__option,
+.haru-model-picker__fav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+  gap: 7px;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-main);
+  font: inherit;
+  font-size: var(--font-2xs);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.haru-model-picker__provider {
+  width: 100%;
+  padding: 4px 7px;
+}
+
+.haru-model-picker__provider > span:nth-last-child(2),
+.haru-model-picker__provider-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-model-picker__count,
+.haru-model-picker__provider-name,
+.haru-model-picker__context,
+.haru-model-picker__group-label {
+  font-size: var(--font-3xs);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.haru-model-picker__count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-model-picker__group-label {
+  padding: 6px 8px 3px;
+  font-weight: 500;
+}
+
+.haru-model-picker__row { gap: 0; }
+.haru-model-picker__option { flex: 1; padding: 3px 5px; }
+.haru-model-picker__option--disabled { cursor: default; color: var(--text-muted); }
+.haru-model-picker__fav { width: 30px; justify-content: center; }
+.haru-model-picker__provider:hover,
+.haru-model-picker__row:hover,
+.haru-model-picker__fav:hover { background: var(--overlay-hover); }
+.haru-model-picker__row[data-active],
+.haru-model-picker__provider[aria-pressed='true'] { background: var(--overlay-active); }
+.haru-model-picker__provider[aria-pressed='true'],
+.haru-model-picker__option[aria-selected='true'] { font-weight: 600; }
+
+.haru-model-picker__browser button:focus-visible,
+.haru-model-picker__search:focus-within {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (hover: hover) {
+  .haru-model-picker__row:not(:hover, :focus-within, [data-active]) .haru-model-picker__fav:not([data-pinned]) {
+    opacity: 0;
+  }
+}
+
+.haru-model-picker__route-reason {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--warning);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-model-picker__unsupported {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-model-picker__unsupported-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 8px 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.haru-model-picker__unsupported-toggle:hover {
+  color: var(--text-main);
+}
+
+.haru-model-picker__unsupported-toggle:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+  border-radius: var(--radius-sm);
+}
+
+.haru-model-picker__unsupported-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 4px;
+}
+
+.haru-model-picker__unsupported-subgroup-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+}
+
+.haru-model-picker__unsupported-route {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-model-picker__unsupported-subgroup-head .haru-model-picker__manage {
+  flex-shrink: 0;
+}
+
+.haru-model-picker__unsupported-reason-full {
+  min-width: 0;
+  padding: 0 8px 3px;
+  overflow: hidden;
+  color: var(--warning);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-model-picker__option--unsupported {
+  align-items: flex-start;
+}
+
+.haru-model-picker__unsupported-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haru-model-picker__unsupported-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-model-picker__unsupported-provider {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haru-model-picker__unsupported-show-more,
+.haru-model-picker__show-more {
+  align-self: flex-start;
+  margin: 4px 8px 2px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haru-model-picker__unsupported-show-more:hover,
+.haru-model-picker__show-more:hover {
+  color: var(--text-main);
+}
+
+.haru-model-picker__unsupported-show-more:focus-visible,
+.haru-model-picker__show-more:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.haru-model-picker__check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
+  color: var(--accent);
+}
+
+.haru-model-picker__model-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.haru-model-picker__context {
+  min-width: 3em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 540px) {
+  .haru-model-picker__browser {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .haru-model-picker__providers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(124px, 20dvh);
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .haru-model-picker__context { display: none; }
+}
+
+.haru-model-picker__notices {
+  max-height: 28%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.haru-model-picker__empty {
+  margin: auto 0;
+  padding: 24px 18px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.haru-model-picker__blocked {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 8px 10px 9px;
+  border-top: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-base) 46%, transparent);
+}
+
+.haru-model-picker__blocked-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.haru-model-picker__blocked-name {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+}
+
+.haru-model-picker__blocked-detail {
+  margin-top: 1px;
+  color: var(--warning);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haru-model-picker__manage {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haru-model-picker__manage:hover {
+  color: var(--text-main);
+}
+
+.haru-model-picker__manage:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-model-picker__foot {
+  flex-shrink: 0;
+  padding: 7px 10px 8px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haru-model-picker__foot-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-model-picker__trigger,
+  .haru-model-picker__option,
+  .haru-model-picker__provider,
+  .haru-model-picker__fav {
+    transition: none;
+  }
+}
+
+/* --- Bottom sheet (narrow widths) -----------------------------------------
+   The same picker body, hosted full-width at the bottom instead of the
+   anchored popover. Capped at 85dvh with the list scrolling inside; the
+   grabber zone is the 44px drag/close target. */
+
+.haru-model-picker-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+}
+
+.haru-model-picker-sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: min(580px, 85dvh);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.haru-model-picker-sheet__grabber-zone {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.haru-model-picker-sheet__grabber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.haru-model-picker-sheet__grabber > span {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-main) 28%, transparent);
+}
+
+.haru-model-picker-sheet__grabber:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
+}
+
+.haru-model-picker-sheet .haru-model-picker__body {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.haru-model-picker-sheet .haru-model-picker__option {
+  min-height: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-model-picker-sheet__grabber > span {
+    transition: none;
+  }
+}
+
+/* Composer vision preflight: one quiet line, no box. */
+.haw-composer-vision-warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 2px 12px 0;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+}
+
+.haw-composer-vision-warning > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-composer-vision-warning > button {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--warning);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.haw-composer-vision-warning > button:hover {
+  color: var(--text-main);
+}
+
+.haw-composer-vision-warning > button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

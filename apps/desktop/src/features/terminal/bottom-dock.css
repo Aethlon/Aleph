@@ -1,0 +1,111 @@
+.bottom-dock {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  position: relative;
+}
+
+.bottom-dock-tabstrip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  height: 34px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bottom-dock-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s, color 0.1s;
+  flex-shrink: 0;
+}
+
+.bottom-dock-tab:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.bottom-dock-tab.active {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+.bottom-dock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.bottom-dock-badge.error {
+  background: color-mix(in srgb, var(--error) 18%, transparent);
+  color: var(--error);
+}
+
+.bottom-dock-badge.warning {
+  background: color-mix(in srgb, var(--warning) 18%, transparent);
+  color: var(--warning);
+}
+
+.bottom-dock-body {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The palette lives inside the dock, so it is bounded by the dock's own box
+   rather than escaping as a window-level overlay. */
+.bottom-dock-tabstrip-spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+.bottom-dock-palette-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--font-2xs);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s cubic-bezier(0.16, 1, 0.3, 1), color 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bottom-dock-palette-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}

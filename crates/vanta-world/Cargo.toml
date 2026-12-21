@@ -1,0 +1,15 @@
+[package]
+name = "vanta-world"
+version = "0.3.4"
+edition = "2021"
+description = "VANTA shared world state: agents, tasks, claims, rules, event log, ContextPackage compiler"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+vanta-core = { path = "../vanta-core" }
+vanta-index = { path = "../vanta-index" }
+vanta-incremental = { path = "../vanta-incremental" }
+vanta-query = { path = "../vanta-query" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31.0", features = ["bundled"] }

@@ -1,0 +1,103 @@
+﻿/* In-app notification stack (IDE toast host).
+   Borderless: one neutral surface, a single tone accent on the leading edge,
+   no nested card chrome. Every colour is a token. */
+
+.haru-toast-viewport[data-host='app'] {
+  gap: 6px;
+  width: min(360px, calc(100vw - 24px));
+  contain: layout;
+}
+
+.haru-toast-anchor {
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast {
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 7px 8px 7px 11px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--elevation-modal), inset 2px 0 0 var(--toast-accent, var(--text-muted));
+  color: var(--text-main);
+  contain: layout paint;
+  cursor: default;
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast[data-type='success'] {
+  --toast-accent: var(--success);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast[data-type='info'] {
+  --toast-accent: var(--info);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast[data-type='warning'] {
+  --toast-accent: var(--warning);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast[data-type='error'] {
+  --toast-accent: var(--error);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast[data-type='loading'] {
+  --toast-accent: var(--text-muted);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__icon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  color: var(--toast-accent, var(--text-muted));
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__body {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 450;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__action {
+  height: 22px;
+  margin: 0;
+  padding: 0 7px;
+  border: none;
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__action:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__close {
+  margin: 0;
+  color: var(--text-faint);
+}
+
+.haru-toast-viewport[data-host='app'] .haru-toast__close:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-toast-viewport[data-host='app'] .haru-toast {
+    transition: none;
+  }
+}

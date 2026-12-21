@@ -1,0 +1,462 @@
+/* Connection canvas, server cards, floating node inspector and controls.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* -- Remote connection view (local machine → server cards) ----------------- */
+
+.haru-conncanvas {
+  position: relative;
+  width: 100%;
+  height: clamp(480px, calc(100vh - 260px), 760px);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text-main) 13%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 20px 20px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.haru-conncanvas:active {
+  cursor: grabbing;
+}
+
+.haru-conncanvas__world {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+.haru-conncanvas__links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.haru-conncanvas__link {
+  fill: none;
+  stroke: var(--route-color, var(--text-dim));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.haru-conncanvas__route[data-via] .haru-conncanvas__link {
+  stroke-dasharray: 6 5;
+}
+
+.haru-conncanvas__route[data-active] { --route-color: var(--success); }
+.haru-conncanvas__route[data-selected] { --route-color: var(--accent); }
+.haru-conncanvas__route[data-selected] .haru-conncanvas__link { stroke-width: 2.5; }
+
+.haru-conncanvas__port {
+  fill: var(--bg-panel);
+  stroke: var(--route-color, var(--text-dim));
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.haru-conncanvas__route[data-selected] .haru-conncanvas__port {
+  fill: var(--accent);
+}
+
+.haru-conncanvas__hub {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  z-index: 2;
+}
+
+.haru-conncanvas__hub-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-conncanvas__hub-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.haru-conncanvas__hub-copy strong {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-md);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.haru-conncanvas__hub-copy span {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-conncard {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease-out;
+}
+
+.haru-conncard:hover {
+  background: color-mix(in srgb, var(--bg-panel), var(--text-main) 5%);
+}
+
+.haru-conncard[data-selected] {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--border-subtle));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.haru-conncard:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-conncard__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-conncard__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haru-conncard__copy strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-conncard__copy > span {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-conncard__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+.haru-conncard__address {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-conncard__meta .haru-connstatus {
+  flex-shrink: 0;
+}
+
+.haru-conncard__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.haru-conncard__tag {
+  align-self: flex-start;
+  margin-top: 1px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-conncard--add {
+  min-height: 72px;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--text-main) 20%, var(--border-subtle));
+  background: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+  color: var(--text-muted);
+}
+
+.haru-conncard--add .haru-conncard__icon {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-conncard--add .haru-conncard__copy strong {
+  color: var(--text-main);
+}
+
+.haru-conncard--add:hover {
+  border-color: color-mix(in srgb, var(--text-main) 34%, var(--border-subtle));
+  background: var(--overlay-hover);
+}
+
+.haru-connstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+}
+
+.haru-connstatus__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.haru-connstatus[data-tone='online'] {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.haru-connstatus[data-tone='error'] {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.haru-connstatus[data-tone='warn'] {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+/* Floating node inspector: anchored beside the selected server card. */
+.haru-conncanvas__float {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+  animation: haru-connfloat-in 0.16s ease-out;
+}
+
+@keyframes haru-connfloat-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.haru-conncanvas__float-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.haru-conncanvas__float-close:hover {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+}
+
+.haru-conncanvas__float:has(.haru-conncanvas__float-close:hover) {
+  border-color: color-mix(in srgb, var(--error) 30%, var(--border-subtle));
+}
+
+.haru-conncanvas__float-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-conncanvas__float .haru-server-preview {
+  width: 100%;
+  gap: 13px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.haru-conncanvas__float .haru-server-preview__head {
+  padding-right: 26px;
+}
+
+.haru-conncanvas__float .haru-server-preview__head h5 {
+  font-size: var(--font-lg);
+  letter-spacing: -0.01em;
+}
+
+.haru-conncanvas__float .haru-server-preview__meta {
+  gap: 12px 16px;
+}
+
+.haru-conncanvas__float .haru-server-preview__meta dd {
+  font-size: var(--font-xs);
+}
+
+.haru-conncanvas__float .haru-server-preview__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.haru-conncanvas__float .haru-server-preview__actions .haru-servers-btn {
+  justify-content: center;
+  min-width: 0;
+}
+
+.haru-conncanvas__float .haru-server-preview__actions .haru-servers-btn:first-child {
+  grid-column: 1 / -1;
+  height: 34px;
+}
+
+.haru-conncanvas__float .haru-server-preview__credential,
+.haru-conncanvas__float .haru-server-preview__forward {
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-base);
+}
+
+.haru-conncanvas__float .haru-server-preview__delete {
+  margin-top: 2px;
+}
+
+.haru-conncanvas__controls {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+.haru-conncanvas__controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.haru-conncanvas__controls button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-conncanvas__hint {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 6px 9px;
+  border-radius: var(--radius-input);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.haru-conncanvas__hint span { display: inline-flex; align-items: center; gap: 6px; }
+.haru-conncanvas__hint i { width: 20px; border-top: 2px solid var(--text-dim); }
+.haru-conncanvas__hint span + span i { border-top-style: dashed; }
+.haru-conncanvas__zoom {
+  min-width: 5ch;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: var(--font-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .haru-conncanvas {
+    height: 540px;
+    min-height: 480px;
+  }
+
+}
+

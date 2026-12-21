@@ -1,0 +1,41 @@
+/* Monaco stacks one row per registered hover provider (the LSP hover and
+   monaco's own marker-message hover both fire here). The shipped stylesheet
+   inherits line-height, and the app sets `body { line-height: 1.5 }` at a
+   0.7rem hover font size, so consecutive rows collapse into each other and the
+   messages render on top of one another. These rules restore a real line box
+   per row and put a separator between them. */
+.monaco-editor .monaco-hover,
+.monaco-editor .hover {
+  line-height: 1.5;
+}
+
+.monaco-editor .monaco-hover-content,
+.monaco-editor .hover-contents {
+  line-height: 1.5;
+}
+
+.monaco-editor .monaco-hover-row,
+.monaco-editor .hover-row {
+  line-height: 1.5;
+  min-height: 1.5em;
+  padding: 2px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.monaco-editor .monaco-hover-row + .monaco-hover-row,
+.monaco-editor .hover-row + .hover-row {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--vscode-editorWidget-border, var(--border));
+}
+
+.monaco-editor .monaco-hover-row .hover-row,
+.monaco-editor .monaco-hover-row .hover-contents {
+  line-height: 1.5;
+}
+
+.monaco-editor .monaco-hover a,
+.monaco-editor .hover a {
+  color: var(--vscode-textLink-foreground, var(--accent));
+}

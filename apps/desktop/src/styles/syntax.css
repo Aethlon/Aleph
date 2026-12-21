@@ -1,0 +1,212 @@
+/* Syntax token colours for lezer-highlighted chat/artifact code blocks.
+ *
+ * ONE palette: every class below paints a role from
+ * `lib/editor/syntaxPalette.ts`, the same table that builds Monaco's token
+ * rules. The `--syn-*` properties are written on <html> by that module when the
+ * theme changes; the `var()` fallbacks keep a block readable before the first
+ * application (and in documents that never mount the observer).
+ *
+ * Do not add a colour here. Add a role to the palette table and map its lezer
+ * class there - the palette test fails on an unmapped or duplicated class.
+ */
+
+:root {
+  /* Fallbacks mirror each role's theme-token preference list. */
+  --syn-keyword: var(--syntax-keyword, var(--accent));
+  --syn-string: var(--syntax-string, var(--success));
+  --syn-number: var(--syntax-number, var(--warning));
+  --syn-constant: var(--syntax-number, var(--warning));
+  --syn-comment: var(--syntax-comment, var(--text-dim));
+  --syn-function: var(--syntax-function, var(--info));
+  --syn-type: var(--syntax-type, var(--accent-2));
+  --syn-variable: var(--text-main);
+  --syn-parameter: var(--sem-parameter, var(--text-main));
+  --syn-property: var(--sem-property, var(--text-main));
+  --syn-operator: var(--sem-operator, var(--text-muted));
+  --syn-punctuation: var(--text-dim);
+  --syn-tag: var(--syntax-type, var(--accent-2));
+  --syn-attribute: var(--info);
+  --syn-regexp: var(--syntax-string, var(--success));
+  --syn-escape: var(--syntax-string, var(--warning));
+  --syn-invalid: var(--error);
+  --syn-diff-added: var(--success);
+  --syn-diff-removed: var(--error);
+}
+
+/* -- comment --------------------------------------------------------------- */
+.tok-comment,
+.tok-lineComment,
+.tok-blockComment,
+.tok-docComment,
+.tok-meta,
+.tok-documentMeta,
+.tok-processingInstruction,
+.tok-annotation {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+/* -- variable -------------------------------------------------------------- */
+.tok-variableName,
+.tok-name {
+  color: var(--syn-variable);
+}
+
+/* -- property -------------------------------------------------------------- */
+.tok-propertyName {
+  color: var(--syn-property);
+}
+
+/* -- number ---------------------------------------------------------------- */
+.tok-number,
+.tok-integer,
+.tok-float,
+.tok-unit {
+  color: var(--syn-number);
+}
+
+/* -- boolean / constant ---------------------------------------------------- */
+.tok-bool,
+.tok-null,
+.tok-literal,
+.tok-constant,
+.tok-atom,
+.tok-changed {
+  color: var(--syn-constant);
+}
+
+/* -- type / class ---------------------------------------------------------- */
+.tok-typeName,
+.tok-className,
+.tok-namespace,
+.tok-labelName,
+.tok-macroName {
+  color: var(--syn-type);
+}
+
+/* -- tag ------------------------------------------------------------------- */
+.tok-tagName {
+  color: var(--syn-tag);
+}
+
+/* -- string ---------------------------------------------------------------- */
+.tok-string,
+.tok-docString,
+.tok-character,
+.tok-attributeValue,
+.tok-color {
+  color: var(--syn-string);
+}
+
+/* -- regexp ---------------------------------------------------------------- */
+.tok-regexp,
+.tok-special {
+  color: var(--syn-regexp);
+}
+
+/* -- escape ---------------------------------------------------------------- */
+.tok-escape {
+  color: var(--syn-escape);
+  font-family: var(--font-mono, monospace);
+}
+
+/* -- keyword --------------------------------------------------------------- */
+.tok-keyword,
+.tok-moduleKeyword,
+.tok-operatorKeyword,
+.tok-controlKeyword,
+.tok-definitionKeyword,
+.tok-self {
+  color: var(--syn-keyword);
+}
+
+/* -- function -------------------------------------------------------------- */
+.tok-function,
+.tok-standard {
+  color: var(--syn-function);
+}
+
+/* -- attribute ------------------------------------------------------------- */
+.tok-attributeName,
+.tok-url,
+.tok-link {
+  color: var(--syn-attribute);
+}
+
+/* -- operator -------------------------------------------------------------- */
+.tok-operator,
+.tok-derefOperator,
+.tok-arithmeticOperator,
+.tok-logicOperator,
+.tok-bitwiseOperator,
+.tok-compareOperator,
+.tok-updateOperator,
+.tok-definitionOperator,
+.tok-typeOperator,
+.tok-controlOperator {
+  color: var(--syn-operator);
+}
+
+/* -- punctuation ----------------------------------------------------------- */
+.tok-punctuation,
+.tok-separator,
+.tok-bracket,
+.tok-angleBracket,
+.tok-squareBracket,
+.tok-paren,
+.tok-brace,
+.tok-comma,
+.tok-delimiter,
+.tok-content {
+  color: var(--syn-punctuation);
+}
+
+/* -- invalid / diff -------------------------------------------------------- */
+.tok-invalid {
+  color: var(--syn-invalid);
+}
+
+.tok-deleted {
+  color: var(--syn-diff-removed);
+}
+
+.tok-inserted {
+  color: var(--syn-diff-added);
+}
+
+/* -- markdown prose (not code tokens) --------------------------------------- */
+.tok-heading,
+.tok-heading1,
+.tok-heading2,
+.tok-heading3,
+.tok-heading4,
+.tok-heading5,
+.tok-heading6 {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tok-emphasis {
+  font-style: italic;
+}
+
+.tok-strong {
+  font-weight: 700;
+}
+
+.tok-strikethrough {
+  text-decoration: line-through;
+}
+
+.tok-quote,
+.tok-quote1,
+.tok-quote2,
+.tok-quote3,
+.tok-quote4 {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.tok-monospace {
+  font-family: var(--font-mono, monospace);
+}

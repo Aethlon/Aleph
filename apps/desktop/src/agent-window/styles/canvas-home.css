@@ -1,0 +1,463 @@
+/* â”€â”€ Canvas shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.haw-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* One 8px frame inset on every side: the old 2/10/10/4 split left the
+     right edge visibly emptier than the left and stranded the card 2px
+     under the chrome hairline. */
+  margin: var(--haw-space-2);
+  border: 1px solid color-mix(in srgb, var(--text-main) 5%, transparent);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-surface) 88%, var(--bg-panel)),
+    color-mix(in srgb, var(--bg-surface) 72%, var(--bg-base)) 320px
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-main) 4%, transparent),
+    0 8px 24px color-mix(in srgb, var(--bg-deep) 55%, transparent);
+}
+
+/* The rounded workspace card is the frame for every surface. A view that
+   forgets its own min-height must not push the card past the window. */
+.haw-canvas > * {
+  min-height: 0;
+}
+
+.haw-canvas-slot {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Persistent Home / New session backdrop owned by Canvas. It never unmounts
+   while toggling between those surfaces, so the image and dither stay still. */
+.haw-home-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.haw-home-backdrop[data-active='false'] {
+  display: none;
+}
+
+.haw-home-backdrop[data-dither='false'] .haw-home-dither {
+  display: none;
+}
+
+.haw-home-backdrop[data-has-bg='true'] .haw-home-dither {
+  background-image:
+    repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--text-main) 18%, transparent) 0% 25%,
+      transparent 0% 50%
+    ),
+    repeating-conic-gradient(
+      from 90deg at 2px 2px,
+      color-mix(in srgb, var(--text-main) 11%, transparent) 0% 25%,
+      transparent 0% 50%
+    );
+}
+
+.haw-home-backdrop[data-has-bg='true'] .haw-home-dither::after {
+  background-image: repeating-conic-gradient(
+    from 45deg at 3px 3px,
+    color-mix(in srgb, var(--text-main) 8%, transparent) 0% 25%,
+    transparent 0% 50%
+  );
+}
+
+/* Home overview <-> new session: fade only the foreground content (sections,
+   composer, buttons). The shared background image and dither wash stay put.
+   Durations mirror HOME_FADE_OUT_MS / HOME_FADE_IN_MS in Canvas.tsx. */
+.haw-canvas-slot.is-home-leaving {
+  pointer-events: none;
+}
+
+.haw-canvas-slot.is-home-leaving :is(.haw-dash-scroll, .haw-home-main) {
+  animation: haw-home-content-out 260ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.haw-canvas-slot.is-home-entering :is(.haw-dash-scroll, .haw-home-main) {
+  animation: haw-home-content-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes haw-home-content-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes haw-home-content-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-canvas-slot.is-home-leaving :is(.haw-dash-scroll, .haw-home-main),
+  .haw-canvas-slot.is-home-entering :is(.haw-dash-scroll, .haw-home-main) {
+    animation: none;
+  }
+}
+
+.haw-canvas-failure {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding: 1.25rem var(--haw-gutter);
+}
+
+.haw-canvas-failure-title {
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-md);
+  color: var(--text-main);
+}
+
+.haw-canvas-failure-detail {
+  max-width: 34rem;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  line-height: 1.5;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+/* â”€â”€ Home: empty state on top, composer docked to the bottom â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.haw-home {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The empty state is centred in the space above the docked composer rather than
+   pinned to the top of it. Top-aligned plus a bottom-docked composer left a tall
+   band of nothing between the heading and the input, which read as a broken
+   layout instead of a deliberate one. `auto` margins let a short state float to
+   the optical middle and a tall one (history variant, inline notices) still grow
+   from the top and scroll. */
+.haw-home-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  /* Vertical centring comes from the column's auto margins, not from
+     align-items: center. With a scroll container, align-items: center clips
+     the top of the column once it is taller than the viewport; an auto margin
+     collapses to zero instead, so short screens scroll from the first line. */
+  align-items: flex-start;
+  padding: clamp(2rem, 6vh, 4rem) var(--haw-gutter) 2rem;
+}
+
+.haw-home-column {
+  width: 100%;
+  min-width: 0;
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.haw-home-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--haw-space-2);
+  width: 100%;
+  text-align: center;
+}
+
+/* The empty new-task surface gets the HARU wordmark as its one decorative
+   element. It inherits the theme colour and leaves the headline and composer
+   as the actual navigation. */
+.haw-home-mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--haw-space-3);
+  color: var(--text-main);
+  opacity: 0.92;
+}
+
+/* Clean wordmark: typeset HARU with one accent dot. Colour inherits the
+   theme; the dot is the single accent token, legible at small sizes. */
+.haw-haru-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.14em;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: inherit;
+  user-select: none;
+}
+
+.haw-haru-wordmark img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.haw-aleph-mark-dark { display: none; }
+[data-theme-mode='dark'] .haw-aleph-mark-light { display: none; }
+[data-theme-mode='dark'] .haw-aleph-mark-dark { display: block; }
+
+.haw-haru-wordmark-dot {
+  width: 0.18em;
+  height: 0.18em;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.haw-home-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 2.2vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--text-main);
+}
+
+.haw-home-hint {
+  align-self: stretch;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 46rem;
+  text-align: center;
+}
+
+.haw-home-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--haw-space-3);
+  margin-top: var(--haw-space-4);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  color: var(--text-dim);
+}
+
+.haw-home-keys > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.haw-inline-notice {
+  margin-top: var(--haw-space-3);
+  padding: 6px var(--haw-space-2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  color: var(--warning);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+}
+
+.haw-provider-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.haw-provider-notice .haw-mini-btn {
+  flex-shrink: 0;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+}
+
+.haw-home-dock {
+  flex-shrink: 0;
+  padding: 0 var(--haw-gutter) var(--haw-space-5);
+  background: transparent;
+}
+
+.haw-home-dock-inner {
+  max-width: var(--haw-column);
+  margin: 0 auto;
+  padding-top: var(--haw-space-2);
+}
+
+/* Worktree branch chip in the thread header. It answers "where is this run
+   writing?" without opening the IDE or a menu. */
+.haw-worktree-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 15rem;
+  padding: 2px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-xs);
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.haw-worktree-chip:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.haw-worktree-chip:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-worktree-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 860px) {
+  .haw-worktree-chip {
+    max-width: 8rem;
+  }
+}
+
+.haw-worktree-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-size: var(--haw-fs-xs);
+}
+
+/* â”€â”€ Project chip (composer toolbar) + dropdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.haw-project-chip-root {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.haw-project-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 32px;
+  min-width: 0;
+  max-width: 13rem;
+  padding: 0 0.625rem;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  cursor: pointer;
+  transition:
+    background 0.13s ease-out,
+    color 0.13s ease-out;
+}
+
+.haw-project-chip:not(:disabled):hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-project-chip.haw-static {
+  cursor: default;
+}
+
+.haw-project-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-project-dropdown {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 14rem;
+  max-height: 16rem;
+  overflow-y: auto;
+  z-index: 300;
+  padding: 4px;
+  border-radius: var(--radius-input);
+  background: var(--bg-panel);
+  box-shadow: var(--dock-shadow);
+}
+
+.haw-project-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-project-dd-item:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-project-dd-item.haw-active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-project-dd-item.haw-add-row {
+  color: var(--accent);
+}
+
+.haw-project-dd-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: color-mix(in srgb, var(--text-main) 10%, transparent);
+}
+
+.haw-project-dd-empty {
+  padding: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  color: var(--text-dim);
+  text-align: center;
+}
+

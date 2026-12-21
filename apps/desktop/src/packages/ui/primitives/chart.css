@@ -1,0 +1,68 @@
+/* Chart: a small SVG plus a text legend. Token-only. */
+.haru-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.haru-chart-legend {
+  min-width: 0;
+}
+
+.haru-chart-legend ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haru-chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+}
+
+.haru-chart-swatch {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.haru-chart-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-chart-value {
+  flex: 0 0 auto;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-chart-empty {
+  margin: 0;
+  padding: 12px;
+  color: var(--text-dim);
+  font-size: var(--font-2xs);
+  text-align: center;
+}

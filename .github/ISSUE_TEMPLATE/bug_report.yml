@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible defect in HARU
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. HARU is pre-1.0 — please search existing issues first, and **redact logs**: no API keys, tokens, passwords, absolute user paths, prompts or file contents.
+  - type: input
+    id: version
+    attributes:
+      label: HARU version
+      placeholder: "e.g. 0.1.0 or master @ <commit sha>"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - ADE (agent window)
+        - IDE (workbench)
+        - CLI / remote daemon
+        - Headless server
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: "e.g. Windows 11 x64, macOS 15 arm64, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps that reliably trigger the bug. Reduce to the smallest project/example you can.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (redacted)
+      description: Paste relevant log output with secrets, tokens, passwords, paths and prompts removed. Never attach real API keys, signing keys or database contents.
+      render: text
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots (redacted), related issues, workarounds tried.

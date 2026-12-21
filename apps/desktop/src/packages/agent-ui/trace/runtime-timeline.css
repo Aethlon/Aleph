@@ -1,0 +1,659 @@
+/* Shared runtime event timeline (ADE conversation + IDE transcript).
+   Borderless: separation comes from alpha overlays and hairlines, never from
+   a box around a row. Every colour is a token; no hex, no rgba. */
+
+.haru-runtime {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 2px 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+  /* A narrow canvas (the ADE with its run dock open) must truncate the row,
+     not overflow it; the container query below drops the redundant state chip
+     before any text is clipped. */
+  container-type: inline-size;
+}
+
+.haru-runtime *,
+.haru-runtime *::before,
+.haru-runtime *::after {
+  box-sizing: border-box;
+}
+
+/* ── Header + filter chips ──────────────────────────────────────────────── */
+
+.haru-runtime-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 20px;
+}
+
+.haru-runtime-title {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.haru-runtime-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1px;
+}
+
+.haru-runtime-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haru-runtime-chip:hover {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-runtime-chip[aria-pressed='true'] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-runtime-chip:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-runtime-chip-count {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-runtime-chip[aria-pressed='true'] .haru-runtime-chip-count {
+  color: var(--text-muted);
+}
+
+/* ── Rows ───────────────────────────────────────────────────────────────── */
+
+.haru-runtime-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haru-runtime-group {
+  min-width: 0;
+  border-radius: var(--radius-sm);
+}
+
+.haru-runtime-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 28px;
+  padding: 5px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.12s ease-out;
+}
+
+.haru-runtime-row::-webkit-details-marker {
+  display: none;
+}
+
+.haru-runtime-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-runtime-row:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haru-runtime-chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 12px;
+  color: var(--text-faint);
+  transition: transform 0.12s ease-out;
+}
+
+.haru-runtime-group[open] > .haru-runtime-row .haru-runtime-chevron {
+  transform: rotate(90deg);
+}
+
+.haru-runtime-internal-toggle[aria-expanded='true'] .haru-runtime-chevron {
+  transform: rotate(90deg);
+}
+
+/* No icon tile: the glyph is plain text-weight, the row is text on the surface. */
+.haru-runtime-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--text-faint);
+}
+
+/* Only warnings and errors leave the quiet gray register. */
+.haru-runtime-group[data-severity='warning'] .haru-runtime-icon,
+.haru-runtime-group[data-severity='warning'] .haru-runtime-label {
+  color: var(--warning);
+}
+
+.haru-runtime-group[data-severity='error'] .haru-runtime-icon,
+.haru-runtime-group[data-severity='error'] .haru-runtime-label {
+  color: var(--error);
+}
+
+.haru-runtime-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-wait {
+  flex: none;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Right-aligned state of the folded group. Ordinary lifecycle states stay
+   gray; retried/completed get a slightly stronger tone, failures keep theirs. */
+.haru-runtime-status {
+  flex: none;
+  padding: 2px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.haru-runtime-status[data-status='retried'],
+.haru-runtime-status[data-status='completed'],
+.haru-runtime-status[data-status='passed'],
+.haru-runtime-status[data-status='resumed'],
+.haru-runtime-status[data-status='reconciled'] {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-runtime-status[data-status='detected'],
+.haru-runtime-status[data-status='recovering'],
+.haru-runtime-status[data-status='interrupted'],
+.haru-runtime-status[data-status='deny'] {
+  color: var(--warning);
+}
+
+.haru-runtime-status[data-status='failed'],
+.haru-runtime-status[data-status='error'],
+.haru-runtime-status[data-status='abandoned'] {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  color: var(--error);
+}
+
+.haru-runtime-count {
+  flex: none;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-runtime-count::before {
+  content: '×';
+  margin-right: 1px;
+  opacity: 0.7;
+}
+
+.haru-runtime-time {
+  flex: none;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Expanded details ──────────────────────────────────────────────────── */
+
+.haru-runtime-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 3px 17px;
+  padding-left: 0;
+}
+
+.haru-runtime-event {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.haru-runtime-event + .haru-runtime-event {
+  margin-top: 1px;
+}
+
+.haru-runtime-event-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.haru-runtime-event-kind {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-runtime-event-source,
+.haru-runtime-event-scope {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-event-head .haru-runtime-time {
+  margin-left: auto;
+}
+
+.haru-runtime-event-summary {
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  overflow-wrap: anywhere;
+}
+
+.haru-runtime-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-runtime-meta-key {
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.haru-runtime-meta-value {
+  color: var(--text-muted);
+}
+
+.haru-runtime-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-meta-item.is-removed {
+  color: var(--warning);
+}
+
+.haru-runtime-meta-item code {
+  padding: 0 3px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: inherit;
+}
+
+/* ── JSON details ──────────────────────────────────────────────────────── */
+
+.haru-runtime-json {
+  min-width: 0;
+}
+
+.haru-runtime-json > summary {
+  width: fit-content;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  list-style: none;
+}
+
+.haru-runtime-json > summary::-webkit-details-marker {
+  display: none;
+}
+
+.haru-runtime-json > summary:hover {
+  color: var(--text-muted);
+}
+
+.haru-runtime-json > summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-runtime-json pre {
+  max-height: 240px;
+  margin: 4px 0 0;
+  padding: 7px 9px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── Quality Gate card ─────────────────────────────────────────────────── */
+
+.haru-runtime-quality {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 2px 0;
+  padding: 4px 2px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.haru-runtime-quality[data-passed='false'] {
+  background: transparent;
+  color: var(--error);
+}
+
+.haru-runtime-quality-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-runtime-quality-head .haru-runtime-icon {
+  background: transparent;
+}
+
+.haru-runtime-quality[data-passed='true'] .haru-runtime-icon {
+  color: var(--success);
+}
+
+.haru-runtime-quality[data-passed='false'] .haru-runtime-icon {
+  color: var(--error);
+}
+
+.haru-runtime-quality-verdict {
+  color: var(--text-main);
+  font-size: var(--font-xs);
+  font-weight: 550;
+}
+
+.haru-runtime-quality-gate {
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-quality-head .haru-runtime-time {
+  margin-left: auto;
+}
+
+.haru-runtime-quality-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+
+.haru-runtime-quality-stats > span + span::before {
+  content: '·';
+  margin-right: 6px;
+  color: var(--text-faint);
+}
+
+.haru-runtime-quality-truncated {
+  color: var(--warning);
+}
+
+.haru-runtime-quality-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.haru-runtime-quality-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-active);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haru-runtime-quality-link:hover {
+  background: var(--overlay-pressed);
+  color: var(--text-main);
+}
+
+.haru-runtime-quality-link:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── Primary lines ─────────────────────────────────────────────────────── */
+
+/* The default view: one borderless line per user-facing outcome. */
+.haru-runtime-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 3px 6px;
+}
+
+.haru-runtime-primary-line {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haru-runtime-primary-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-primary[data-severity='warning'] .haru-runtime-primary-label {
+  color: var(--warning);
+}
+
+.haru-runtime-primary[data-severity='error'] .haru-runtime-primary-label {
+  color: var(--error);
+}
+
+.haru-runtime-primary-detail {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Errors are never folded: the reason is printed and the detail is open. */
+.haru-runtime-primary-reason {
+  color: var(--error);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haru-runtime-error-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 0;
+}
+
+/* ── Internal details toggle ───────────────────────────────────────────── */
+
+.haru-runtime-internal {
+  min-width: 0;
+}
+
+.haru-runtime-internal-toggle {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haru-runtime-internal-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--font-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-runtime-internal-panel {
+  animation: haru-runtime-reveal 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes haru-runtime-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Bounded list notes ────────────────────────────────────────────────── */
+
+.haru-runtime-more,
+.haru-runtime-empty {
+  padding: 2px 3px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-runtime-row,
+  .haru-runtime-chip,
+  .haru-runtime-chevron,
+  .haru-runtime-quality-link,
+  .haru-runtime-internal-panel {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ── Narrow surfaces ───────────────────────────────────────────────────── */
+
+/* The row drops its state chip before any text clips: the chip repeats what
+   the icon tone and the expansion already say, and the countdown must stay. */
+@container (max-width: 380px) {
+  .haru-runtime-status {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .haru-runtime-details {
+    margin-left: 6px;
+  }
+}

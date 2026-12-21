@@ -1,0 +1,12 @@
+[toolchain]
+# Verified baseline for the ARK workstreams (W0): rustc 1.95.0
+# (59807616e 2026-04-14), host x86_64-pc-windows-gnu.
+#
+# rustup cannot express "exact version, host default" without choosing a host,
+# and a toolchain file overrides the user's `rustup default`. This machine's
+# rustup default host is MSVC, which has no working linker here, so the host is
+# part of the pin. Other hosts (Linux CI, macOS) must set RUSTUP_TOOLCHAIN to
+# their own 1.95.0 toolchain instead of editing this file.
+channel = "1.95.0-x86_64-pc-windows-gnu"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

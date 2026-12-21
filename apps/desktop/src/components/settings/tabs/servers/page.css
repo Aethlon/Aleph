@@ -1,0 +1,124 @@
+/* Page shell, shared toolbar buttons and notice.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* Servers & access: a small network map for SSH hosts, a browser-link QR
+   panel, and a compact environment vault. Token-only; no per-page accents. */
+
+.haru-servers-page {
+  container-type: inline-size;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-servers-head {
+  order: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 2px 0 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-servers-eyebrow {
+  display: block;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.haru-servers-title {
+  margin: 4px 0 4px;
+  font-size: var(--font-lg);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.haru-servers-sub {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-servers-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.haru-servers-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.13s ease-out, border-color 0.13s ease-out, color 0.13s ease-out;
+}
+
+.haru-servers-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  border-color: color-mix(in srgb, var(--text-main) 16%, var(--border-subtle));
+  color: var(--text-main);
+}
+
+.haru-servers-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.haru-servers-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-servers-btn--accent {
+  border-color: transparent;
+  background: var(--text-main);
+  color: var(--bg-base);
+  font-weight: 550;
+}
+
+.haru-servers-btn--accent:hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--text-main) 88%, var(--bg-base));
+  color: var(--bg-base);
+}
+
+.haru-servers-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--success) 30%, var(--border-subtle));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--success) 7%, var(--bg-surface));
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+.haru-servers-notice[data-tone='error'] {
+  border-color: color-mix(in srgb, var(--error) 34%, var(--border-subtle));
+  background: color-mix(in srgb, var(--error) 7%, var(--bg-surface));
+  color: var(--text-main);
+}
+

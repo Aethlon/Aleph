@@ -1,0 +1,298 @@
+/* Review inside the tabbed pane: one toolbar row instead of a title header and
+   a second row of tabs. */
+.haw-review-head-inline {
+  gap: 0.5rem;
+  padding: 0 0.4rem 0 0.75rem;
+}
+
+.haw-review-head-inline .haw-review-tabs-inline {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border-bottom: none;
+}
+
+.haw-review-head-inline .haw-review-head-actions {
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.haw-review-head-inline .haw-review-branch {
+  max-width: 9rem;
+}
+
+.haw-review-head-inline .haw-review-stat {
+  font-size: var(--haw-fs-xs);
+}
+/* -- Selection toolbar (quote an assistant reply) --------------------------- */
+
+.haw-selection-toolbar {
+  position: fixed;
+  z-index: 200;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--text-main) 9%, transparent);
+  border-radius: 9px;
+  background: var(--bg-panel);
+  box-shadow: var(--dock-shadow);
+}
+
+.haw-selection-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-selection-toolbar button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-selection-toolbar button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-selection-sep {
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: color-mix(in srgb, var(--text-main) 10%, transparent);
+}
+
+/* -- Quality gate panel ---------------------------------------------------- */
+/* Borderless by design: grouping comes from spacing and overlay backgrounds,
+   every colour from a theme token. */
+
+.haw-quality {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+}
+
+.haw-quality-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.haw-quality-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text-dim);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-toolbar select {
+  padding: 4px 6px;
+  border: none;
+  border-radius: 5px;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+}
+
+.haw-quality-target {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-quality-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  background: var(--overlay-hover);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-summary.ok {
+  color: var(--success);
+}
+
+.haw-quality-summary.fail {
+  color: var(--error);
+}
+
+.haw-quality-verdict {
+  font-weight: 600;
+}
+
+.haw-quality-summary .haw-quality-level,
+.haw-quality-summary span:not(.haw-quality-verdict):not(.haw-quality-truncated) {
+  color: var(--text-dim);
+}
+
+.haw-quality-level {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haw-quality-truncated {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.haw-quality-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  color: var(--text-main);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.45;
+}
+
+.haw-quality-confirm-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.haw-quality-note {
+  padding: 0.35rem 0.5rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--success);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.haw-quality-group-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-dim);
+  font-size: var(--haw-fs-2xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.haw-quality-finding {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(6rem, 14rem) minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--overlay-hover);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-finding.baselined {
+  opacity: 0.65;
+}
+
+.haw-quality-rule {
+  overflow: hidden;
+  color: var(--warning);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-quality-finding.strict .haw-quality-rule {
+  color: var(--error);
+}
+
+.haw-quality-loc {
+  overflow: hidden;
+  color: var(--text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-quality-message {
+  color: var(--text-main);
+  white-space: pre-wrap;
+}
+
+.haw-quality-tests summary,
+.haw-quality-checks summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-tests ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-check-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) 5rem minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 2px 4px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-quality-check-status.ran {
+  color: var(--success);
+}
+
+.haw-quality-check-status.timed_out,
+.haw-quality-check-status.failed {
+  color: var(--warning);
+}
+
+.haw-quality-check-status.unavailable,
+.haw-quality-check-status.skipped {
+  color: var(--text-faint);
+}
+
+.haw-quality-check-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-quality-target-sub {
+  color: var(--text-faint);
+}
+
+.haw-quality-live {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-size: var(--haw-fs-xs);
+}

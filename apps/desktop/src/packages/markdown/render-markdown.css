@@ -1,0 +1,426 @@
+/* Assistant replies only: Geist Sans, a fixed reading measure and calmer
+   leading. Scoping to the prose containers leaves tool rows, the composer and
+   the rest of the app on their own fonts. Code stays on --font-mono inside
+   MarkdownCode/ChatCodeBlock. */
+:is(.assistant-message-content, .haw-bubble-assistant, .haw-work-burst-message)
+  :is(.markdown-body, .assistant-markdown, .streaming-text) {
+  font-family: var(--font-assistant);
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+}
+
+:is(.assistant-message-content, .haw-bubble-assistant, .haw-work-burst-message)
+  :is(.markdown-body, .assistant-markdown)
+  > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, table) {
+  max-width: var(--font-assistant-measure);
+}
+
+/* A dense list or a nested checklist should not stretch to the thread edge
+   either; the measure above already caps the list box. */
+:is(.assistant-message-content, .haw-bubble-assistant, .haw-work-burst-message)
+  :is(.markdown-body, .assistant-markdown)
+  li
+  > :is(p, blockquote) {
+  max-width: var(--font-assistant-measure);
+}
+
+/* Ordered-list markers size to their content. A fixed 18px box let "10."
+   break after the digits on narrow messages. */
+.haru-md-list-marker {
+  display: inline-block;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* Chat images: bounded by the message column, previewed through the backend,
+   and never auto-fetched from a remote host. */
+.haru-md-image-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: 100%;
+  margin: 9px 0;
+  vertical-align: top;
+}
+
+.haru-md-image-button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: inherit;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.haru-md-image-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.haru-md-image {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: var(--bg-surface);
+}
+
+.haru-md-image-caption {
+  max-width: 100%;
+  color: var(--text-dim);
+  font-family: var(--font-assistant);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haru-md-image-loading,
+.haru-md-image-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(100%, 38rem);
+  margin: 8px 0;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-button);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-assistant);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.haru-md-image-loading {
+  align-items: center;
+  color: var(--text-dim);
+}
+
+.haru-md-image-note[data-tone='warn'] {
+  border-color: color-mix(in srgb, var(--warning) 34%, var(--border-subtle));
+}
+
+.haru-md-image-note-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--text-dim);
+}
+
+.haru-md-image-note[data-tone='warn'] .haru-md-image-note-icon {
+  color: var(--warning);
+}
+
+.haru-md-image-note-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haru-md-image-note-title {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haru-md-image-note-detail {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.haru-md-image-open {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 3px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: var(--font-3xs);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.haru-md-image-open:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-md-image-open:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .haru-md-image-note {
+    flex-wrap: wrap;
+  }
+
+  .haru-md-image-open {
+    align-self: flex-start;
+    margin-left: 23px;
+  }
+}
+
+/* The table wrapper is a keyboard-scrollable region; make its focus state
+   visible like every other interactive element. */
+.haru-md-table-wrap:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.haru-md-table-note {
+  margin: 0;
+  padding: 6px 14px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+/* Structured agent envelope: a report card instead of escaped JSON. */
+
+.haru-report {
+  margin: 2px 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  overflow: hidden;
+}
+
+.haru-report-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--text-main) 2.5%, transparent);
+}
+
+.haru-report-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.haru-report[data-done='false'] .haru-report-mark {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.haru-report-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.haru-report-state {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.haru-report[data-done='true'] .haru-report-state {
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--success);
+}
+
+.haru-report[data-done='false'] .haru-report-state {
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  color: var(--warning);
+}
+
+.haru-report-body {
+  padding: 14px 16px 2px;
+}
+
+.haru-report-body > :first-child,
+.haru-report-body .markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.haru-report-body > :last-child,
+.haru-report-body .markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.haru-report-section {
+  padding: 12px 16px 2px;
+}
+
+.haru-report-label {
+  margin-bottom: 7px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haru-report-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haru-report-findings > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.haru-report-bullet {
+  width: 5px;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 65%, transparent);
+  flex-shrink: 0;
+}
+
+.haru-report-finding-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.haru-report-finding-body {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  line-height: 1.55;
+}
+
+.haru-report-finding-body > :first-child,
+.haru-report-finding-body > :last-child {
+  margin: 0;
+}
+
+.haru-report-file {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-report-details {
+  margin: 3px 0 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.55;
+}
+
+.haru-report-summary {
+  margin: 12px 16px 16px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-button);
+  background: color-mix(in srgb, var(--bg-deep) 24%, transparent);
+}
+
+.haru-report-summary .haru-report-label {
+  margin-bottom: 3px;
+}
+
+.haru-report-summary-body {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  line-height: 1.55;
+}
+
+.haru-report-summary-body > :first-child,
+.haru-report-summary-body > :last-child {
+  margin: 0;
+}
+
+.haru-report-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+}
+
+.haru-report-spin {
+  animation: haru-report-spin 0.9s linear infinite;
+}
+
+@keyframes haru-report-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Lazy diagram cards. The mermaid/component chunks arrive after first paint, so
+   the placeholder reserves roughly one diagram row instead of collapsing the
+   prose and then pushing it down. */
+.haru-lazy-widget {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 88px;
+  max-height: 260px;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  overflow: auto;
+}
+
+.haru-lazy-widget-label {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haru-lazy-widget-source {
+  margin: 0;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-report-spin {
+    animation: none;
+  }
+}

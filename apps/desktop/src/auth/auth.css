@@ -1,0 +1,642 @@
+@import '../packages/ui/tokens/auth.css';
+/* Desktop Aleph account gate — full-screen split auth matching the dashboard:
+   dark form panel on the left, mirrored backdrop image on the right. */
+
+.aleph-auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-max);
+  display: flex;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--auth-color-1);
+  color: var(--auth-color-2);
+  font-family: 'Inter', var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aleph-auth-titlebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.aleph-auth-no-drag {
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+}
+
+/* Window controls are shared with the IDE window (window-chrome.css), but the
+   agent/crew windows load the auth gate without that stylesheet — define them
+   here too so they are always styled. */
+.aleph-auth-titlebar .haru-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  border: 1px solid var(--auth-color-3);
+  background: var(--auth-color-4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.aleph-auth-titlebar .haru-window-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--auth-color-5);
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.aleph-auth-titlebar .haru-window-ctrl:hover {
+  background: var(--auth-color-6);
+  color: var(--auth-color-7);
+}
+
+.aleph-auth-titlebar .haru-window-ctrl:active {
+  background: var(--auth-color-8);
+  color: var(--auth-color-7);
+}
+
+.aleph-auth-titlebar .haru-window-ctrl-close:hover {
+  background: var(--auth-color-9);
+  color: var(--auth-color-7);
+}
+
+.aleph-auth-titlebar .haru-window-ctrl:focus-visible {
+  outline: 1px solid var(--auth-color-10);
+  outline-offset: 1px;
+}
+
+/* Full-screen split: form left, image right ------------------------------- */
+
+.aleph-auth-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  height: 100svh;
+  background: var(--auth-color-1);
+  overflow: hidden;
+}
+
+.aleph-auth-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px clamp(28px, 4vw, 56px) 26px;
+  background: var(--auth-color-1);
+}
+
+.aleph-auth-panel-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.aleph-auth-panel-main::-webkit-scrollbar {
+  display: none;
+}
+
+.aleph-auth-media {
+  position: relative;
+  min-width: 0;
+  background: var(--auth-color-1);
+}
+
+.aleph-auth-media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% 46%;
+  transform: scaleX(-1);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Typography -------------------------------------------------------------- */
+
+.aleph-auth-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+
+.aleph-auth-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--auth-color-2);
+  text-align: left;
+}
+
+.aleph-auth-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--auth-color-11);
+  text-align: left;
+}
+
+/* Form -------------------------------------------------------------------- */
+
+.aleph-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.aleph-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aleph-auth-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--auth-color-12);
+}
+
+.aleph-auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.aleph-auth-input-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--auth-color-11);
+  pointer-events: none;
+  transition: color 0.14s ease;
+}
+
+.aleph-auth-input-wrap:focus-within .aleph-auth-input-icon {
+  color: var(--auth-color-2);
+}
+
+.aleph-auth-input {
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--auth-color-13);
+  border-radius: 8px;
+  background: var(--auth-color-14);
+  color: var(--auth-color-2);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.aleph-auth-input--icon {
+  padding-left: 34px;
+}
+
+.aleph-auth-input::placeholder {
+  color: var(--auth-color-15);
+}
+
+.aleph-auth-input:hover:not(:disabled) {
+  border-color: var(--auth-color-16);
+}
+
+.aleph-auth-input:focus-visible {
+  border-color: var(--auth-color-17);
+  background: var(--auth-color-18);
+  box-shadow: 0 0 0 3px var(--auth-color-19);
+  outline: none;
+}
+
+/* Hide the WebView2 / Edge native password reveal so only our eye button shows. */
+.aleph-auth-input::-ms-reveal,
+.aleph-auth-input::-ms-clear {
+  display: none;
+}
+
+/* Keep autofilled fields dark instead of the browser's light autofill fill. */
+.aleph-auth-input:-webkit-autofill,
+.aleph-auth-input:-webkit-autofill:hover,
+.aleph-auth-input:-webkit-autofill:focus,
+.aleph-auth-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--auth-color-2);
+  -webkit-box-shadow: 0 0 0 1000px var(--auth-color-20) inset;
+  caret-color: var(--auth-color-2);
+  transition: background-color 9999s ease-out 0s;
+}
+
+.aleph-auth-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aleph-auth-password-input {
+  padding-right: 42px;
+}
+
+.aleph-auth-eye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--auth-color-11);
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.aleph-auth-eye:hover:not(:disabled) {
+  background: var(--auth-color-21);
+  color: var(--auth-color-2);
+}
+
+.aleph-auth-eye:focus-visible {
+  outline: 1px solid var(--auth-color-10);
+  outline-offset: 1px;
+}
+
+.aleph-auth-eye:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aleph-auth-forgot-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.aleph-auth-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--auth-color-11);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.aleph-auth-link:hover {
+  color: var(--auth-color-2);
+}
+
+.aleph-auth-link:focus-visible {
+  outline: 1px solid var(--auth-color-10);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.aleph-auth-reset-link {
+  align-self: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--auth-color-11);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.aleph-auth-reset-link strong {
+  color: var(--auth-color-2);
+  font-weight: 550;
+}
+
+.aleph-auth-reset-link:hover strong {
+  color: var(--auth-color-7);
+}
+
+.aleph-auth-reset-link:focus-visible {
+  outline: 1px solid var(--auth-color-10);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.aleph-auth-reset-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Messages ---------------------------------------------------------------- */
+
+.aleph-auth-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--auth-color-13);
+  border-radius: 10px;
+  background: var(--auth-color-22);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.aleph-auth-message--error {
+  border-color: color-mix(in srgb, var(--auth-color-23) 34%, transparent);
+  background: color-mix(in srgb, var(--auth-color-23) 9%, transparent);
+  color: var(--auth-color-23);
+}
+
+.aleph-auth-message--notice {
+  border-color: var(--auth-color-6);
+  background: var(--auth-color-24);
+  color: var(--auth-color-12);
+}
+
+/* Primary button: dark elevated like the dashboard ------------------------ */
+
+.aleph-auth-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 40px;
+  margin-top: 2px;
+  padding: 0 16px;
+  border: 1px solid var(--auth-color-25);
+  border-radius: 8px;
+  background: var(--auth-color-26);
+  color: var(--auth-color-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  box-shadow: 0 1px 0 var(--auth-color-27) inset;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.14s ease;
+}
+
+.aleph-auth-primary:hover:not(:disabled) {
+  background: var(--auth-color-28);
+  border-color: var(--auth-color-16);
+}
+
+.aleph-auth-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  background: var(--auth-color-29);
+  border-color: var(--auth-color-30);
+}
+
+.aleph-auth-primary:focus-visible {
+  outline: 1px solid var(--auth-color-10);
+  outline-offset: 2px;
+}
+
+.aleph-auth-primary:disabled {
+  background: var(--auth-color-31);
+  color: var(--auth-color-15);
+  border-color: var(--auth-color-32);
+  cursor: not-allowed;
+}
+
+.aleph-auth-footnote {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--auth-color-11);
+  text-align: center;
+}
+
+.aleph-auth-checking {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0 4px;
+  font-size: 13px;
+  color: var(--auth-color-11);
+  text-align: center;
+}
+
+/* Wrong password: only the password field shakes and shows a red state ----- */
+
+.aleph-auth-field--error .aleph-auth-input {
+  border-color: color-mix(in srgb, var(--auth-color-23) 62%, var(--auth-color-13));
+  background: color-mix(in srgb, var(--auth-color-23) 5%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--auth-color-23) 14%, transparent);
+}
+
+.aleph-auth-field--error .aleph-auth-input:focus-visible {
+  border-color: color-mix(in srgb, var(--auth-color-23) 72%, var(--auth-color-13));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--auth-color-23) 18%, transparent);
+}
+
+.aleph-auth-field--error .aleph-auth-input-icon,
+.aleph-auth-field--error .aleph-auth-label {
+  color: var(--auth-color-23);
+}
+
+@keyframes aleph-auth-shake {
+  0% {
+    transform: translateX(0);
+  }
+  12% {
+    transform: translateX(-9px);
+  }
+  26% {
+    transform: translateX(8px);
+  }
+  42% {
+    transform: translateX(-6px);
+  }
+  58% {
+    transform: translateX(5px);
+  }
+  74% {
+    transform: translateX(-3px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.aleph-auth-shake {
+  animation: aleph-auth-shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Small windows: drop the image panel, keep the form full-width ----------- */
+
+@media (max-width: 900px) {
+  .aleph-auth-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aleph-auth-media {
+    display: none;
+  }
+  .aleph-auth-panel {
+    padding: 22px 24px;
+  }
+}
+
+/* Compact account exit for authenticated surfaces. Positioned in the titlebar
+   area, left of the custom window controls on agent/IDE/Crew and left of the
+   VANTA header's connection status. Icon-only but fully labelled for AT. */
+.aleph-auth-signout {
+  position: fixed;
+  top: 9px;
+  right: 146px;
+  z-index: var(--z-popover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-button);
+  background: color-mix(in srgb, var(--bg-deep) 82%, transparent);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out,
+    border-color 0.12s ease-out;
+}
+
+.aleph-auth-signout:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.aleph-auth-signout:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.aleph-auth-signout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aleph-auth-signout[data-surface='ide'] {
+  top: 8px;
+  right: 276px;
+}
+
+.aleph-auth-signout[data-surface='vanta'] {
+  top: 8px;
+  right: 110px;
+}
+
+@media (max-width: 960px) {
+  .aleph-auth-signout[data-surface='ide'] {
+    right: 146px;
+  }
+}
+
+@media (max-width: 720px) {
+  .aleph-auth-signout {
+    top: 46px;
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aleph-auth-input,
+  .aleph-auth-eye,
+  .aleph-auth-primary,
+  .aleph-auth-signout {
+    transition: none;
+  }
+  .aleph-auth-shake {
+    animation: none;
+  }
+}
+
+/* Sign-out toast on the auth screen: same warm-black surface as the gate. */
+.aleph-auth-toaster.haru-sonner-toaster {
+  z-index: 1300;
+}
+
+.aleph-auth-toaster .haru-sonner-toast {
+  border-color: var(--auth-color-33) !important;
+  background: var(--auth-color-34) !important;
+  color: var(--auth-color-2) !important;
+  box-shadow:
+    0 18px 44px -18px var(--auth-color-35),
+    0 2px 10px var(--auth-color-36) !important;
+}
+
+.aleph-auth-toaster .haru-sonner-title {
+  color: var(--auth-color-2);
+}
+
+.aleph-auth-toaster .haru-sonner-description {
+  color: var(--auth-color-12);
+}
+
+.aleph-auth-toaster .haru-sonner-toast[data-type='success'] .haru-sonner-icon {
+  color: var(--auth-color-37);
+}
+
+.aleph-auth-toaster .haru-sonner-close {
+  border-color: var(--auth-color-38) !important;
+  background: var(--auth-color-34) !important;
+  color: var(--auth-color-12) !important;
+}

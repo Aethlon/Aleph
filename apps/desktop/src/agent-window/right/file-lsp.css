@@ -1,0 +1,244 @@
+/* Read-only LSP results inside the agent window's file preview. On demand:
+   the panel only exists while the person has asked for symbols or diagnostics.
+   Token-only so every theme carries it. */
+
+.haw-file-lsp {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  max-height: min(42%, 260px);
+  min-height: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haw-file-lsp-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0 4px 0 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haw-file-lsp-title {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+}
+
+.haw-file-lsp-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin-left: auto;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.haw-file-lsp-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 6px 7px;
+}
+
+.haw-file-lsp-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 4px 3px;
+}
+
+.haw-file-lsp-chips > span {
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.haw-file-lsp-chips > span[data-tone='error'] {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.haw-file-lsp-chips > span[data-tone='warning'] {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.haw-file-lsp-chips > span[data-tone='info'] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.haw-file-lsp-chips > span[data-tone='hint'] {
+  color: var(--text-faint);
+}
+
+.haw-file-lsp-chips > span[data-tone='confirmed'] {
+  color: var(--success);
+}
+
+.haw-file-lsp-chips > span[data-tone='pending'] {
+  color: var(--warning);
+}
+
+.haw-file-lsp-note {
+  margin: 2px 4px 5px;
+  color: var(--text-faint);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.haw-file-lsp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-file-lsp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-file-lsp-row:hover,
+.haw-file-lsp-row:focus-visible {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-file-lsp-kind {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.haw-file-lsp-kind[data-tone='error'] {
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  color: var(--error);
+}
+
+.haw-file-lsp-kind[data-tone='warning'] {
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  color: var(--warning);
+}
+
+.haw-file-lsp-kind[data-tone='info'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.haw-file-lsp-kind[data-tone='hint'],
+.haw-file-lsp-kind[data-tone='symbol'] {
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+}
+
+.haw-file-lsp-label {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.haw-file-lsp-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.haw-file-lsp-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-file-lsp-source {
+  flex: 0 1 auto;
+  max-width: 42%;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-file-lsp-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 9px 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.haw-file-lsp-state small {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.haw-file-lsp-state--ok {
+  color: var(--success);
+}
+
+.haw-file-lsp-state--error {
+  color: var(--error);
+}
+
+.haw-file-lsp-state--error > span {
+  color: var(--text-muted);
+}
+
+/* The row a result points at. This is a line highlight, not an invented
+   token range; the backend's line/column is the only position we render. */
+.haw-file-line.is-lsp-target {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}

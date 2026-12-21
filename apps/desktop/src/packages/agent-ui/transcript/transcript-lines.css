@@ -1,0 +1,125 @@
+/* Quiet transcript lines: markers, system notices and terminal run rows.
+   Text on the surface ladder - no card, border or icon tile. */
+
+.haru-marker-line,
+.haru-notice-line > summary,
+.haru-thread-run-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 1px 0;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haru-marker-line-label {
+  flex: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.haru-marker-line-detail {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-marker-line[data-tone='warning'] .haru-marker-line-label {
+  color: var(--warning);
+}
+
+.haru-notice-line {
+  min-width: 0;
+}
+
+.haru-notice-line > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.haru-notice-line > summary::-webkit-details-marker {
+  display: none;
+}
+
+.haru-notice-line > summary:hover .haru-marker-line-label {
+  color: var(--text-main);
+}
+
+.haru-notice-line-raw {
+  max-height: 14rem;
+  margin: 3px 0 2px 14px;
+  overflow: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-thread-run-line-icon {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  color: var(--text-faint);
+}
+
+.haru-thread-run-line-label {
+  flex: none;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.haru-thread-run-line-reason {
+  min-width: 0;
+  color: var(--text-faint);
+  overflow-wrap: anywhere;
+}
+
+.haru-thread-run-line[data-outcome='failed'] .haru-thread-run-line-icon,
+.haru-thread-run-line[data-outcome='failed'] .haru-thread-run-line-label {
+  color: var(--error);
+}
+
+.haru-thread-run-line[data-outcome='stopped'] .haru-thread-run-line-icon {
+  color: var(--warning);
+}
+
+.haru-thread-run-line[data-outcome='interrupted'] .haru-thread-run-line-icon {
+  color: var(--warning);
+}
+
+/* A final assistant reply held until the durable transcript catches up. */
+.haru-held-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.haru-held-reply-label {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.4;
+}
+
+.haru-held-reply[data-outcome='stopped'] .haru-held-reply-label,
+.haru-held-reply[data-outcome='interrupted'] .haru-held-reply-label {
+  color: var(--warning);
+}
+
+.haru-held-reply[data-outcome='failed'] .haru-held-reply-label {
+  color: var(--error);
+}

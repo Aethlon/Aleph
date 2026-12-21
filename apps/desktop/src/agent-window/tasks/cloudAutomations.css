@@ -1,0 +1,424 @@
+/* Automations page: minimal shadcn table styled for the HARU shell. */
+.haru-automations-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px 26px 32px;
+  background: var(--bg-base, var(--bg-deep));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-automations-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.haru-automations-head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.haru-automations-head p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.haru-automations-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.haru-automations-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-automations-icon-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-automations-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  border-radius: 9px;
+  background: var(--text-main);
+  color: var(--bg-deep);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.12s ease-out;
+}
+
+.haru-automations-primary:hover {
+  opacity: 0.88;
+}
+
+.haru-automations-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.haru-automations-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.haru-automations-btn:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-automations-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--error) 35%, var(--border-subtle));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+  font-size: 12px;
+}
+
+.haru-automations-error button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.haru-automations-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.haru-automations-skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.haru-automations-skeletons span {
+  height: 36px;
+  border-radius: 8px;
+  background: var(--overlay-hover);
+  animation: haru-automations-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes haru-automations-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.haru-automations-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 44px 20px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.haru-automations-empty strong {
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.haru-automations-empty .haru-automations-primary {
+  margin-top: 6px;
+}
+
+/* shadcn Table primitive overrides for the agent window (no Tailwind reset). */
+.haru-automations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+.haru-automations-table thead tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-automations-table th {
+  padding: 10px 14px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.haru-automations-table td {
+  padding: 11px 14px;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.haru-automations-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.12s ease-out;
+}
+
+.haru-automations-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.haru-automations-table tbody tr:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-automations-name {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-automations-prompt {
+  display: block;
+  margin-top: 2px;
+  max-width: 320px;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-automations-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.haru-automations-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.haru-automations-badge[data-tone='success'] {
+  color: var(--success, var(--text-main));
+  border-color: color-mix(in srgb, var(--success, var(--text-main)) 30%, var(--border-subtle));
+}
+
+.haru-automations-badge[data-tone='error'] {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 30%, var(--border-subtle));
+}
+
+.haru-automations-badge[data-tone='active'] {
+  color: var(--text-main);
+  border-color: var(--border-strong, var(--border-subtle));
+}
+
+.haru-automations-last {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.haru-automations-when {
+  color: var(--text-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.haru-automations-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.haru-automations-link:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-automations-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.haru-automations-row-actions button,
+.haru-automations-confirm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.haru-automations-row-actions button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-automations-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.haru-automations-confirm .haru-automations-danger {
+  border-color: color-mix(in srgb, var(--error) 35%, var(--border-subtle));
+  color: var(--error);
+}
+
+.haru-automations-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-sans);
+}
+
+.haru-automations-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.haru-automations-form input[type='text'],
+.haru-automations-form textarea,
+.haru-automations-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface, var(--bg-card));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.haru-automations-form textarea {
+  resize: vertical;
+}
+
+.haru-automations-form input[type='text']:focus,
+.haru-automations-form textarea:focus,
+.haru-automations-form select:focus {
+  border-color: var(--border-strong, var(--border-subtle));
+}
+
+.haru-automations-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.haru-automations-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  color: var(--text-main) !important;
+}
+
+.haru-automations-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.haru-automations-spin {
+  animation: haru-automations-rotate 0.9s linear infinite;
+}
+
+@keyframes haru-automations-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

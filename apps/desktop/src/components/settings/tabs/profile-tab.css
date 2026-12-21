@@ -1,0 +1,153 @@
+/* Settings → Profile: quiet account card + link rows. */
+
+.haru-profile-page {
+  max-width: 720px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-card);
+}
+
+.haru-profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-surface));
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.haru-profile-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-profile-identity strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-profile-identity > span:not(.haru-profile-status) {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-profile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-profile-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 16%, transparent);
+}
+
+.haru-profile-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+}
+
+.haru-profile-btn-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.haru-profile-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease-out, border-color 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-profile-link-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--text-main) 14%, var(--border-subtle));
+  background: var(--overlay-hover);
+}
+
+.haru-profile-link-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-profile-link-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.haru-profile-link-btn.is-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.haru-profile-link-btn.is-quiet:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-profile-link-btn.is-danger {
+  border-color: color-mix(in srgb, var(--error) 28%, var(--border-subtle));
+  color: var(--error);
+}
+
+.haru-profile-link-btn.is-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--error) 44%, var(--border-subtle));
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+}
+
+.haru-profile-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}

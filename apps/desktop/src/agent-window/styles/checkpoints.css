@@ -1,0 +1,430 @@
+/* -- Checkpoints and artifacts ----------------------------------------------- */
+
+.haru-checkpoint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 2px 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  flex-wrap: nowrap;
+}
+
+.haru-checkpoint::before,
+.haru-checkpoint::after {
+  content: '';
+  flex: 1 1 24px;
+  min-width: 16px;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.haru-checkpoint[data-kind='compaction']::before,
+.haru-checkpoint[data-kind='compaction']::after {
+  background: color-mix(in srgb, var(--warning) 28%, var(--border-subtle));
+}
+
+/* Instruction reloads are transcript annotations, not state transitions:
+   left-aligned, no rule, no icon. */
+.haru-checkpoint[data-kind='instructions'] {
+  justify-content: flex-start;
+  gap: 7px;
+}
+
+.haru-checkpoint[data-kind='instructions']::before,
+.haru-checkpoint[data-kind='instructions']::after {
+  display: none;
+}
+
+.haru-checkpoint-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--text-faint);
+}
+
+.haru-checkpoint-title {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.haru-checkpoint-description {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-checkpoint-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.haru-checkpoint:has(.haru-checkpoint-content) {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.haru-checkpoint:has(.haru-checkpoint-content)::before,
+.haru-checkpoint:has(.haru-checkpoint-content)::after {
+  display: none;
+}
+
+.haru-checkpoint-actions button {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+.haru-checkpoint-actions button:hover {
+  border-color: var(--border-subtle);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-checkpoint-content {
+  flex-basis: 100%;
+  margin: 6px 0 2px 34px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  max-height: 260px;
+  overflow: auto;
+}
+
+.haru-artifact-card {
+  width: 100%;
+  margin: 0.25rem 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.haru-artifact-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-artifact-head:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-artifact-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.haru-artifact-title {
+  color: var(--text-main);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-artifact-kind {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.haru-artifact-time {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-checkpoint-markdown {
+  max-height: 520px;
+  overflow: auto;
+  padding: 2px 12px 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-artifact-loading,
+.haru-artifact-error {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+
+.haru-artifact-error {
+  color: var(--error);
+}
+
+.haw-files-card-totals {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  flex-shrink: 0;
+}
+
+.haw-files-card-totals .is-add,
+.haw-files-list-lines .is-add {
+  color: var(--success);
+}
+
+.haw-files-card-totals .is-del,
+.haw-files-list-lines .is-del {
+  color: var(--error);
+}
+
+.haw-files-list-lines {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-checkpoint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(var(--haw-column) - 2.4rem);
+  margin: 0 auto 6px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--text-main) 7%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg-surface) 64%, transparent);
+}
+
+.haw-checkpoint-bar.is-running {
+  opacity: 0.72;
+}
+
+.haw-checkpoint-bar-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 4px 2px 0;
+  outline: none;
+}
+
+.haw-checkpoint-bar-main:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+.haw-checkpoint-bar-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.haw-checkpoint-bar-copy {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haw-checkpoint-bar-title {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.haw-checkpoint-bar-meta {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.haw-checkpoint-bar-chevron {
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  color: var(--text-faint);
+  transition: transform 0.15s ease;
+}
+
+.haw-checkpoint-bar-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.haw-checkpoint-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.haw-checkpoint-bar .haw-mini-btn {
+  height: 24px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  font-size: var(--haw-fs-2xs);
+}
+
+.haw-checkpoint-bar .haw-checkpoint-restore {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.haw-checkpoint-bar .haw-checkpoint-restore:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.haw-checkpoint-bar-files {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-basis: 100%;
+  max-height: 240px;
+  overflow: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-checkpoint-bar-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.haw-checkpoint-bar-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-checkpoint-bar-lines {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.haw-checkpoint-bar-lines .is-add {
+  color: var(--success);
+}
+
+.haw-checkpoint-bar-lines .is-del {
+  color: var(--error);
+}
+
+.haw-checkpoint-bar-empty,
+.haw-checkpoint-bar-error {
+  margin: 4px 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.haw-checkpoint-bar-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--error);
+}
+
+.haw-composer {
+  position: relative;
+}
+
+.haw-composer-drop {
+  position: absolute;
+  inset: -4px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-panel) 86%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  pointer-events: none;
+}
+
+.haw-composer-command-note {
+  margin: 6px 12px 0;
+  padding: 5px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  white-space: pre-line;
+}
+

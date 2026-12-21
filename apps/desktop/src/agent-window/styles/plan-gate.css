@@ -1,0 +1,119 @@
+/* -- Plan-first gate -------------------------------------------------------- */
+
+.haw-conv-plan {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border-subtle));
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-surface));
+}
+
+.haw-conv-plan-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haw-conv-plan-copy > span {
+  color: var(--text-main);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+}
+
+.haw-conv-plan-copy p {
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--text-dim);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.45;
+}
+.haw-user-quote {
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--text-main) 4%, transparent);
+  color: var(--text-muted);
+  font-style: normal;
+  font-size: 0.94em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.haw-user-quote:last-child {
+  margin-bottom: 0;
+}
+.haw-composer-attachments {
+  max-height: 92px;
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem 0;
+  scrollbar-width: thin;
+}
+.haw-conv-queue {
+  margin-bottom: 6px;
+}
+/* A visibly streaming thread whose terminal event was missed must offer a way
+   out instead of sitting in Steer mode forever. */
+.haw-run-reconcile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  color: var(--text-muted);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.4;
+}
+.haw-run-reconcile > span {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.haw-run-reconcile > button {
+  flex-shrink: 0;
+}
+/* Per-message boundary: one malformed row must stay readable as plain text. */
+.haw-message-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-left: 2px solid color-mix(in srgb, var(--warning) 55%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  line-height: 1.55;
+}
+.haw-message-fallback-role {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.haw-message-fallback-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.haw-message-fallback-note {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+.haw-composer-attach-error {
+  margin-bottom: 6px;
+  color: var(--error);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.45;
+}

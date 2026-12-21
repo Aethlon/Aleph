@@ -1,0 +1,130 @@
+/* Structured quote drafts in the composer: quote + optional comment, visible
+   before sending instead of raw `>` lines in the textarea. */
+.haw-composer-quotes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.haw-composer-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: min(420px, 100%);
+  padding: 6px 7px 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-panel) 46%, transparent);
+  transition:
+    background 0.14s ease-out,
+    border-color 0.14s ease-out;
+}
+
+.haw-composer-quote[data-saved] {
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 4%, var(--bg-panel) 46%);
+}
+
+.haw-composer-quote-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haw-composer-quote-text {
+  max-height: 2.9em;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haw-composer-quote-commentrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haw-composer-quote-comment {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.4;
+}
+
+.haw-composer-quote-comment::placeholder {
+  color: var(--text-faint);
+}
+
+.haw-composer-quote-savehint {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+
+.haw-composer-quote:focus-within .haw-composer-quote-savehint,
+.haw-composer-quote[data-saved] .haw-composer-quote-savehint {
+  opacity: 0.8;
+}
+
+.haw-composer-quote[data-saved] .haw-composer-quote-savehint {
+  color: var(--success);
+}
+
+.haw-composer-quote-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  opacity: 0.65;
+  cursor: pointer;
+  transition:
+    opacity 0.12s ease-out,
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-composer-quote-remove:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+  opacity: 1;
+}
+
+/* Turn navigator replaces the thread scrollbar: one tick per user prompt,
+   click to jump. The scroll container keeps native wheel/touch scrolling. */
+.haw-conv-scroll {
+  scrollbar-width: none;
+}
+
+.haw-conv-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.haw-conv-body-row {
+  position: relative;
+}
+

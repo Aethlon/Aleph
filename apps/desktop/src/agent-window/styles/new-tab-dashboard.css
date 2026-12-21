@@ -1,0 +1,183 @@
+/* -- New-tab dashboard ----------------------------------------------------- */
+
+.haw-launcher-home {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--haw-space-3);
+}
+
+.haw-launcher-home .haw-right-launcher-head {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+}
+
+.haw-launcher-search {
+  display: flex;
+  align-items: center;
+  gap: var(--haw-space-2);
+  height: 40px;
+  padding: 0 var(--haw-space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-faint);
+}
+
+.haw-launcher-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+}
+
+.haw-launcher-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  outline: none;
+}
+
+.haw-launcher-search input::placeholder {
+  color: var(--text-faint);
+}
+
+.haw-launcher-search kbd {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.haw-launcher-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haw-space-2);
+}
+
+.haw-launcher-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+}
+
+.haw-launcher-section-head > span {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-weight: 400;
+}
+
+.haw-launcher-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--haw-space-2);
+}
+
+.haw-launcher-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--haw-space-3);
+  min-height: 80px;
+  padding: var(--haw-space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-surface) 76%, transparent);
+  color: var(--text-dim);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-launcher-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-surface);
+  color: var(--accent);
+}
+
+.haw-launcher-card span {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haw-launcher-suggested {
+  display: flex;
+  gap: var(--haw-space-2);
+  flex-wrap: wrap;
+}
+
+.haw-launcher-suggestion {
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--haw-space-1);
+  padding: var(--haw-space-3) var(--haw-space-2) var(--haw-space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haw-launcher-suggestion:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-surface);
+}
+
+.haw-launcher-suggestion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haw-launcher-suggestion-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haw-launcher-suggestion small {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haw-launcher-empty {
+  padding: 12px 8px;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+@container (max-width: 560px) {
+  .haw-launcher-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

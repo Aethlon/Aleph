@@ -1,0 +1,289 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`semantic syntax palette > snapshots the semantic mapping 1`] = `
+[
+  {
+    "id": "keyword",
+    "lezer": [
+      "tok-keyword",
+      "tok-moduleKeyword",
+      "tok-operatorKeyword",
+      "tok-controlKeyword",
+      "tok-definitionKeyword",
+      "tok-self",
+    ],
+    "monaco": [
+      "keyword",
+      "keyword.control",
+      "keyword.declaration",
+      "keyword.json",
+      "storage",
+      "storage.type",
+      "storage.modifier",
+    ],
+  },
+  {
+    "id": "string",
+    "lezer": [
+      "tok-string",
+      "tok-docString",
+      "tok-character",
+      "tok-attributeValue",
+      "tok-color",
+    ],
+    "monaco": [
+      "string",
+      "string.quote",
+      "string.value",
+      "string.html",
+      "string.xml",
+      "attribute.value",
+    ],
+  },
+  {
+    "id": "number",
+    "lezer": [
+      "tok-number",
+      "tok-integer",
+      "tok-float",
+      "tok-unit",
+    ],
+    "monaco": [
+      "number",
+      "number.hex",
+      "number.float",
+      "number.binary",
+      "number.octal",
+    ],
+  },
+  {
+    "id": "constant",
+    "lezer": [
+      "tok-bool",
+      "tok-null",
+      "tok-literal",
+      "tok-constant",
+      "tok-atom",
+      "tok-changed",
+    ],
+    "monaco": [
+      "constant",
+      "constant.language",
+      "constant.character",
+      "constant.other",
+    ],
+  },
+  {
+    "id": "comment",
+    "lezer": [
+      "tok-comment",
+      "tok-lineComment",
+      "tok-blockComment",
+      "tok-docComment",
+      "tok-meta",
+      "tok-documentMeta",
+      "tok-processingInstruction",
+      "tok-annotation",
+    ],
+    "monaco": [
+      "comment",
+      "comment.doc",
+      "comment.line",
+      "comment.block",
+    ],
+  },
+  {
+    "id": "function",
+    "lezer": [
+      "tok-function",
+      "tok-standard",
+    ],
+    "monaco": [
+      "function",
+      "entity.name.function",
+      "support.function",
+      "builtin",
+      "variable.function",
+      "entity.name.function.member",
+    ],
+  },
+  {
+    "id": "type",
+    "lezer": [
+      "tok-typeName",
+      "tok-className",
+      "tok-namespace",
+      "tok-labelName",
+      "tok-macroName",
+    ],
+    "monaco": [
+      "type",
+      "type.identifier",
+      "typeParameter",
+      "entity.name.type",
+      "entity.name.class",
+      "entity.name.namespace",
+      "class",
+      "interface",
+      "struct",
+      "enum",
+      "namespace",
+      "support.type",
+      "support.class",
+    ],
+  },
+  {
+    "id": "variable",
+    "lezer": [
+      "tok-variableName",
+      "tok-name",
+    ],
+    "monaco": [
+      "variable",
+      "variable.name",
+      "variable.other",
+      "identifier",
+      "name",
+    ],
+  },
+  {
+    "id": "parameter",
+    "lezer": [],
+    "monaco": [
+      "parameter",
+      "variable.parameter",
+    ],
+  },
+  {
+    "id": "property",
+    "lezer": [
+      "tok-propertyName",
+    ],
+    "monaco": [
+      "property",
+      "variable.property",
+      "member",
+      "field",
+      "string.key",
+    ],
+  },
+  {
+    "id": "operator",
+    "lezer": [
+      "tok-operator",
+      "tok-derefOperator",
+      "tok-arithmeticOperator",
+      "tok-logicOperator",
+      "tok-bitwiseOperator",
+      "tok-compareOperator",
+      "tok-updateOperator",
+      "tok-definitionOperator",
+      "tok-typeOperator",
+      "tok-controlOperator",
+    ],
+    "monaco": [
+      "operator",
+      "keyword.operator",
+      "delimiter.operator",
+    ],
+  },
+  {
+    "id": "punctuation",
+    "lezer": [
+      "tok-punctuation",
+      "tok-separator",
+      "tok-bracket",
+      "tok-angleBracket",
+      "tok-squareBracket",
+      "tok-paren",
+      "tok-brace",
+      "tok-comma",
+      "tok-delimiter",
+      "tok-content",
+    ],
+    "monaco": [
+      "delimiter",
+      "delimiter.bracket",
+      "delimiter.parenthesis",
+      "delimiter.curly",
+      "delimiter.square",
+      "delimiter.html",
+      "punctuation",
+    ],
+  },
+  {
+    "id": "tag",
+    "lezer": [
+      "tok-tagName",
+    ],
+    "monaco": [
+      "tag",
+      "entity.name.tag",
+      "tag.html",
+    ],
+  },
+  {
+    "id": "attribute",
+    "lezer": [
+      "tok-attributeName",
+      "tok-url",
+      "tok-link",
+    ],
+    "monaco": [
+      "attribute.name",
+    ],
+  },
+  {
+    "id": "regexp",
+    "lezer": [
+      "tok-regexp",
+      "tok-special",
+    ],
+    "monaco": [
+      "regexp",
+      "string.regexp",
+    ],
+  },
+  {
+    "id": "escape",
+    "lezer": [
+      "tok-escape",
+    ],
+    "monaco": [
+      "string.escape",
+    ],
+  },
+  {
+    "id": "invalid",
+    "lezer": [
+      "tok-invalid",
+    ],
+    "monaco": [
+      "invalid",
+      "invalid.illegal",
+    ],
+  },
+  {
+    "id": "diff-added",
+    "lezer": [
+      "tok-inserted",
+    ],
+    "monaco": [
+      "markup.inserted",
+      "diff.inserted",
+      "inserted",
+    ],
+  },
+  {
+    "id": "diff-removed",
+    "lezer": [
+      "tok-deleted",
+    ],
+    "monaco": [
+      "markup.deleted",
+      "diff.deleted",
+      "deleted",
+    ],
+  },
+]
+`;

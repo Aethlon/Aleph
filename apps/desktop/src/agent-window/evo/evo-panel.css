@@ -1,0 +1,1965 @@
+/* EVO panel — full-screen surface built only from theme tokens. */
+
+.haw-evo-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haw-evo-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  flex-shrink: 0;
+  min-height: 54px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+}
+
+.haw-evo-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.haw-evo-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+
+.haw-evo-back:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-evo-back:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-evo-topbar-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.haw-evo-topbar-title strong {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.haw-evo-topbar-title span {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.haw-evo-topbar .haw-evo-scope {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.haw-evo-topbar .haw-evo-scope code {
+  max-width: 420px;
+}
+
+.haw-evo-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.haw-evo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 20px 22px 48px;
+  box-sizing: border-box;
+}
+
+.haw-evo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.haw-evo-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haw-evo-hero-kicker {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.haw-evo-hero-title {
+  margin: 0;
+  font-size: var(--font-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.haw-evo-hero-text {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.55;
+}
+
+.haw-evo-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-hero-facts strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.haw-evo-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-evo-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  opacity: 0.72;
+}
+
+.haw-evo-steps li[data-state='current'] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  opacity: 1;
+}
+
+.haw-evo-steps li[data-state='done'] {
+  opacity: 1;
+}
+
+.haw-evo-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--overlay-active);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-steps li[data-state='done'] .haw-evo-step-index {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: var(--success);
+}
+
+.haw-evo-steps li[data-state='current'] .haw-evo-step-index {
+  background: var(--accent);
+  color: var(--bg-deep);
+}
+
+.haw-evo-steps strong {
+  display: block;
+  font-size: var(--font-2xs);
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.haw-evo-steps p {
+  margin: 2px 0 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+}
+
+.haw-evo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.haw-evo-main,
+.haw-evo-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.haw-evo-side .haw-evo-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.haw-evo-policy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-policy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haw-evo-policy-head strong {
+  font-size: var(--font-2xs);
+  font-weight: 550;
+}
+
+.haw-evo-policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-evo-policy-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-policy-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--text-faint);
+}
+
+.haw-evo-policy-list li[data-on='true'] .haw-evo-policy-dot {
+  background: var(--success);
+}
+
+.haw-evo-policy-label {
+  flex: 0 0 150px;
+  color: var(--text-muted);
+}
+
+.haw-evo-policy-list code {
+  min-width: 0;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .haw-evo-hero,
+  .haw-evo-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .haw-evo-topbar {
+    padding: 8px 12px;
+  }
+
+  .haw-evo-page {
+    padding: 14px 12px 36px;
+  }
+
+  .haw-evo-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .haw-evo-policy-label {
+    flex-basis: 110px;
+  }
+}
+
+.haw-evo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+}
+
+.haw-evo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.haw-evo-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.haw-evo-scope code {
+  max-width: 280px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.haw-evo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.haw-evo-actions .haw-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.haw-evo-note,
+.haw-evo-report {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-evo-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  color: var(--error);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.haw-evo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 26px 12px;
+  color: var(--text-dim);
+  font-size: var(--font-2xs);
+}
+
+.haw-evo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haw-evo-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haw-evo-section-head h3 {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.haw-evo-count {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-active {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-card);
+}
+
+.haw-evo-active-title,
+.haw-evo-strategy-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haw-evo-active-title strong {
+  font-size: var(--haw-fs-md);
+  font-weight: 600;
+}
+
+.haw-evo-version {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-evo-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.haw-evo-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-evo-metrics dt {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.haw-evo-metrics dd {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+
+.haw-evo-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.haw-evo-chip[data-status='active'] {
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.haw-evo-chip[data-status='retired'] {
+  color: var(--text-faint);
+}
+
+.haw-evo-list,
+.haw-evo-episodes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-evo-strategy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  font-size: var(--font-2xs);
+}
+
+.haw-evo-strategy.is-active {
+  background: var(--accent-soft);
+}
+
+.haw-evo-strategy-name {
+  flex: 1 1 140px;
+}
+
+.haw-evo-strategy-name strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-evo-stat {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+}
+
+.haw-evo-episode {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-episode-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haw-evo-episode-head strong {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-evo-episode-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.haw-evo-badge {
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haw-evo-badge[data-ok='true'] {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.haw-evo-badge[data-ok='false'] {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.haw-evo-time {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+}
+
+.haw-evo-episode-context,
+.haw-evo-episode-evidence {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-episode-context {
+  color: var(--text-muted);
+}
+
+.haw-evo-episode-evidence {
+  color: var(--text-dim);
+}
+
+.haw-evo-quiet {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-evo-goal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-card);
+}
+
+.haw-evo-goal-objective {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-evo-goal-line {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-goal-line span {
+  flex: 0 0 54px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.haw-evo-genome {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-genome-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haw-evo-genome-row span {
+  flex: 0 0 82px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.haw-evo-genome-row code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.haw-evo-benchmark {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-benchmark-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.haw-evo-benchmark-message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-evo-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-skill-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haw-evo-skill-head strong {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-evo-skill-head .haw-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.haw-evo-skill-desc,
+.haw-evo-skill-content {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-skill-desc {
+  color: var(--text-muted);
+}
+
+.haw-evo-skill-content {
+  color: var(--text-dim);
+}
+
+@media (max-width: 560px) {
+  .haw-evo-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .haw-evo-scope code {
+    max-width: 180px;
+  }
+}
+
+.haw-evo-proposal-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* -- Decision summary, guidance, progress --------------------------------- */
+
+.haw-evo-why {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-why-label {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haw-evo-why p {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-evo-why-meta {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.haw-evo-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-progress-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+}
+
+.haw-evo-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.2s ease-out;
+}
+
+.haw-evo-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
+}
+
+.haw-evo-guidance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haw-evo-guidance-head strong {
+  font-weight: 550;
+}
+
+.haw-evo-guidance-text {
+  max-height: 180px;
+  margin: 0;
+  overflow: auto;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* -- Genome diff ---------------------------------------------------------- */
+
+.haw-evo-genome-caption {
+  margin: 0 0 2px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+}
+
+.haw-evo-genome-values {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-evo-genome-row.is-changed {
+  padding: 3px 6px;
+  margin-inline: -6px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.haw-evo-genome-prev {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-faint) 60%, transparent);
+}
+
+/* -- History timeline ----------------------------------------------------- */
+
+.haw-evo-section.is-focused {
+  padding: 8px;
+  margin-inline: -8px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.haw-evo-history {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-evo-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-evo-history-item.is-highlighted {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 7%, var(--overlay-hover));
+}
+
+.haw-evo-history-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.haw-evo-history-head .haw-evo-time {
+  margin-left: auto;
+}
+
+.haw-evo-history-transition {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-history-transition strong {
+  font-weight: 550;
+}
+
+.haw-evo-history-reason {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haw-evo-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-chip[data-status='promoted'] {
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.haw-evo-chip[data-status='rollback'],
+.haw-evo-chip[data-status='auto_rollback'] {
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.haw-evo-chip[data-status='rejected'],
+.haw-evo-chip[data-status='regressed'] {
+  border-color: color-mix(in srgb, var(--error) 35%, transparent);
+  background: color-mix(in srgb, var(--error) 9%, transparent);
+  color: var(--error);
+}
+
+/* -- Rollback confirmation + episode tools -------------------------------- */
+
+.haw-evo-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border-subtle));
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+}
+
+.haw-evo-confirm p {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haw-evo-confirm-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.haw-evo-confirm-actions .haw-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.haw-evo-episode-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.haw-evo-select {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-episode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.haw-evo-episode-actions .haw-mini-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--font-3xs);
+}
+
+/* -- Readability + layout pass --------------------------------------------
+   Wider page, larger type, flat surfaces, structured strategy rows and a
+   horizontal learning path. Keeps every existing class and behavior. */
+
+.haw-evo-topbar {
+  min-height: 58px;
+  gap: 12px 20px;
+  padding: 10px 24px;
+}
+
+.haw-evo-topbar-left {
+  gap: 14px;
+}
+
+.haw-evo-back {
+  height: 32px;
+  padding: 0 12px 0 9px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.haw-evo-topbar-title strong {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.haw-evo-topbar-title span {
+  margin-top: 1px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.haw-evo-topbar .haw-evo-scope {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.haw-evo-topbar .haw-evo-scope code {
+  max-width: 460px;
+  padding: 4px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.haw-evo-actions {
+  gap: 6px;
+  margin-left: auto;
+}
+
+.haw-evo-actions .haw-mini-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  gap: 6px;
+}
+
+.haw-evo-page {
+  width: min(1320px, 100%);
+  gap: 22px;
+  padding: 24px 28px 56px;
+}
+
+/* Hero: summary on top, four steps as one quiet horizontal path. */
+.haw-evo-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+}
+
+.haw-evo-hero-main {
+  gap: 8px;
+}
+
+.haw-evo-hero-kicker {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.haw-evo-hero-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.haw-evo-hero-text {
+  max-width: 74ch;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.haw-evo-hero-facts {
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.haw-evo-hero-facts span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-hero-facts strong {
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.haw-evo-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-evo-steps li {
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-deep);
+  opacity: 1;
+}
+
+.haw-evo-steps li[data-state='upcoming'] {
+  opacity: 0.58;
+}
+
+.haw-evo-steps li[data-state='current'] {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-deep));
+}
+
+.haw-evo-step-index {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+
+.haw-evo-steps strong {
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.haw-evo-steps p {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.haw-evo-layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.haw-evo-main,
+.haw-evo-side {
+  gap: 20px;
+}
+
+.haw-evo-section {
+  gap: 10px;
+}
+
+.haw-evo-section-head {
+  min-height: 24px;
+}
+
+.haw-evo-section-head h3 {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.haw-evo-count {
+  font-size: 10.5px;
+}
+
+.haw-evo-active {
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.haw-evo-active-title {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.haw-evo-active-title strong {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.haw-evo-version {
+  font-size: 10.5px;
+}
+
+.haw-evo-chip {
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+.haw-evo-desc {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.haw-evo-why {
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-why-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
+}
+
+.haw-evo-why p {
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.haw-evo-why-meta {
+  font-size: 10px;
+}
+
+.haw-evo-metrics {
+  gap: 8px;
+}
+
+.haw-evo-metrics > div {
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-metrics dt {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.haw-evo-metrics dd {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haw-evo-side .haw-evo-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.haw-evo-progress {
+  gap: 6px;
+}
+
+.haw-evo-progress-head {
+  font-size: 11px;
+}
+
+.haw-evo-progress-track {
+  height: 5px;
+}
+
+.haw-evo-policy {
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-policy-head strong {
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.haw-evo-policy-list {
+  gap: 0;
+}
+
+.haw-evo-policy-list li {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 9px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+  font-size: 11.5px;
+}
+
+.haw-evo-policy-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.haw-evo-policy-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 0;
+  align-self: center;
+}
+
+.haw-evo-policy-label {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.haw-evo-policy-list code {
+  text-align: right;
+  color: var(--text-main);
+  font-size: 11px;
+}
+
+.haw-evo-quiet {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.haw-evo-guidance {
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-guidance-head {
+  font-size: 11.5px;
+}
+
+.haw-evo-guidance-text {
+  max-height: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.haw-evo-genome {
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-genome-caption {
+  font-size: 10.5px;
+}
+
+.haw-evo-genome-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.haw-evo-genome-row span {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.haw-evo-genome-row code {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.haw-evo-benchmark {
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-deep);
+}
+
+.haw-evo-benchmark-message {
+  font-size: 12px;
+}
+
+.haw-evo-report {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-deep);
+  font-size: 11.5px;
+}
+
+.haw-evo-history,
+.haw-evo-episodes {
+  gap: 8px;
+}
+
+.haw-evo-history-item {
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+}
+
+.haw-evo-history-head {
+  gap: 8px;
+}
+
+.haw-evo-history-transition {
+  font-size: 12.5px;
+}
+
+.haw-evo-history-reason {
+  font-size: 12px;
+}
+
+.haw-evo-history-meta {
+  gap: 4px 12px;
+  font-size: 10px;
+}
+
+.haw-evo-episode {
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-surface);
+}
+
+.haw-evo-episode-head strong {
+  font-size: 12.5px;
+}
+
+.haw-evo-episode-context,
+.haw-evo-episode-evidence {
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.haw-evo-select {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.haw-evo-list {
+  gap: 8px;
+}
+
+.haw-evo-strategy {
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-deep);
+  font-size: 11.5px;
+}
+
+.haw-evo-strategy-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  transition: border-color 0.13s ease-out, background 0.13s ease-out;
+}
+
+.haw-evo-strategy-row:hover {
+  border-color: color-mix(in srgb, var(--text-main) 12%, var(--border-subtle));
+}
+
+.haw-evo-strategy-row.is-active {
+  background: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border-subtle));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.haw-evo-strategy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.haw-evo-strategy-head .haw-evo-strategy-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-evo-strategy-row .haw-evo-strategy-name strong {
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+.haw-evo-strategy-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.haw-evo-strategy-stats .haw-evo-stat {
+  padding: 2px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-deep);
+  font-size: 10px;
+}
+
+.haw-evo-proposal-actions {
+  gap: 6px;
+}
+
+.haw-evo-proposal-actions .haw-mini-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 10.5px;
+}
+
+.haw-evo-side details summary {
+  padding: 5px 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.haw-evo-side details .haw-evo-list {
+  margin-top: 4px;
+}
+
+.haw-evo-skills {
+  gap: 8px;
+}
+
+.haw-evo-skill {
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-surface);
+}
+
+.haw-evo-skill-head strong {
+  font-size: 12.5px;
+}
+
+.haw-evo-skill-head .haw-mini-btn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+}
+
+.haw-evo-skill-desc,
+.haw-evo-skill-content {
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.haw-evo-confirm {
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.haw-evo-confirm p {
+  font-size: 12px;
+}
+
+.haw-evo-note {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-size: 12px;
+}
+
+.haw-evo-error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.haw-evo-section.is-focused {
+  padding: 10px;
+  margin-inline: -10px;
+  border-radius: 12px;
+}
+
+@media (max-width: 1080px) {
+  .haw-evo-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .haw-evo-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .haw-evo-side .haw-evo-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .haw-evo-topbar {
+    padding: 8px 12px;
+  }
+
+  .haw-evo-page {
+    padding: 16px 14px 40px;
+  }
+
+  .haw-evo-hero {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .haw-evo-hero-title {
+    font-size: 19px;
+  }
+
+  .haw-evo-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .haw-evo-active {
+    padding: 14px;
+  }
+
+  .haw-evo-metrics,
+  .haw-evo-side .haw-evo-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .haw-evo-genome-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .haw-evo-topbar .haw-evo-scope code {
+    max-width: 180px;
+  }
+}
+
+/* ---- EVO cloud intelligence + privacy & telemetry ---- */
+
+.haw-evo-cloud-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.haw-evo-cloud-strategy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text-main) 2%, transparent);
+}
+
+.haw-evo-cloud-strategy-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.haw-evo-cloud-strategy-head strong {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.haw-evo-cloud-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-evo-cloud-note {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.haw-evo-cloud-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-cloud-meta .haw-mini-btn {
+  margin-left: auto;
+}
+
+.haw-evo-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.haw-evo-toggle input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.haw-evo-toggle span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-evo-toggle strong {
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+}
+
+.haw-evo-toggle em {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.haw-evo-cloud-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 0;
+  font-size: var(--font-3xs);
+}
+
+.haw-evo-cloud-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haw-evo-cloud-facts dt {
+  color: var(--text-faint);
+}
+
+.haw-evo-cloud-facts dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.haw-evo-cloud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.haw-evo-cloud-actions .haw-evo-danger {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 35%, transparent);
+}
+
+.haw-evo-cloud-status {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--text-main) 3%, transparent);
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haw-evo-cloud-status.is-error {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 30%, transparent);
+}
+
+.haw-evo-cloud-preview {
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: pre;
+}

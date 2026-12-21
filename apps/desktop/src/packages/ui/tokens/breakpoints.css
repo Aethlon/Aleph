@@ -1,0 +1,23 @@
+/* ── Breakpoints (documentation + JS-readable values) ──────────────────────
+   CSS custom properties cannot be used inside `@media`, so these tokens are
+   the shared reference rather than the mechanism: stylesheet media queries
+   spell the number out, and JS (e.g. `useNarrowRail`) can read the property if
+   it needs the same value at runtime.
+
+   Contract (see docs/UI_STYLE_GUIDE.md §14):
+     xs            480  small phone
+     sm            720  ADE rail forced collapsed below this
+     md            820  ADE Home grid collapses to one column
+     chatOverlay   900  IDE chat becomes a floating overlay
+     railNarrow    960  ADE rail 248px
+     railWide     1120  ADE rail 276px
+     lg           1280  default layout must survive this width */
+:root {
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 720px;
+  --breakpoint-md: 820px;
+  --breakpoint-chat-overlay: 900px;
+  --breakpoint-rail-narrow: 960px;
+  --breakpoint-rail-wide: 1120px;
+  --breakpoint-lg: 1280px;
+}

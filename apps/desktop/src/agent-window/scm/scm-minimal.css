@@ -1,0 +1,401 @@
+/* Source Control — minimal Inbox-adjacent surface over the classic SCM styles. */
+
+.haru-scm-root {
+  background: var(--bg-deep);
+}
+
+.haru-scm-sidebar {
+  width: 264px;
+  min-width: 232px;
+  max-width: 300px;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+}
+
+.haru-scm-sidebar-header {
+  height: 46px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-scm-sidebar-title {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-scm-sidebar-scroll {
+  padding: 6px 8px 16px;
+}
+
+.haru-scm-section {
+  padding: 4px 2px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-scm-section-bar {
+  padding: 4px 4px;
+}
+
+.haru-scm-section-toggle {
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  font-weight: 550;
+}
+
+.haru-scm-main {
+  background: var(--bg-deep);
+}
+
+.haru-scm-tabs-bar {
+  height: 44px;
+  gap: 4px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-scm-tab {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-scm-tab:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-tab.active {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-scm-count-pill {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-scm-toolbar {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-scm-select {
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-scm-btn {
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haru-scm-btn:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-btn-primary {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text-main);
+}
+
+.haru-scm-toast {
+  margin: 10px 20px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-scm-toast.error {
+  border-color: color-mix(in srgb, var(--error) 32%, var(--border-subtle));
+  background: color-mix(in srgb, var(--error) 9%, transparent);
+  color: var(--error);
+}
+
+.haru-scm-toast.success {
+  border-color: color-mix(in srgb, var(--success) 32%, var(--border-subtle));
+  background: color-mix(in srgb, var(--success) 9%, transparent);
+  color: var(--success);
+}
+
+.haru-scm-body {
+  padding: 0;
+}
+
+/* State / error cards — shared minimal language with Inbox. */
+.haru-scm-state-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.haru-scm-state-wrap .haru-scm-state-card {
+  max-width: 520px;
+}
+
+.haru-scm-state-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 20px 0;
+}
+
+.haru-scm-state-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-align: left;
+}
+
+.haru-scm-state-card.is-compact {
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+}
+
+.haru-scm-state-card[data-tone='warning'] {
+  border-color: color-mix(in srgb, var(--warning) 34%, var(--border-subtle));
+  background: color-mix(in srgb, var(--warning) 7%, var(--bg-surface));
+}
+
+.haru-scm-state-card[data-tone='error'] {
+  border-color: color-mix(in srgb, var(--error) 34%, var(--border-subtle));
+  background: color-mix(in srgb, var(--error) 7%, var(--bg-surface));
+}
+
+.haru-scm-state-card[data-tone='info'] {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-surface));
+}
+
+.haru-scm-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-scm-state-card.is-compact .haru-scm-state-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.haru-scm-state-card[data-tone='warning'] .haru-scm-state-icon {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.haru-scm-state-card[data-tone='error'] .haru-scm-state-icon {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+}
+
+.haru-scm-state-card[data-tone='info'] .haru-scm-state-icon {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.haru-scm-state-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.haru-scm-state-copy strong {
+  display: block;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.haru-scm-state-card.is-compact .haru-scm-state-copy strong {
+  font-size: var(--font-3xs);
+}
+
+.haru-scm-state-copy p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haru-scm-state-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Sidebar GitHub + PR rows: flat, quiet, hairline-separated. */
+.haru-scm-gh-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+}
+
+.haru-scm-gh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-scm-gh-title {
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+}
+
+.haru-scm-gh-sub {
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.haru-scm-gh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-scm-gh-badge-muted {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-scm-gh-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.haru-scm-pr-filter-strip {
+  gap: 4px;
+  padding: 2px 0 6px;
+}
+
+.haru-scm-pr-filter-pill {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+}
+
+.haru-scm-pr-filter-pill:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-pr-filter-pill.active {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text-main);
+}
+
+.haru-scm-pr-list {
+  gap: 0;
+}
+
+.haru-scm-pr-row {
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 6px;
+}
+
+.haru-scm-pr-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-scm-pr-row.selected {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.haru-scm-repo-block {
+  border-radius: var(--radius-input);
+}
+
+.haru-scm-repo-row {
+  border-radius: var(--radius-input);
+}
+
+.haru-scm-repo-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-scm-repo-row.selected {
+  background: var(--overlay-active);
+}
+
+.haru-scm-git-nav-item {
+  border-radius: var(--radius-sm);
+}
+
+.haru-scm-git-nav-item:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-scm-git-nav-item.active {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text-main);
+}
+
+@media (max-width: 1120px) {
+  .haru-scm-sidebar {
+    width: 232px;
+    min-width: 204px;
+  }
+}

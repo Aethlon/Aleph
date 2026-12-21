@@ -1,0 +1,230 @@
+.diagnostics-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-surface);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+
+.diagnostics-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.diagnostics-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+.diagnostics-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.diagnostics-summary-item.errors { color: var(--error); }
+.diagnostics-summary-item.warnings { color: var(--warning); }
+.diagnostics-summary-item.info { color: var(--info); }
+.diagnostics-summary-item.hints { color: var(--text-dim); }
+
+.diagnostics-filter-toggle {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  transition: all 0.12s;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+
+.diagnostics-filter-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.diagnostics-filter-toggle.active {
+  border-color: var(--border-accent);
+  color: var(--text-main);
+  background: color-mix(in oklch, var(--accent) 8%, transparent);
+}
+
+.diagnostics-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.diagnostics-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-style: italic;
+}
+
+.diagnostics-file-group {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.diagnostics-file-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.12s;
+  user-select: none;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+
+.diagnostics-file-header:hover {
+  background: var(--bg-hover);
+}
+
+.diagnostics-file-header .file-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.diagnostics-file-header .file-path {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diagnostics-file-header .file-count {
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+.diagnostics-entries {
+  overflow: hidden;
+}
+
+.diagnostics-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 10px 5px 24px;
+  cursor: pointer;
+  transition: background 0.1s;
+  font-size: var(--font-xs);
+  line-height: 1.4;
+}
+
+.diagnostics-entry:hover {
+  background: var(--bg-hover);
+}
+
+.diagnostics-entry .severity-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: var(--font-3xs);
+  font-weight: 700;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+.diagnostics-entry .severity-icon.error {
+  background: color-mix(in oklch, var(--error) 15%, transparent);
+  color: var(--error);
+}
+
+.diagnostics-entry .severity-icon.warning {
+  background: color-mix(in oklch, var(--warning) 15%, transparent);
+  color: var(--warning);
+}
+
+.diagnostics-entry .severity-icon.info {
+  background: color-mix(in oklch, var(--info) 15%, transparent);
+  color: var(--info);
+}
+
+.diagnostics-entry .severity-icon.hint {
+  background: color-mix(in oklch, var(--text-dim) 15%, transparent);
+  color: var(--text-dim);
+}
+
+.diagnostics-entry .entry-location {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  flex-shrink: 0;
+  min-width: 50px;
+}
+
+.diagnostics-entry .entry-message {
+  color: var(--text-main);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diagnostics-entry .entry-source {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  flex-shrink: 0;
+}
+
+.diagnostics-refresh-btn {
+  margin-left: auto;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+}
+
+.diagnostics-refresh-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
+.diagnostics-clear-btn {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  transition: all 0.12s;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+
+.diagnostics-clear-btn:hover {
+  color: var(--error);
+  background: color-mix(in oklch, var(--error) 10%, transparent);
+}

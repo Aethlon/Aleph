@@ -1,0 +1,222 @@
+.haru-comp-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border-subtle));
+  background: color-mix(in srgb, var(--bg-surface) 92%, var(--accent) 4%);
+  font-family: var(--font-sans);
+}
+
+.haru-comp-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.haru-comp-inspector-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-xs);
+  font-weight: 500;
+  color: var(--text-main);
+  min-width: 0;
+}
+
+.haru-comp-inspector-sel {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: var(--bg-panel);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs, 11px);
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-comp-inspector-hint {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+}
+
+.haru-comp-inspector-meta {
+  max-width: 220px;
+  font-size: var(--haw-fs-2xs, 11px);
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-comp-inspector-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.haru-comp-inspector-attach {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.haru-comp-inspector-attach:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.haru-comp-inspector-attach[data-attached] {
+  border-color: var(--border-subtle);
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.haru-comp-inspector-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.haru-comp-inspector-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  outline: none;
+  transition: border-color 0.14s ease;
+}
+
+.haru-comp-inspector-input:focus {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+}
+
+.haru-comp-inspector-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    opacity 0.14s ease;
+}
+
+.haru-comp-inspector-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  border-color: var(--border);
+}
+
+.haru-comp-inspector-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.haru-comp-inspector-btn-primary {
+  background: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--bg-panel);
+}
+
+.haru-comp-inspector-btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  opacity: 0.92;
+}
+
+.haru-comp-inspector-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.haru-comp-inspector-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  font-size: var(--font-xs);
+  color: var(--text-main);
+}
+
+.haru-comp-inspector-item-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haru-comp-inspector-item-copy code {
+  flex-shrink: 0;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs, 11px);
+  color: var(--accent);
+}
+
+.haru-comp-inspector-item-copy span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.haru-comp-inspector-rm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.haru-comp-inspector-rm:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-comp-inspector-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

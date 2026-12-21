@@ -1,0 +1,62 @@
+/* Canonical Loader styles: dots + lattice + progress bar. */
+@import './progress-dots.css';
+@import './lattice-loader.css';
+
+.haru-loader-progress {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 100%;
+  min-width: 3rem;
+  vertical-align: middle;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.haru-loader-progress[data-size='xs'] {
+  height: 2px;
+}
+.haru-loader-progress[data-size='sm'] {
+  height: 3px;
+}
+.haru-loader-progress[data-size='md'] {
+  height: 4px;
+}
+.haru-loader-progress[data-size='lg'] {
+  height: 6px;
+}
+
+.haru-loader-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transition-property: width;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.haru-loader-progress-fill[data-indeterminate='true'] {
+  width: 40%;
+  animation: haru-loader-progress calc(1.2s * var(--loader-motion-scale, 1)) ease-in-out infinite;
+}
+
+@keyframes haru-loader-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.haru-loader-progress[data-reduced='true'] .haru-loader-progress-fill {
+  animation: none;
+  width: 40%;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-loader-progress-fill {
+    animation: none;
+  }
+}

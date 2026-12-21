@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted @font-face rules live in src/index.css - see index.html for
+         why the two normal-latin faces are preloaded rather than fetched remote. -->
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <title>Aleph Crew</title>
+    <style>
+      html { margin: 0; }
+      body { margin: 0; overflow: hidden; }
+      /* base.css sizes `body, #root`; this entry mounts into #crew-root. */
+      #crew-root { width: 100%; height: 100%; overflow: hidden; }
+    </style>
+    <!-- No CSP meta here, deliberately: Tauri injects the policy from
+         tauri.conf.json. theme-boot.js is an external classic script (inline
+         scripts are refused by the CSP), and it paints the right background
+         before first frame. -->
+    <script src="/theme-boot.js"></script>
+  </head>
+
+  <body>
+    <div id="crew-root"></div>
+    <script type="module" src="/src/crew-window/boot.tsx"></script>
+  </body>
+</html>

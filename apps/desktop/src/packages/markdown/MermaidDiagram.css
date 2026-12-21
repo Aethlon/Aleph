@@ -1,0 +1,12 @@
+/* The diagram canvas owns its viewport; a scrollbar inside the widget reads as
+   chrome. Scrolling still works (wheel/trackpad), the bar is just invisible. */
+.haru-mermaid-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.haru-mermaid-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

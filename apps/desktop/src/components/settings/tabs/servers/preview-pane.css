@@ -1,0 +1,386 @@
+/* Selected-server preview, credential form and port forward.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* -- Preview -------------------------------------------------------------- */
+
+.haru-server-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.haru-server-preview__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-server-preview__head h5 {
+  margin: 3px 0 0;
+  font-size: var(--font-md);
+  font-weight: 550;
+}
+
+.haru-server-preview__status {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+}
+
+.haru-server-preview__status[data-tone='online'] {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.haru-server-preview__status[data-tone='error'] {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.haru-server-preview__status[data-tone='warn'] {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.haru-server-preview__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.haru-server-preview__meta div {
+  min-width: 0;
+}
+
+.haru-server-preview__meta dt {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-preview__meta dd {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-server-preview__fingerprint,
+.haru-server-preview__warning,
+.haru-server-preview__error,
+.haru-server-preview__test {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 9px;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.haru-server-preview__fingerprint span,
+.haru-server-preview__trust span {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.haru-server-preview__fingerprint code,
+.haru-server-preview__trust code {
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-preview__warning {
+  flex-direction: row;
+  align-items: flex-start;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 7%, transparent);
+}
+
+.haru-server-preview__agent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+}
+
+.haru-server-preview__agent > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haru-server-preview__agent small {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haru-server-preview__error {
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.haru-server-preview__test {
+  gap: 6px;
+  background: color-mix(in srgb, var(--error) 6%, var(--overlay-hover));
+}
+
+.haru-server-preview__test[data-ok] {
+  background: color-mix(in srgb, var(--success) 7%, var(--overlay-hover));
+}
+
+.haru-server-preview__test strong {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haru-server-preview__trust {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.haru-server-preview__trust .haru-servers-btn {
+  align-self: flex-start;
+  height: 27px;
+  margin-top: 3px;
+}
+
+.haru-server-preview__actions {
+  display: flex;
+  gap: 7px;
+}
+
+.haru-server-preview__actions .haru-servers-btn {
+  flex: 1;
+}
+
+.haru-server-preview__credential {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-server-preview__credential-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-server-preview__credential-head > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-server-preview__link {
+  border: none;
+  background: transparent;
+  color: var(--error);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haru-server-preview__credential-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-credential-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.haru-server-credential-form label {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-credential-form input,
+.haru-server-credential-form textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  resize: vertical;
+}
+
+.haru-server-credential-form textarea {
+  min-height: 88px;
+  line-height: 1.45;
+}
+
+.haru-server-credential-form input:focus,
+.haru-server-credential-form textarea:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-server-credential-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.haru-server-credential-form__error {
+  color: var(--error);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.haru-server-preview__delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haru-server-preview__delete:hover:not(:disabled) {
+  color: var(--error);
+}
+
+.haru-server-preview__forward {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-server-preview__forward-hint {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-forward-form {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 48px auto;
+  gap: 5px;
+}
+
+.haru-server-forward-form input {
+  min-width: 0;
+  height: 27px;
+  padding: 0 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-forward-form input:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-server-forward-form .haru-servers-btn {
+  height: 27px;
+  padding: 0 8px;
+}
+
+.haru-server-forward-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.haru-server-forward-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-forward-row code {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-forward-row > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -- SFTP lives in components/sftp; this page only opens the shared browser. */
+
+.haru-server-preview__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 32px 12px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.haru-server-preview__empty strong {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.haru-server-preview__empty span {
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+

@@ -1,0 +1,35 @@
+.haru-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+}
+
+.haru-tabs-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: -1px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--font-xs);
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.haru-tabs-trigger[data-active='true'] {
+  color: var(--text-main);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}
+
+/* The global button reset removes the ring; a tab still has to show focus. */
+.haru-tabs-trigger:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}

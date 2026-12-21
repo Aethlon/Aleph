@@ -1,0 +1,102 @@
+.haru-logic-card,
+.haru-logic-dialog > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-3, 0.75rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-logic-dialog {
+  width: min(68rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-logic-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.haru-logic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+}
+
+.haru-logic-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 30%);
+}
+
+.haru-logic-graph {
+  min-height: min(52dvh, 32rem);
+  background: var(--bg-base);
+}
+
+.haru-logic-inspector {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-3, 0.75rem);
+  min-width: 0;
+  padding: var(--space-3, 0.75rem);
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+.haru-logic-inspector label {
+  display: grid;
+  gap: var(--space-2, 0.5rem);
+  width: 100%;
+}
+
+.haru-logic-inspector pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.haru-logic-card button,
+.haru-logic-dialog button,
+.haru-logic-dialog select {
+  padding: var(--space-2, 0.5rem);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-logic-card button:focus-visible,
+.haru-logic-dialog :is(button, select):focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 650px) {
+  .haru-logic-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .haru-logic-inspector {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+.haru-logic-docked {
+  min-width: 0;
+  width: 100%;
+  overflow: auto;
+}
+
+.haru-logic-docked .haru-logic-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.haru-logic-docked textarea {
+  min-height: 4rem;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+}

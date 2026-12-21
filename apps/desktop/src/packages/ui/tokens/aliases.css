@@ -1,0 +1,46 @@
+/* ── Canonical semantic aliases ─────────────────────────────────────────────
+   Read-only aliases over the existing token ladder. Nothing here renames or
+   overwrites a foundation token: `--bg-*`, `--text-*`, `--border-*` and the
+   status tones stay the source of truth. These names exist so new code can say
+   what a value MEANS (`--surface-panel`, `--ink-secondary`) without inventing a
+   parallel palette or hardcoding a colour.
+
+   Rule: an alias may point at a foundation token; a foundation token must
+   never point back at an alias (that would create a cycle). */
+:root {
+  /* Surface ladder */
+  --surface-window: var(--bg-deep);
+  --surface-canvas: var(--bg-base);
+  --surface-panel: var(--bg-surface);
+  --surface-raised: var(--bg-panel);
+  --surface-card: var(--bg-card);
+  --surface-overlay: var(--bg-elevated);
+  --surface-hover: var(--bg-hover);
+  --surface-active: var(--bg-active);
+
+  /* Ink */
+  --ink-primary: var(--text-main);
+  --ink-secondary: var(--text-muted);
+  --ink-tertiary: var(--text-tertiary);
+  --ink-muted: var(--text-dim);
+  --ink-faint: var(--text-faint);
+
+  /* Strokes + washes */
+  --stroke-hairline: var(--border-subtle);
+  --stroke-default: var(--border);
+  --stroke-strong: var(--border-strong);
+  --wash-hover: var(--overlay-hover);
+  --wash-active: var(--overlay-active);
+  --wash-pressed: var(--overlay-pressed);
+
+  /* Accent fill pair: the solid button tone and the text on it. Defaults to
+     the accent pair; a theme with a separate fill (crew) overrides both. */
+  --accent-fill: var(--accent);
+  --accent-fill-fg: var(--accent-fg);
+
+  /* Status */
+  --state-error: var(--error);
+  --state-warning: var(--warning);
+  --state-success: var(--success);
+  --state-info: var(--info);
+}

@@ -1,0 +1,19 @@
+/* Bookmark marker in Monaco's line-decorations lane.
+   A small accent diamond, not a glyph-margin icon: the glyph margin's click
+   belongs to breakpoints. */
+.haru-bookmark-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.haru-bookmark-glyph::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: rotate(45deg);
+}

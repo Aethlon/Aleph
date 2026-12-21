@@ -1,0 +1,7 @@
+/* Legacy vault base shared with EnvTab (env-tab.css owns the rest).
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+.haru-env-vault {
+  margin-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}

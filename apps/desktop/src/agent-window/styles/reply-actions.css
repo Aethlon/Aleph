@@ -1,0 +1,117 @@
+/* -- Reply actions: quiet until the turn is touched ------------------------- */
+
+.haw-msg-stats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  color: var(--text-faint);
+}
+
+.haw-msg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1px;
+  min-height: 24px;
+  margin-top: 4px;
+  opacity: 0.55;
+  transition: opacity 0.12s ease-out;
+}
+
+.haw-bubble-assistant:hover .haw-msg-actions,
+.haw-msg-actions:focus-within {
+  opacity: 1;
+}
+
+.haw-msg-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-msg-actions button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haw-msg-actions button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The run check-in. Two words, no chrome: it sits under the final assistant
+   turn and disappears after one answer. Not a dialog, not a card. */
+.haw-feedback {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  margin-top: 1px;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  color: var(--text-faint);
+}
+
+.haw-feedback-question {
+  color: var(--text-faint);
+}
+
+.haw-feedback button {
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--text-dim) 45%, transparent);
+  text-underline-offset: 2px;
+}
+
+.haw-feedback button:hover {
+  color: var(--text-main);
+  text-decoration-style: solid;
+}
+
+.haw-feedback button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (hover: none) {
+  .haw-msg-actions {
+    opacity: 1;
+  }
+}
+.haw-right {
+  container-type: inline-size;
+}
+
+@container (max-width: 460px) {
+  .haw-browser-state {
+    display: none;
+  }
+
+  .haw-browser-foot span:last-child {
+    display: none;
+  }
+
+  .haw-browser-foot {
+    gap: 4px;
+  }
+}

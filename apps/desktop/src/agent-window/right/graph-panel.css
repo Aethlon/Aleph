@@ -1,0 +1,167 @@
+/* Graph panel chrome. The graph itself is styled by the memory feature's
+   tokens; this file only owns the dock-level strip and its error banner. */
+
+.haw-graph-panel {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.haw-graph-mode-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.haw-graph-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg-deep) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+
+.haw-graph-mode button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 21px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    color 0.12s ease-out,
+    background 0.12s ease-out;
+}
+
+.haw-graph-mode button:hover {
+  color: var(--text-main);
+}
+
+.haw-graph-mode button[data-active='true'] {
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 10%, transparent);
+}
+
+.haw-graph-mode button[data-active='true'] svg {
+  color: var(--accent);
+}
+
+.haw-graph-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.haw-graph-error {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg-surface) 94%, var(--error));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--error) 40%, transparent);
+  color: var(--error);
+  font-size: var(--font-2xs);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  pointer-events: auto;
+}
+
+.haw-graph-error-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.haw-graph-error button {
+  flex-shrink: 0;
+  align-self: flex-start;
+  height: var(--badge-h);
+  padding: 0 var(--badge-px);
+  border: none;
+  border-radius: var(--row-radius);
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  color: var(--error);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.78);
+  cursor: pointer;
+}
+
+.haw-graph-error button:hover {
+  background: color-mix(in srgb, var(--error) 22%, transparent);
+}
+
+/* Indeterminate because `vanta_reindex` is one call: it does not report
+   percentages, and a fake percentage is worse than an honest sweep. */
+.haw-graph-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 9px;
+  background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+  box-shadow: 0 -0.5px 0 color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+
+.haw-graph-progress-label {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.4;
+}
+
+.haw-graph-progress-track {
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-main) 9%, transparent);
+  overflow: hidden;
+}
+
+.haw-graph-progress-fill {
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: haw-graph-sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes haw-graph-sweep {
+  0% {
+    transform: translateX(-105%);
+  }
+  100% {
+    transform: translateX(285%);
+  }
+}

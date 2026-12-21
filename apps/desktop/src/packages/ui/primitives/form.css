@@ -1,0 +1,75 @@
+/* Form field layout. Labels and text come from the ink ladder; the error is
+   the one semantic tone. No bordered card around a field. */
+.haru-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--density-stack-gap, 12px);
+  min-width: 0;
+}
+
+.haru-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.haru-form-field--row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--density-control-gap, 10px);
+}
+
+.haru-form-field-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-form-field-control {
+  min-width: 0;
+}
+
+.haru-form-field--row .haru-form-field-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.haru-form-field--row .haru-form-error {
+  grid-column: 1 / -1;
+}
+
+.haru-form-description {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.haru-form-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  color: var(--error);
+}
+
+.haru-form-field[data-disabled='true'] .haru-form-description {
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  .haru-form-field--row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5px;
+  }
+
+  .haru-form-field--row .haru-form-field-control {
+    justify-content: flex-start;
+  }
+}

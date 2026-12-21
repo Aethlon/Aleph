@@ -1,0 +1,36 @@
+[package]
+name = "haru-cli"
+version = "0.1.0"
+edition = "2021"
+description = "HARU agentic coding in the terminal"
+license = "MIT"
+
+# Two bin targets, one source: the installable name is `haru`, and `haru-cli`
+# stays as the historical alias (scripts/install-cli.ps1 and the desktop's
+# target dir already used it). `haru` also collides with the desktop app's own
+# `haru` bin in a shared target dir, so release builds select this package
+# explicitly (`cargo build -p haru-cli --bin haru --target <triple>`), which
+# redirects output under target/<triple>/release and never overwrites the GUI.
+[[bin]]
+name = "haru"
+path = "src/main.rs"
+
+[[bin]]
+name = "haru-cli"
+path = "src/main.rs"
+
+[dependencies]
+haru-config = { path = "../haru-config" }
+haru-telemetry = { path = "../haru-telemetry" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "signal"] }
+reqwest = { version = "0.11", features = ["json", "stream", "blocking"] }
+eventsource-stream = "0.2"
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rustyline = "14"
+crossterm = { version = "0.27", features = ["event-stream"] }
+ratatui = "0.26"
+rpassword = "7"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }

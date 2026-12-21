@@ -1,0 +1,40 @@
+# HARU Rust workspace.
+#
+# The desktop Tauri app is `apps/desktop/src-tauri`; reusable crates live under
+# `crates/`. VANTA is the incremental world-state engine, in a strict
+# dependency DAG:
+#
+#   vanta-core
+#     +- vanta-parser       tree-sitter facade, grammar registry, fingerprints
+#     +- vanta-incremental  merkle, change batching, delta engine
+#     |    +- vanta-index   sparse influence matrices, direct indexes, store
+#     |         +- vanta-query    memoized queries, ContextPackage
+#     |              +- vanta-world   agents, claims, rules, events
+#     +- vanta-lab         cross-crate experiments (not linked into the app)
+#
+# Crates under `crates/` must never grow a Tauri dependency: only
+# `apps/desktop/src-tauri` links Tauri.
+[workspace]
+resolver = "2"
+members = [
+    "apps/desktop/src-tauri",
+    "crates/*",
+]
+
+[workspace.package]
+license = "MIT"
+
+# Release profile: smaller desktop binaries.
+#
+# * `strip = "symbols"` — the GNU toolchain used on the dev host leaves a full
+#   COFF symbol table in the exe (~29 MB on haru.exe 0.1.0); stripping it does
+#   not affect stack traces surfaced through the crash handler.
+# * `lto = "thin"` + `codegen-units = 1` — cross-crate dead-code elimination;
+#   measured ~15-25% off .text on a workspace this size, at the cost of longer
+#   release builds (CI timeout is 120 min with a cargo cache).
+# `panic` stays on `unwind`: Tauri command handlers catch panics per command,
+#   and aborting would take down every window on a single poisoned command.
+[profile.release]
+strip = "symbols"
+lto = "thin"
+codegen-units = 1

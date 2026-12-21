@@ -1,0 +1,4385 @@
+/* Minimal dark ADE skin: neutral surfaces, dot-grid canvas, quiet rail,
+   centered composer. Every colour comes from a token (or a color-mix of one). */
+
+.haru-agent-shell {
+  --haw-rail-w: 248px;
+  --haw-rail-w-compact: 232px;
+  --haw-rail-w-narrow: 224px;
+  --haw-column: 760px;
+  --chrome-h: 44px;
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haru-agent-body {
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haru-agent-chrome {
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haru-agent-menubar {
+  height: var(--chrome-h);
+  min-height: var(--chrome-h);
+  padding: 0 8px;
+  gap: 4px;
+  border-bottom: 0;
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haru-agent-left-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-agent-shell .haru-agent-navbtn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 8px;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-agent-navbtn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-agent-navbtn:focus-visible,
+.haru-agent-shell .haru-agent-rail-toggle:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-agent-shell .haru-agent-rail-toggle {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  transition:
+    background 240ms ease,
+    color 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.haru-agent-shell .haru-agent-rail-toggle:active {
+  transform: scale(0.94);
+}
+
+.haru-agent-shell .haru-agent-rail-toggle.is-active,
+.haru-agent-shell .haru-agent-rail-toggle[aria-pressed='true'] {
+  background: transparent;
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-agent-rail-toggle:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-agent-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  max-width: 300px;
+  min-width: 0;
+  margin-left: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-agent-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-agent-shell .haru-agent-tab svg {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-agent-new-tab {
+  margin-right: 8px;
+}
+
+.haru-agent-shell .haru-window-ctrl {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 8px;
+}
+
+/* ── Workspace + rail ───────────────────────────────────────────────────── */
+
+.haw-workspace {
+  background: var(--bg-deep);
+}
+
+.haw-rail-shell {
+  --rail-size: 248px;
+  background: var(--bg-deep);
+}
+
+.haw-workspace .haw-rail-shell .haw-rail {
+  width: 248px;
+  min-width: 248px;
+  padding: 0;
+  background: var(--bg-deep);
+  border: 0;
+}
+
+.haw-rail .haw-rail-top,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-top,
+.haw-workspace .haw-rail-shell .haw-rail:not(.haw-rail-collapsed) .haw-rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 6px 14px;
+  gap: 8px;
+}
+
+.haw-rail-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.haw-rail-brand-mark {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--text-main), var(--text-dim));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg-deep) 35%, transparent);
+}
+
+.haw-rail-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.haw-rail-collapse {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--text-dim);
+}
+
+.haw-rail .haw-rail-scroll,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-scroll,
+.haw-workspace .haw-rail-shell .haw-rail:not(.haw-rail-collapsed) .haw-rail-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 10px;
+  border-top: 0;
+}
+
+.haw-rail-bots-only {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 10px;
+}
+
+.haw-rail-section-head,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 6px 4px;
+  border: 0;
+}
+
+.haw-rail-section-label,
+.haw-rail .haw-rail-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: default;
+}
+
+.haw-rail-section-label.haw-bots-toggle {
+  cursor: pointer;
+}
+
+.haw-rail-section-label.haw-bots-toggle:hover {
+  color: var(--text-main);
+}
+
+.haw-rail-section-title {
+  color: inherit;
+}
+
+.haw-rail-section-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.haw-rail-section-actions .haw-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haw-rail-section-actions .haw-icon-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail-section-actions .haw-icon-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-rail .haw-bots-working {
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.haw-bot-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  padding: 0;
+}
+
+.haw-rail .haw-bot-stack:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 1px;
+  padding: 0;
+}
+
+.haw-bot-stack[hidden] {
+  display: none;
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row:hover {
+  transform: none;
+  border: 0;
+  background: var(--overlay-hover);
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row[data-disabled] {
+  opacity: 0.55;
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row[data-disabled] .haw-captain-name::after {
+  content: ' · off';
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row[aria-current],
+.haw-rail .haw-bot-avatar.haw-captain-row.haw-selected,
+.haw-rail .haw-bot-avatar.haw-captain-row[data-running] {
+  border: 0;
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row img,
+.haw-rail .haw-bot-avatar.haw-captain-row picture {
+  max-width: none;
+  border-radius: 7px;
+  object-fit: contain;
+}
+
+.haw-rail .haw-bot-avatar.haw-captain-row .haw-run-dot.haw-run-live {
+  top: auto;
+  right: 8px;
+  bottom: 8px;
+}
+
+.haw-workspace.is-narrow .haw-inbox-bots .haw-bot-avatar.haw-captain-row {
+  width: 100%;
+  height: auto;
+}
+
+.haw-captain-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+
+.haw-captain-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-captain-row.haw-selected {
+  background: var(--bg-surface);
+}
+
+.haw-captain-row:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haw-captain-row picture img {
+  border-radius: 7px;
+}
+
+.haw-captain-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haw-captain-name {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-captain-sub {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail .haw-rail-seeall,
+.haw-rail .haw-rail-seeall:hover {
+  margin: 4px 0 0 8px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haw-rail-new-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 8px 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-rail-new-thread:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-rail-new-thread:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haw-rail-new-thread-title {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.haw-rail-new-thread-sub {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haw-rail-threads .haw-rail-history {
+  margin-top: 2px;
+}
+
+.haw-rail-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.haw-rail .haw-rail-conv,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv {
+  border-radius: 8px;
+}
+
+.haw-rail .haw-rail-conv.haw-selected,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv.haw-selected {
+  background: var(--bg-surface);
+}
+
+.haw-rail .haw-rail-primary-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+  padding: 8px 8px 4px;
+}
+
+.haw-rail .haw-rail-primary-nav .haw-rail-navitem {
+  height: 32px;
+  padding: 0 8px;
+  gap: 9px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 450;
+}
+
+.haw-rail .haw-rail-primary-nav .haw-rail-navitem--new {
+  margin: 0;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haw-rail .haw-rail-primary-nav .haw-rail-navitem:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-primary-nav .haw-rail-navitem.haw-active {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-primary-nav .haw-rail-navicon,
+.haw-rail .haw-rail-primary-nav .haw-rail-navicon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.haw-rail .haw-rail-primary-nav .haw-rail-search-wrap {
+  padding: 2px 0;
+}
+
+.haw-rail-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+  flex-shrink: 0;
+}
+
+.haw-rail-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.haw-rail-profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.haw-rail-profile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.haw-rail-profile-name {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-profile-sub {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-footer-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.haw-rail-dock {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haw-rail-dock .haw-rail-navitem,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-dock .haw-rail-navitem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  gap: 0;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  color: var(--text-dim);
+}
+
+.haw-rail-dock .haw-rail-navitem--new,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-dock .haw-rail-navitem--new {
+  margin: 0;
+}
+
+.haw-rail-dock .haw-rail-navitem:hover,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-dock .haw-rail-navitem:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail-dock .haw-rail-navitem.haw-active,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-dock .haw-rail-navitem.haw-active {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haw-rail-dock .haw-rail-navicon,
+.haw-rail-dock .haw-rail-navicon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.haw-rail-dock .haw-rail-navlabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.haw-rail-dock .haw-rail-search-wrap {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.haw-rail-dock .haw-rail-search {
+  height: 28px;
+}
+
+.haw-rail-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haw-rail-settings-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-sr-only,
+.haw-rail .haw-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Canvas: rounded panel with a faint dot grid ───────────────────────── */
+
+.haw-canvas {
+  margin: 0 8px 8px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text-main) 5%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 18px 18px;
+  box-shadow: none;
+}
+
+.haw-workspace.is-settings-open .haw-canvas {
+  margin-left: 8px;
+}
+
+/* ── Home / new thread ──────────────────────────────────────────────────── */
+
+.haw-home {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Ordered dither wash behind the new-session composer. Uses the active accent
+   colour, crawls through the checkerboard and breathes gently so the empty
+   state feels alive without competing with the composer. */
+.haw-home-dither {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--accent) 24%, transparent) 0% 25%,
+      transparent 0% 50%
+    ),
+    repeating-conic-gradient(
+      from 90deg at 2px 2px,
+      color-mix(in srgb, var(--accent) 15%, transparent) 0% 25%,
+      transparent 0% 50%
+    );
+  background-size: 4px 4px, 8px 8px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, black 0%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 50% 42%, black 0%, transparent 76%);
+  opacity: 0.85;
+  will-change: transform, opacity, background-position;
+  animation:
+    haw-dither-drift 9s ease-in-out infinite alternate,
+    haw-dither-flow 11s linear infinite;
+}
+
+/* A second, finer checkerboard drifts the other way for a soft shimmer. */
+.haw-home-dither::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-conic-gradient(
+    from 45deg at 3px 3px,
+    color-mix(in srgb, var(--accent) 12%, transparent) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 6px 6px;
+  animation:
+    haw-dither-counter-drift 13s ease-in-out infinite alternate,
+    haw-dither-flow-rev 15s linear infinite;
+}
+
+@keyframes haw-dither-flow {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 16px 16px, -16px 16px;
+  }
+}
+
+@keyframes haw-dither-flow-rev {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -12px 12px;
+  }
+}
+
+@keyframes haw-dither-drift {
+  0% {
+    transform: translate3d(-2.2%, -1.4%, 0) scale(1.02);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(1.2%, 1%, 0) scale(1.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(2.2%, -0.6%, 0) scale(1.03);
+    opacity: 0.66;
+  }
+}
+
+@keyframes haw-dither-counter-drift {
+  0% {
+    transform: translate3d(1.8%, 1.2%, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-1.4%, -1%, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-1.8%, 0.8%, 0);
+    opacity: 0.52;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-home-dither,
+  .haw-home-dither::after {
+    animation: none;
+  }
+}
+
+/* Optional background image for the new-thread page, behind the dither. */
+.haw-home-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.62;
+  filter: saturate(0.92) contrast(0.96);
+}
+
+.haw-home-bg-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-deep) 30%, transparent),
+    color-mix(in srgb, var(--bg-deep) 58%, transparent)
+  );
+}
+
+/* Dither visibility: user toggle in Settings → Appearance. When a background
+   image is set the dither drops the accent tint and becomes a neutral wash. */
+.haw-home[data-dither='false'] .haw-home-dither {
+  display: none;
+}
+
+.haw-home[data-has-bg='true'] .haw-home-dither {
+  background-image:
+    repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--text-main) 18%, transparent) 0% 25%,
+      transparent 0% 50%
+    ),
+    repeating-conic-gradient(
+      from 90deg at 2px 2px,
+      color-mix(in srgb, var(--text-main) 11%, transparent) 0% 25%,
+      transparent 0% 50%
+    );
+}
+
+.haw-home[data-has-bg='true'] .haw-home-dither::after {
+  background-image: repeating-conic-gradient(
+    from 45deg at 3px 3px,
+    color-mix(in srgb, var(--text-main) 8%, transparent) 0% 25%,
+    transparent 0% 50%
+  );
+}
+
+.haw-home-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px var(--haw-gutter);
+}
+
+.haw-home-column {
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  align-items: stretch;
+}
+
+.haw-home-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* The composer is the entry point; the legacy heading stays for assistive
+   technology without competing with it visually. */
+.haw-home-head .haw-home-mark,
+.haw-home-head .haw-home-title,
+.haw-home-head .haw-home-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.haw-provider-notice,
+.haw-trust-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.haw-provider-notice-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--warning) 18%, transparent);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.haw-provider-notice-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-provider-notice-copy strong {
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.haw-provider-notice-copy span {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.haw-provider-notice .haw-mini-btn,
+.haw-trust-notice .haw-mini-btn {
+  flex-shrink: 0;
+}
+
+.haw-session-kind {
+  display: inline-flex;
+  align-self: center;
+  gap: 2px;
+  margin: 0 auto 10px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+
+.haw-session-kind button {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.haw-session-kind button.haw-active {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haw-home-topline {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 2px;
+}
+
+.haw-session-kind-select {
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.haw-session-kind-select:hover,
+.haw-session-kind-select:focus-visible {
+  border-color: var(--border-strong);
+}
+
+.haw-home-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.haw-home-compose .haw-composer {
+  border-color: var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.haw-home-compose .haw-composer-input-wrap {
+  padding: 10px 12px 2px;
+}
+
+.haw-home-compose .haw-composer-textarea {
+  min-height: 36px;
+  font-size: 13.5px;
+}
+
+.haw-home-compose .haw-composer-footer {
+  padding: 2px 6px 6px 8px;
+}
+
+.haru-agent-shell .haw-model-trigger,
+.haru-agent-shell .haw-thinking-trigger {
+  height: 26px !important;
+  padding: 0 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 11.5px !important;
+}
+
+.haru-agent-shell .haw-model-trigger:hover,
+.haru-agent-shell .haw-thinking-trigger:hover,
+.haru-agent-shell .haw-model-trigger[data-open='true'],
+.haru-agent-shell .haw-thinking-trigger[data-open='true'] {
+  background: var(--overlay-hover) !important;
+  color: var(--text-main) !important;
+}
+
+.haw-attach-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.haw-attach-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 176px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  box-shadow: var(--elevation-modal);
+}
+
+.haw-attach-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-attach-menu button:hover,
+.haw-attach-menu button:focus-visible {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* Minimal, borderless session-target row: big quiet icons + plain values. */
+.haw-home-compose .haw-scope-bar,
+.haru-agent-shell .haw-home-compose .haw-scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.haw-home-compose .haw-scope-trigger,
+.haru-agent-shell .haw-home-compose .haw-scope-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.16s ease-out, color 0.16s ease-out;
+}
+
+.haw-home-compose .haw-scope-trigger:hover,
+.haw-home-compose .haw-scope-trigger[aria-expanded='true'],
+.haru-agent-shell .haw-home-compose .haw-scope-trigger:hover,
+.haru-agent-shell .haw-home-compose .haw-scope-trigger[aria-expanded='true'] {
+  border-color: transparent;
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-home-compose .haw-scope-trigger .haw-scope-name,
+.haw-home-compose .haw-scope-trigger .haw-scope-branch-label,
+.haru-agent-shell .haw-home-compose .haw-scope-trigger .haw-scope-name,
+.haru-agent-shell .haw-home-compose .haw-scope-trigger .haw-scope-branch-label {
+  max-width: 210px;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haw-scope-bar .haw-scope-divider {
+  display: none;
+}
+
+/* Compact dropdown menus: theme-token surfaces, no heavy chrome. */
+.haw-scope-popover .haw-scope-menu-head {
+  padding: 5px 8px 2px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haw-scope-popover .haw-scope-item,
+.haw-scope-popover .haw-scope-option,
+.haw-scope-popover .haw-scope-host-main {
+  padding: 6px 8px;
+  border-radius: 7px;
+}
+
+.haw-scope-popover .haw-scope-empty {
+  padding: 8px;
+  font-size: var(--font-2xs);
+}
+
+.haw-scope-popover .haw-scope-sep {
+  height: 1px;
+  margin: 3px 4px;
+  background: var(--border-subtle);
+}
+
+.haw-home-compose .haw-composer {
+  border-radius: 14px;
+}
+
+.haru-agent-shell .haw-composer {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-composer:focus-within {
+  border-color: var(--border-strong);
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-composer[data-slash-active='true'] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-composer-input-wrap {
+  padding: 13px 14px 2px;
+}
+
+.haru-agent-shell .haw-composer-textarea {
+  min-height: 44px;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.haru-agent-shell .haw-composer-textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-agent-shell .haw-composer-footer {
+  gap: 0.3rem;
+  padding: 2px 8px 8px 9px;
+}
+
+.haru-agent-shell .haw-send-btn,
+.haru-agent-shell .haw-stop-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 9px;
+}
+
+.haru-agent-shell .haw-send-btn:not(:disabled) {
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haw-send-btn:disabled {
+  background: var(--bg-active);
+  color: var(--text-faint);
+}
+
+.haru-agent-shell .haw-home-suggestions {
+  justify-content: center;
+  gap: 6px;
+  margin-top: 0;
+}
+
+.haru-agent-shell .haw-suggestion {
+  padding: 5px 11px;
+  border-color: var(--border-subtle);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-suggestion:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* ── Conversation + captain view ───────────────────────────────────────── */
+
+.haru-agent-shell .haw-conversation {
+  --haw-column: 880px;
+  --font-assistant-size: 14px;
+  --font-assistant-leading: 1.65;
+  --font-assistant-measure: none;
+}
+
+.haru-agent-shell .haw-conv-header {
+  height: 46px;
+  min-height: 46px;
+  padding: 0 12px;
+}
+
+.haru-agent-shell .haw-conv-header-inner {
+  max-width: none;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.haru-agent-shell .haw-conv-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.haru-agent-shell .haw-conv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  max-width: 440px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-conv-tab svg {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-conv-tab .haw-conv-title {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-conv-new-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-conv-new-tab:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-conv-column {
+  max-width: 880px;
+  gap: 16px;
+  padding: 14px 28px 72px;
+}
+
+.haru-agent-shell .haw-conv-item {
+  gap: 6px;
+}
+
+.haru-agent-shell .haw-bubble {
+  --font-md: 14px;
+  --font-sm: 13px;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.haru-agent-shell .haw-bubble-assistant {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-bubble-assistant .markdown-body {
+  font-family: var(--font-assistant);
+  font-size: var(--font-assistant-size);
+  line-height: 1.65;
+}
+
+.haru-agent-shell .haw-bubble-user {
+  align-self: flex-end;
+  max-width: min(82%, 62ch);
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.haru-agent-shell .haw-bubble-user a {
+  color: inherit;
+}
+
+/* Captain (agent) conversations: dark card replies and a warm user bubble. */
+.haru-agent-shell .haw-conv-chat[data-captain='true'] .haw-bubble-assistant {
+  padding: 11px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.haru-agent-shell .haw-conv-chat[data-captain='true'] .haw-bubble-user {
+  background: color-mix(in srgb, var(--avatar-5) 86%, var(--warning));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haw-conv-item-captain .haw-bubble-assistant {
+  margin-left: 30px;
+}
+
+.haru-agent-shell .haw-captain-msg-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-captain-msg-head picture img {
+  border-radius: 6px;
+}
+
+.haru-agent-shell .haw-conv-composer-inner {
+  padding: 4px 28px 0;
+}
+
+.haru-agent-shell .haw-captain-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 18px 28px 4px;
+  text-align: center;
+}
+
+.haru-agent-shell .haw-captain-avatar picture img {
+  border-radius: 14px;
+}
+
+.haru-agent-shell .haw-captain-name {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-agent-shell .haw-captain-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-captain-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.haru-agent-shell .haw-captain-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 1px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.haru-agent-shell .haw-captain-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.haru-agent-shell .haw-captain-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-captain-actions button:hover {
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-captain-composer-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 4px 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-captain-composer-model {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-captain-composer-tokens {
+  margin-left: auto;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-crew-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.haru-agent-shell .haw-crew-chat-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.haru-agent-shell .haw-crew-chat-persona {
+  max-width: 520px;
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.haru-agent-shell .haw-crew-chat-composer {
+  flex-shrink: 0;
+  padding: 0 0 1.15rem;
+  background: transparent;
+}
+
+.haru-agent-shell .haw-crew-chat-composer .haw-conv-composer-inner {
+  padding-top: 0.5rem;
+}
+
+.haru-agent-shell .haw-crew-chat-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+/* End-of-run timing and throughput line. */
+.haru-agent-shell .haw-msg-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-msg-stats span + span::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--text-faint);
+}
+
+/* ── New Captain dialog ────────────────────────────────────────────────── */
+
+.haw-new-captain {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haw-new-captain-avatar {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.haw-new-captain-avatar picture img,
+.haw-new-captain-avatar img {
+  border-radius: 14px;
+}
+
+.haw-new-captain-avatar button {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.haw-new-captain-name {
+  width: 100%;
+  padding: 2px 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.haw-new-captain-name::placeholder {
+  color: var(--text-muted);
+}
+
+.haw-new-captain-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-new-captain-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+
+.haw-new-captain-key {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.haw-new-captain-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-main);
+  font-size: 12.5px;
+}
+
+.haw-new-captain-value svg {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.haw-new-captain-value select {
+  max-width: 200px;
+  padding: 2px 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  text-align: right;
+  cursor: pointer;
+}
+
+.haw-new-captain-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.haw-new-captain-subscribers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.haw-new-captain-add {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+}
+
+.haw-new-captain-add input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haw-new-captain-add input::placeholder {
+  color: var(--text-faint);
+}
+
+.haw-new-captain-add button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haw-new-captain-add button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-new-captain-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-new-captain-sub-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 2px;
+  font-size: 12px;
+}
+
+.haw-new-captain-sub-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.haw-new-captain-sub-name {
+  flex: 1;
+  color: var(--text-main);
+}
+
+.haw-new-captain-sub-role {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haw-new-captain-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 11.5px;
+}
+
+.haw-new-captain-hint {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.haw-new-captain-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.haw-new-captain-create {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.haw-new-captain-create:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.haw-new-captain-create:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Rail hover tooltips for icon-only controls (native title stays as fallback). */
+.haw-rail .haw-rail-section-actions [data-tip],
+.haw-rail .haw-rail-settings-btn[data-tip] {
+  position: relative;
+}
+
+.haw-rail .haw-rail-section-actions [data-tip]::after,
+.haw-rail .haw-rail-settings-btn[data-tip]::after,
+.haw-rail .haw-rail-conv-close[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 90;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  box-shadow: var(--elevation-raised);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out;
+}
+
+.haw-rail .haw-rail-section-actions [data-tip]:hover::after,
+.haw-rail .haw-rail-section-actions [data-tip]:focus-visible::after,
+.haw-rail .haw-rail-settings-btn[data-tip]:hover::after,
+.haw-rail .haw-rail-settings-btn[data-tip]:focus-visible::after,
+.haw-rail .haw-rail-conv-close[data-tip]:hover::after,
+.haw-rail .haw-rail-conv-close[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.haw-rail .haw-rail-conv-close[data-tip]::after {
+  bottom: auto;
+  top: calc(100% + 4px);
+}
+
+.haru-agent-shell .haru-agent-tab-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.haru-agent-shell .haru-agent-tab--split {
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.haru-agent-shell .haru-agent-tab--split.is-focused {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-agent-tab {
+  margin-left: 0;
+  max-width: 240px;
+}
+
+/* ── Session search panel ──────────────────────────────────────────────── */
+
+.haw-search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+}
+
+.haw-search-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(60vh, 480px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+}
+
+.haw-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+}
+
+.haw-search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.haw-search-field input::placeholder {
+  color: var(--text-faint);
+}
+
+.haw-search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haw-search-close:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+
+.haw-search-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-search-result:hover,
+.haw-search-result:focus-visible {
+  background: var(--overlay-hover);
+}
+
+.haw-search-result-icon {
+  display: inline-flex;
+  color: var(--text-dim);
+}
+
+.haw-search-result-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-search-result-meta {
+  max-width: 170px;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-search-empty {
+  padding: 18px 10px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ── Minimal model picker + scope popovers ─────────────────────────────── */
+
+.haru-agent-shell .haru-model-picker-popover {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(360px, 56vh);
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--bg-panel) !important;
+  box-shadow: var(--elevation-modal) !important;
+}
+
+.haru-agent-shell .haru-model-picker__body {
+  height: min(360px, 56vh);
+}
+
+.haru-agent-shell .haru-model-picker__search {
+  padding: 8px 10px;
+}
+
+.haru-agent-shell .haru-model-picker__providers {
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-model-picker__provider,
+.haru-agent-shell .haru-model-picker__row,
+.haru-agent-shell .haru-model-picker__option,
+.haru-agent-shell .haru-model-picker__fav {
+  min-height: 28px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.haru-agent-shell .haw-scope-popover {
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--bg-panel) !important;
+  box-shadow: var(--elevation-modal) !important;
+}
+
+/* ── Plan gate above the composer ──────────────────────────────────────── */
+
+.haru-agent-shell .haw-plan-gate {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-plan-gate-top {
+  gap: 6px;
+  padding: 11px 14px 9px;
+}
+
+.haru-agent-shell .haw-plan-gate-pill {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-plan-gate-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+
+.haru-agent-shell .haw-plan-gate-count {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-plan-gate-goal {
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-plan-gate-sub {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-plan-gate-steps {
+  gap: 6px;
+  padding: 9px 14px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-plan-gate-idx {
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haw-plan-gate-step-label {
+  color: var(--text-main);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-plan-gate-step-req,
+.haru-agent-shell .haw-plan-gate-step-deps {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-plan-gate-actions {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-plan-gate-btn {
+  height: 28px;
+  border-radius: 8px;
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-plan-gate-ghost {
+  border-color: var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-plan-gate-approve {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+/* ── Automations, Source Control, Artifacts, Home dashboard, right panels ── */
+
+.haru-agent-shell .haw-tasks-head {
+  max-width: 920px;
+  padding: 22px 24px 10px;
+}
+
+.haru-agent-shell .haw-tasks-heading h1 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-agent-shell .haw-tasks-heading p {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-tasks-body {
+  padding: 0 24px 24px;
+}
+
+.haru-agent-shell .haw-tasks-column {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.haru-agent-shell .haw-tasks-count,
+.haru-agent-shell .haw-tasks-scope,
+.haru-agent-shell .haw-tasks-live {
+  padding: 4px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-sched-new-btn {
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haw-sched-new-btn:hover:not(:disabled) {
+  background: var(--accent-fill, var(--accent));
+  filter: brightness(1.06);
+}
+
+.haru-agent-shell .haw-sched-composer,
+.haru-agent-shell .haw-sched-detail,
+.haru-agent-shell .haw-sched-card,
+.haru-agent-shell .haw-auto-node {
+  border-color: var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haru-scm-root,
+.haru-agent-shell .haru-scm-main,
+.haru-agent-shell .haru-scm-body {
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-sidebar {
+  width: 228px;
+  min-width: 204px;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-tabs-bar,
+.haru-agent-shell .haru-scm-toolbar {
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-tab {
+  border-radius: 7px 7px 0 0;
+  font-size: 12px;
+}
+
+.haru-agent-shell .haru-scm-select,
+.haru-agent-shell .haru-scm-btn,
+.haru-agent-shell .haru-scm-search-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haru-scm-btn-primary {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haru-artifact-list-row,
+.haru-agent-shell .haru-artifact-card {
+  border-color: var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-home-dashboard {
+  padding: 24px 28px;
+}
+
+.haru-agent-shell .haru-home-inner {
+  max-width: 900px;
+}
+
+.haru-agent-shell .haru-home-search {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.haru-agent-shell .haru-home-primary {
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haru-home-project-avatar {
+  border-radius: 7px;
+}
+
+.haru-agent-shell .haru-home-list-row,
+.haru-agent-shell .haru-home-session {
+  border-radius: 8px;
+}
+
+.haru-agent-shell .haw-right {
+  background: var(--bg-base);
+}
+
+.haru-agent-shell .haw-right-tabs {
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-right-tab {
+  border-radius: 7px 7px 0 0;
+}
+
+.haru-agent-shell .haw-right-tab-body {
+  background: transparent;
+}
+
+.haru-agent-shell .haw-conv-dock {
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-agent-shell .haw-project-dropdown,
+.haru-agent-shell .haru-agent-menu,
+.haru-agent-shell .haw-conv-more-menu,
+.haru-agent-shell .haw-scope-popover {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+}
+
+/* ── Narrow widths keep the rail a page, not a column ──────────────────── */
+
+@media (max-width: 720px) {
+  .haru-agent-shell .haw-canvas {
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .haru-agent-shell .haw-conv-column {
+    padding: 14px 14px 48px;
+  }
+
+  .haru-agent-shell .haw-conv-composer-inner {
+    padding: 4px 14px 0;
+  }
+}
+
+/* ── Automations polish ────────────────────────────────────────────────── */
+
+.haru-agent-shell .haw-tasks-head {
+  max-width: 940px;
+  padding: 22px 24px 10px;
+}
+
+.haru-agent-shell .haw-tasks-head-row {
+  align-items: flex-end;
+}
+
+.haru-agent-shell .haw-tasks-heading h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.haru-agent-shell .haw-tasks-heading p {
+  margin-top: 5px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-tasks-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.haru-agent-shell .haw-tasks-count,
+.haru-agent-shell .haw-tasks-scope,
+.haru-agent-shell .haw-tasks-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.haru-agent-shell .haw-tasks-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.haru-agent-shell .haw-tasks-body {
+  padding: 0 24px 28px;
+}
+
+.haru-agent-shell .haw-tasks-column {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.haru-agent-shell .haw-sched {
+  gap: 14px;
+}
+
+.haru-agent-shell .haw-sched-toolbar {
+  padding-top: 2px;
+  gap: 10px;
+}
+
+.haru-agent-shell .haw-sched-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: transparent;
+}
+
+.haru-agent-shell .haw-sched-filters button {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-agent-shell .haw-sched-filters button:hover {
+  color: var(--text-main);
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haw-sched-filters button[aria-pressed='true'] {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-sched-new-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: filter 0.12s ease-out, opacity 0.12s ease-out;
+}
+
+.haru-agent-shell .haw-sched-new-btn:hover:not(:disabled) {
+  background: var(--accent-fill, var(--accent));
+  filter: brightness(1.07);
+}
+
+.haru-agent-shell .haw-sched-new-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.haru-agent-shell .haw-sched-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haru-agent-shell .haw-sched-btn-ghost:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-sched-btn-primary {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-sched-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.haru-agent-shell .haw-sched-composer {
+  max-width: 760px;
+  margin: 4px auto 0;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-sched-composer-heading h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.haru-agent-shell .haw-sched-composer-heading p {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-sched-field > span {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-sched-hint {
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-sched-composer .haw-sched-input,
+.haru-agent-shell .haw-sched-composer .haw-sched-prompt,
+.haru-agent-shell .haw-sched-input,
+.haru-agent-shell .haw-sched-prompt {
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+.haru-agent-shell .haw-sched-input {
+  height: 34px;
+}
+
+.haru-agent-shell .haw-sched-input:focus,
+.haru-agent-shell .haw-sched-prompt:focus {
+  border-color: var(--border-strong);
+  outline: none;
+}
+
+.haru-agent-shell .haw-sched-triggers {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haw-sched-trigger-pill {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-sched-trigger-pill[data-selected='true'] {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haru-agent-shell .haw-sched-agent-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-sched-agent-pill:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-sched-agent-pill[data-selected='true'] {
+  border-color: var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-sched-agent-pill small {
+  color: var(--text-faint);
+  font-size: 9.5px;
+}
+
+.haru-agent-shell .haw-sched-agent-pill[data-selected='true'] small {
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-sched-options {
+  gap: 8px;
+}
+
+.haru-agent-shell .haw-sched-option-label,
+.haru-agent-shell .haw-sched-custom-mins {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-sched-preset {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-sched-preset[data-selected='true'] {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-sched-custom-mins input {
+  height: 26px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-sched-composer-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-agent-shell .haw-sched-checkbox {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-sched-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-agent-shell .haw-sched-inbox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: none;
+  padding-right: 14px;
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.haru-agent-shell .haw-sched-inbox > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haru-agent-shell .haw-sched-inbox > button:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haw-sched-inbox > button[aria-current='true'] {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-sched-inbox strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-agent-shell .haw-sched-inbox small {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-agent-shell .haw-sched-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.haru-agent-shell .haw-sched-state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.haru-agent-shell .haw-sched-state[data-enabled='true'] .haw-sched-state-dot {
+  background: var(--success);
+}
+
+.haru-agent-shell .haw-sched-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.haru-agent-shell .haw-sched-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.haru-agent-shell .haw-sched-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-sched-toggle[data-enabled='true'] {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haw-sched-card-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.haru-agent-shell .haw-sched-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.haru-agent-shell .haw-sched-card-name {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-agent-shell .haw-sched-card-prompt {
+  margin: 4px 0 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.haru-agent-shell .haw-sched-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.haru-agent-shell .haw-sched-run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haru-agent-shell .haw-sched-run-btn:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-sched-del-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-sched-del-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  color: var(--error);
+}
+
+.haru-agent-shell .haw-sched-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-sched-meta-item {
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-sched-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-sched-outcome-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.haru-agent-shell .haw-sched-outcome[data-status='completed'] .haw-sched-outcome-dot {
+  background: var(--success);
+}
+
+.haru-agent-shell .haw-sched-outcome[data-status='running'] .haw-sched-outcome-dot,
+.haru-agent-shell .haw-sched-outcome[data-status='queued'] .haw-sched-outcome-dot {
+  background: var(--accent);
+}
+
+.haru-agent-shell .haw-sched-outcome[data-status='failed'] .haw-sched-outcome-dot,
+.haru-agent-shell .haw-sched-outcome[data-status='error'] .haw-sched-outcome-dot {
+  background: var(--error);
+}
+
+.haru-agent-shell .haw-sched-section-empty,
+.haru-agent-shell .haw-tasks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 16px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: center;
+}
+
+.haru-agent-shell .haw-sched-activity {
+  margin-top: 4px;
+}
+
+.haru-agent-shell .haw-sched-activity h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.haru-agent-shell .haw-sched-error {
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--error) 9%, transparent);
+  color: var(--error);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-auto-canvas-shell {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-auto-bar {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-auto-bar-title {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.haru-agent-shell .haw-sched-badge,
+.haru-agent-shell .haw-sched-agent {
+  padding: 2px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+}
+
+.haru-agent-shell .haw-mode-switch button {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haw-mode-switch button.haw-active {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-auto-stage {
+  background-color: var(--bg-deep);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text-main) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.haru-agent-shell .haw-auto-node {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-auto-node:hover {
+  border-color: var(--border);
+}
+
+.haru-agent-shell .haw-auto-node[data-selected='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.haru-agent-shell .haw-auto-inspector {
+  border-left: 1px solid var(--border-subtle);
+  background: transparent;
+  padding: 12px;
+}
+
+.haru-agent-shell .haw-auto-zoom-bar {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-auto-fab {
+  border: 0;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-auto-fab-menu {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+}
+
+.haru-agent-shell .haw-auto-output-preview {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-deep);
+}
+
+/* ── Source Control polish ─────────────────────────────────────────────── */
+
+.haru-agent-shell .haru-scm-root,
+.haru-agent-shell .haru-scm-main,
+.haru-agent-shell .haru-scm-body {
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-sidebar {
+  width: 232px;
+  min-width: 208px;
+  padding: 10px;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-tabs-bar,
+.haru-agent-shell .haru-scm-toolbar {
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-tab {
+  border-radius: 7px 7px 0 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haru-scm-tab.active {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-select,
+.haru-agent-shell .haru-scm-btn,
+.haru-agent-shell .haru-scm-search-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haru-scm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haru-scm-btn:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haru-scm-btn-primary {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haru-scm-btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  filter: brightness(1.07);
+}
+
+.haru-agent-shell .haru-scm-repo-row,
+.haru-agent-shell .haru-scm-git-nav-item,
+.haru-agent-shell .haru-scm-change-row,
+.haru-agent-shell .haru-scm-file-row {
+  border-radius: 8px;
+}
+
+.haru-agent-shell .haru-scm-repo-row.selected,
+.haru-agent-shell .haru-scm-git-nav-item.active,
+.haru-agent-shell .haru-scm-change-row.active,
+.haru-agent-shell .haru-scm-file-row.active {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-popover-menu,
+.haru-agent-shell .haru-scm-branch-popover {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+}
+
+.haru-agent-shell .haru-scm-menu-item {
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haru-scm-menu-item:hover,
+.haru-agent-shell .haru-scm-menu-item.active {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-commit-box,
+.haru-agent-shell .haru-scm-hunk-card,
+.haru-agent-shell .haru-scm-diff-pane,
+.haru-agent-shell .haru-scm-changes-split {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-agent-shell .haru-scm-branch-pill {
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haru-scm-count-pill {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+/* ── Home dashboard polish ─────────────────────────────────────────────── */
+
+.haru-agent-shell .haru-home-dashboard {
+  padding: 24px 28px 20px;
+}
+
+.haru-agent-shell .haru-home-inner {
+  max-width: 940px;
+}
+
+.haru-agent-shell .haru-home-search {
+  height: 46px;
+  margin-bottom: 18px;
+  padding: 0 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-home-search:focus-within {
+  border-color: var(--border-strong);
+}
+
+.haru-agent-shell .haru-home-search input {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.haru-agent-shell .haru-home-search input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-agent-shell .haru-home-grid {
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 36px;
+}
+
+.haru-agent-shell .haru-home-section-head,
+.haru-agent-shell .haru-home-main-head {
+  padding-bottom: 8px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haru-agent-shell .haru-home-main-head h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.haru-agent-shell .haru-home-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.haru-agent-shell .haru-home-project,
+.haru-agent-shell .haru-home-session {
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.haru-agent-shell .haru-home-project:hover,
+.haru-agent-shell .haru-home-session:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-home-project.is-selected,
+.haru-agent-shell .haru-home-session.is-active {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-home-project-avatar {
+  border-radius: 7px;
+}
+
+.haru-agent-shell .haru-home-list-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  padding: 12px;
+}
+
+.haru-agent-shell .haru-home-list-head {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haru-agent-shell .haru-home-list-row {
+  border-radius: 8px;
+  padding: 7px 8px;
+}
+
+.haru-agent-shell .haru-home-list-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haru-home-session-title {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-agent-shell .haru-home-session-project {
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-home-session-group-label {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haru-agent-shell .haru-home-showall,
+.haru-agent-shell .haru-home-links button {
+  border-radius: 7px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haru-home-showall:hover,
+.haru-agent-shell .haru-home-links button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-home-icon-btn {
+  border-radius: 7px;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-home-icon-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* ── Right workspace panel polish ──────────────────────────────────────── */
+
+.haru-agent-shell .haw-right {
+  background: var(--bg-base);
+}
+
+.haru-agent-shell .haw-right-tabs {
+  min-height: 42px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-right-tab {
+  margin-top: 4px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-right-tab:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-right-tab.haw-active {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-right-tab.haw-active::after {
+  background: transparent;
+}
+
+.haru-agent-shell .haw-right-tab-main {
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-right-tab-close {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-right-tab-close:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-right-body {
+  background: var(--bg-base);
+}
+
+.haru-agent-shell .haw-right-tab-body {
+  background: transparent;
+}
+
+.haru-agent-shell .haw-right-launcher-panel {
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+}
+
+.haru-agent-shell .haw-right-launcher-row,
+.haru-agent-shell .haw-launcher-card,
+.haru-agent-shell .haw-launcher-suggestion {
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-right-launcher-row:hover,
+.haru-agent-shell .haw-launcher-card:hover,
+.haru-agent-shell .haw-launcher-suggestion:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haw-launcher-search {
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-deep);
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-launcher-search:focus-within {
+  border-color: var(--border-strong);
+}
+
+.haru-agent-shell .haw-launcher-search input {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-launcher-section-head,
+.haru-agent-shell .haw-right-launcher-title {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.haru-agent-shell .haw-right-launcher-hint {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-file-panel,
+.haru-agent-shell .haw-terminal-panel {
+  background: transparent;
+}
+
+.haru-agent-shell .haw-file-search {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-file-search:focus-within {
+  border-color: var(--border-strong);
+}
+
+.haru-agent-shell .haw-file-search input {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-file-row {
+  border-radius: 7px;
+  color: var(--text-muted);
+}
+
+.haru-agent-shell .haw-file-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-file-head {
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-file-path {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-agent-terminal {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haw-terminal-jobs,
+.haru-agent-shell .haw-terminal-log {
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-terminal-log-head,
+.haru-agent-shell .haw-terminal-jobs-toggle {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haw-terminal-job {
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+
+.haru-agent-shell .haw-terminal-job-cancel {
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.haru-agent-shell .haw-terminal-job-cancel:hover {
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-browser {
+  --hb-hairline: var(--border-subtle);
+  --hb-hairline-strong: var(--border);
+  --hb-raised: var(--bg-surface);
+  --hb-sunken: var(--bg-deep);
+  background: transparent;
+}
+
+.haru-agent-shell .haw-graph-panel {
+  background: var(--bg-deep);
+}
+
+.haru-agent-shell .haw-graph-mode {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.haru-agent-shell .haw-graph-mode button {
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-graph-mode button[data-active='true'] {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-conv-dock {
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+/* Dropdowns and floating menus share one quiet surface. */
+.haru-agent-shell .haw-project-dropdown,
+.haru-agent-shell .haru-agent-menu,
+.haru-agent-shell .haw-conv-more-menu,
+.haru-agent-shell .haw-scope-popover {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+}
+
+.haru-agent-shell .haw-project-dropdown button,
+.haru-agent-shell .haru-agent-menu button,
+.haru-agent-shell .haw-conv-more-menu button {
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-project-dropdown button:hover,
+.haru-agent-shell .haru-agent-menu button:hover,
+.haru-agent-shell .haw-conv-more-menu button:hover {
+  background: var(--overlay-hover);
+}
+
+@media (max-width: 860px) {
+  .haru-agent-shell .haw-sched-split {
+    grid-template-columns: 1fr;
+  }
+
+  .haru-agent-shell .haw-sched-inbox {
+    max-height: 240px;
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+  }
+
+  .haru-agent-shell .haru-home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scope pickers use the same compact type scale as the rest of the shell. */
+.haru-agent-shell .haw-scope-popover {
+  --font-2xs: 11px;
+  --font-xs: 12px;
+  --font-sm: 12.5px;
+  padding: 5px;
+}
+
+.haru-agent-shell .haw-scope-menu-head {
+  padding: 6px 8px 4px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.haru-agent-shell .haw-scope-menu-count {
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-scope-search {
+  height: 32px;
+  margin: 0 2px 5px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haw-scope-search input {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-scope-item,
+.haru-agent-shell .haw-scope-option {
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haw-scope-item:hover,
+.haru-agent-shell .haw-scope-option:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-scope-item[data-active='true'],
+.haru-agent-shell .haw-scope-option[data-active='true'] {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-scope-item-name {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.haru-agent-shell .haw-scope-item-path,
+.haru-agent-shell .haw-scope-hint,
+.haru-agent-shell .haw-scope-empty {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haw-scope-trigger {
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-session-kind-select {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haw-session-kind-select:hover,
+.haru-agent-shell .haw-session-kind-select:focus-visible {
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+/* Quiet per-run EVO attribution chip in the conversation header. */
+.haru-agent-shell .haw-evo-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  max-width: 220px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.13s ease-out, border-color 0.13s ease-out, color 0.13s ease-out;
+}
+
+.haru-agent-shell .haw-evo-chip-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.haru-agent-shell .haw-evo-chip-btn svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.haru-agent-shell .haw-evo-chip-btn:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haw-evo-chip-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The model picker is portaled to <body>, so its skin is intentionally
+   unscoped; it still reads only theme tokens. */
+.haru-model-picker-popover {
+  width: min(500px, calc(100vw - 24px)) !important;
+  max-height: min(360px, 56vh) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--bg-panel) !important;
+  box-shadow: var(--elevation-modal) !important;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-model-picker__body {
+  height: min(360px, 56vh);
+}
+
+.haru-model-picker__search {
+  gap: 8px;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+}
+
+.haru-model-picker__search input {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.haru-model-picker__search input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-model-picker__search:focus-within {
+  outline: none;
+}
+
+.haru-model-picker__meta {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-model-picker__browser {
+  grid-template-columns: 152px minmax(0, 1fr);
+}
+
+.haru-model-picker__providers {
+  padding: 5px;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-model-picker__list {
+  padding: 5px;
+}
+
+.haru-model-picker__provider,
+.haru-model-picker__row,
+.haru-model-picker__option,
+.haru-model-picker__fav {
+  min-height: 28px;
+  border-radius: 6px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-model-picker__provider {
+  padding: 4px 7px;
+}
+
+.haru-model-picker__group-label {
+  padding: 6px 8px 3px;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.haru-model-picker__count,
+.haru-model-picker__provider-name,
+.haru-model-picker__context {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-model-picker__provider:hover,
+.haru-model-picker__row:hover,
+.haru-model-picker__fav:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-model-picker__row[data-active],
+.haru-model-picker__provider[aria-pressed='true'] {
+  background: var(--bg-elevated);
+}
+
+.haru-model-picker__provider[aria-pressed='true'],
+.haru-model-picker__option[aria-selected='true'] {
+  font-weight: 550;
+}
+
+.haru-model-picker__foot {
+  padding: 6px 10px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-model-picker__manage {
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+}
+
+.haru-model-picker__manage:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-model-picker__browser button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* -- Source Control: minimal review-style surface ------------------------- */
+
+.haru-agent-shell .haru-scm-root {
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-agent-shell .haru-scm-sidebar {
+  width: 296px;
+  min-width: 260px;
+  max-width: 320px;
+  padding: 0;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-sidebar-header {
+  height: 48px;
+  padding: 0 14px 0 16px;
+  border-bottom: none;
+}
+
+.haru-agent-shell .haru-scm-sidebar-title {
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.haru-agent-shell .haru-scm-sidebar-actions {
+  gap: 4px;
+}
+
+.haru-agent-shell .haru-scm-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-scm-icon-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-sidebar-scroll {
+  padding: 2px 10px 16px;
+}
+
+.haru-agent-shell .haru-scm-section {
+  padding: 4px 0 10px;
+  border-bottom: none;
+}
+
+.haru-agent-shell .haru-scm-section-bar {
+  padding: 5px 4px;
+}
+
+.haru-agent-shell .haru-scm-section-toggle {
+  gap: 4px;
+  padding: 2px 2px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+.haru-agent-shell .haru-scm-section-toggle:hover {
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-section-toggle > svg:first-child {
+  display: none;
+}
+
+.haru-agent-shell .haru-scm-section-count {
+  margin-left: 2px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haru-scm-repo-list {
+  gap: 2px;
+}
+
+.haru-agent-shell .haru-scm-repo-row {
+  gap: 5px;
+  padding: 6px 6px;
+  border-radius: 9px;
+}
+
+.haru-agent-shell .haru-scm-repo-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haru-scm-repo-row.selected {
+  background: var(--overlay-active);
+}
+
+.haru-agent-shell .haru-scm-chevron-btn {
+  width: 14px;
+  opacity: 0.55;
+}
+
+.haru-agent-shell .haru-scm-repo-name {
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-scm-branch-pill {
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haru-scm-branch-pill:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-remote-dot {
+  display: none;
+}
+
+.haru-agent-shell .haru-scm-count-pill {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: none;
+  border-radius: 999px;
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haru-scm-more-btn {
+  opacity: 0;
+}
+
+.haru-agent-shell .haru-scm-repo-row:hover .haru-scm-more-btn,
+.haru-agent-shell .haru-scm-more-btn:focus-visible {
+  opacity: 1;
+}
+
+.haru-agent-shell .haru-scm-pr-filter-strip {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  width: fit-content;
+  margin: 0 2px 8px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haru-scm-pr-filter-pill {
+  padding: 3px 9px;
+  border: none;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.haru-agent-shell .haru-scm-pr-filter-pill:hover {
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-pr-filter-pill.active {
+  border-color: transparent;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 550;
+}
+
+.haru-agent-shell .haru-scm-pr-list {
+  gap: 2px;
+}
+
+.haru-agent-shell .haru-scm-pr-row {
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 9px;
+}
+
+.haru-agent-shell .haru-scm-pr-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-agent-shell .haru-scm-pr-row.selected {
+  background: var(--overlay-active);
+}
+
+.haru-agent-shell .haru-scm-pr-provider-icon {
+  margin-top: 0;
+  opacity: 0.85;
+}
+
+.haru-agent-shell .haru-scm-pr-row-top {
+  gap: 6px;
+}
+
+.haru-agent-shell .haru-scm-pr-num {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haru-scm-pr-title {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-scm-pr-row-sub {
+  margin-top: 1px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haru-scm-git-nav {
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.haru-agent-shell .haru-scm-git-nav-item {
+  gap: 9px;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.haru-agent-shell .haru-scm-git-nav-item:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-git-nav-item.active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-scm-nav-badge {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haru-scm-main {
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-tabs-bar {
+  height: 46px;
+  gap: 4px;
+  padding: 0 18px;
+  border-bottom: none;
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-tab {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  gap: 5px;
+}
+
+.haru-agent-shell .haru-scm-tab:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-tab.active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-weight: 550;
+}
+
+.haru-agent-shell .haru-scm-tab svg {
+  color: currentColor !important;
+  opacity: 0.75;
+}
+
+.haru-agent-shell .haru-scm-count-pill {
+  border-radius: 999px;
+}
+
+.haru-agent-shell .haru-scm-toolbar {
+  padding: 0 18px 10px;
+  border-bottom: none;
+  background: transparent;
+  gap: 8px;
+}
+
+.haru-agent-shell .haru-scm-toolbar-left,
+.haru-agent-shell .haru-scm-toolbar-right {
+  gap: 4px;
+}
+
+.haru-agent-shell .haru-scm-select {
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haru-scm-select:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-select:focus {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-agent-shell .haru-scm-btn {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haru-scm-btn:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-btn-primary {
+  border-color: transparent;
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-weight: 550;
+}
+
+.haru-agent-shell .haru-scm-btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--overlay-pressed, var(--overlay-active));
+  filter: none;
+}
+
+.haru-agent-shell .haru-scm-search-box {
+  height: 28px;
+  min-width: 210px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+}
+
+.haru-agent-shell .haru-scm-search-box input {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.haru-agent-shell .haru-scm-body {
+  background: transparent;
+}
+
+.haru-agent-shell .haru-scm-empty-state {
+  gap: 8px;
+  padding: 24px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+}
+
+.haru-agent-shell .haru-scm-empty-state > svg {
+  width: 30px;
+  height: 30px;
+  opacity: 0.55;
+}
+
+.haru-agent-shell .haru-scm-empty-state strong {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-scm-empty-state > div {
+  max-width: 360px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.haru-agent-shell .haru-scm-empty-state .haru-scm-btn-primary {
+  margin-top: 4px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-scm-empty-state .haru-scm-btn-primary:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-toast {
+  margin: 0 18px 8px;
+  padding: 6px 10px 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.haru-agent-shell .haru-scm-empty-note {
+  padding: 8px 8px 6px;
+  color: var(--text-faint);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.haru-agent-shell .haru-scm-repo-submeta {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.haru-agent-shell .haru-scm-mini-file-row {
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-size: 10.5px;
+}
+
+.haru-agent-shell .haru-scm-mini-file-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}

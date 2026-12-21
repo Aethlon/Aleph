@@ -1,0 +1,19 @@
+/* ── Icon scale ─────────────────────────────────────────────────────────────
+   Complements the `--icon-xs … --icon-lg` steps declared in
+   `foundation.css` (the theme source of truth). Nothing here
+   redeclares an existing token: this file only fills the gaps and adds the
+   stroke weights the style guide names (1.5 rail/switch, 1.6–1.7 chrome/dock).
+
+   Sizes track `--font-size-base`, so an icon inside a button still lines up
+   when the user changes the app text scale. */
+:root {
+  --icon-2xs: calc(var(--font-size-base) * 0.42);
+  --icon-xl: calc(var(--font-size-base) * 1.0);
+  --icon-2xl: calc(var(--font-size-base) * 1.15);
+
+  /* Stroke widths (Phosphor maps these onto its weight scale). */
+  --icon-stroke-thin: 1.25;
+  --icon-stroke: 1.5;
+  --icon-stroke-strong: 1.7;
+  --icon-stroke-bold: 2;
+}

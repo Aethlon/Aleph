@@ -1,0 +1,474 @@
+.haru-bot-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font: var(--font-2xs)/1.45 var(--font-sans);
+  color: var(--text-main);
+  container-type: inline-size;
+  overflow-y: auto;
+  padding: 3px;
+}
+.haru-bot-crew {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.haru-bot-form button, .haru-bot-form summary {
+  font: inherit;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.haru-bot-crew button {
+  display: grid;
+  justify-items: center;
+  padding: 7px 2px;
+  text-transform: capitalize;
+  font-size: var(--font-3xs);
+  border-radius: var(--radius-input);
+}
+.haru-bot-crew img { display: block; max-width: 100%; height: auto; }
+.haru-bot-crew button:hover, .haru-bot-form footer button:hover { background: var(--overlay-hover); }
+.haru-bot-crew button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--text-main);
+}
+.haru-bot-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.haru-bot-form :is(input, select, textarea) { margin-top: 2px; min-width: 0; font-weight: 400; }
+.haru-bot-form :is(input, select, textarea):focus { outline: 1px solid var(--accent); }
+.haru-bot-provider { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; }
+.haru-bot-links, .haru-bot-form footer { display: flex; gap: 12px; }
+.haru-bot-links button { font-size: var(--font-3xs); }
+.haru-bot-form summary:hover, .haru-bot-links button:hover { color: var(--text-main); }
+.haru-bot-form details[open] summary { margin-bottom: 10px; }
+.haru-bot-form footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+.haru-bot-form footer button { padding: 8px 16px; border-radius: var(--radius-input); font-weight: 500; }
+.haru-bot-form footer button[type="submit"] { color: var(--bg-deep); background: var(--text-main); }
+.haru-bot-form footer button:disabled { opacity: .5; cursor: default; }
+.haru-bot-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.haru-bot-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-2xs);
+  color: var(--text-main);
+  cursor: pointer;
+}
+.haru-bot-form .haru-bot-check input[type="checkbox"] {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+.haru-bot-hint {
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* Crew row: expandable activity and routines panels. */
+.haru-bot-row-toggles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  min-width: 0;
+}
+.haru-bot-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.haru-bot-toggle:hover { background: var(--overlay-hover); color: var(--text-main); }
+.haru-bot-toggle[aria-expanded="true"] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+.haru-bot-toggle:focus-visible,
+.haru-bot-add-routine:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.haru-bot-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--overlay-hover);
+  min-width: 0;
+}
+.haru-bot-summary,
+.haru-bot-task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-tasks,
+.haru-bot-routine-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.haru-bot-task,
+.haru-bot-routine {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  min-width: 0;
+}
+.haru-bot-task-head,
+.haru-bot-routine-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.haru-bot-status {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--overlay-active);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+.haru-bot-status[data-tone="active"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.haru-bot-status[data-tone="success"] {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+.haru-bot-status[data-tone="error"] {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+.haru-bot-task-prompt,
+.haru-bot-routine-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-2xs);
+  color: var(--text-main);
+}
+.haru-bot-task-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.haru-bot-task-error,
+.haru-bot-error {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--error);
+  word-break: break-word;
+}
+.haru-bot-empty {
+  padding: 2px 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-routine-cadence,
+.haru-bot-routine-state {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-routine-state[data-enabled="true"] { color: var(--success); }
+.haru-bot-routine-prompt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-routine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.haru-bot-routine-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.haru-bot-add-routine {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+.haru-bot-add-routine:hover { background: var(--overlay-hover); }
+.haru-bot-add-routine:disabled { opacity: 0.5; cursor: default; }
+
+/* Crew feature panels: memory, rooms, artifacts, diagnostics, admin. */
+.haru-bot-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.haru-bot-panel-title {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.haru-bot-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.haru-bot-panel :is(button, input, select, textarea):focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.haru-bot-fact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.haru-bot-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  min-width: 0;
+}
+.haru-bot-fact-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.haru-bot-fact-key {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  color: var(--text-main);
+}
+.haru-bot-fact-source {
+  flex-shrink: 0;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-fact-value {
+  font-size: var(--font-3xs);
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.haru-bot-journal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.haru-bot-member-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.haru-bot-member-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-3xs);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.haru-bot-member-pick input[type="checkbox"] {
+  margin: 0;
+  width: 13px;
+  height: 13px;
+  accent-color: var(--accent);
+}
+.haru-bot-room-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+}
+.haru-bot-room-btn:hover { background: var(--overlay-hover); }
+.haru-bot-room-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--overlay-active);
+}
+.haru-bot-room-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.haru-bot-room-topic {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-3xs);
+  color: var(--text-muted);
+}
+.haru-bot-room-meta {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-message {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  min-width: 0;
+}
+.haru-bot-message-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+.haru-bot-message-body {
+  font-size: var(--font-2xs);
+  color: var(--text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.haru-bot-artifact-body {
+  max-height: 120px;
+  overflow: auto;
+  font-size: var(--font-3xs);
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.haru-bot-diagnostics-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-muted);
+}
+.haru-bot-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--font-3xs);
+  color: var(--text-main);
+  word-break: break-word;
+}
+.haru-bot-issue[data-severity="error"] { color: var(--error); }
+.haru-bot-issue[data-severity="warning"] { color: var(--warning); }
+.haru-bot-issue[data-severity="info"] { color: var(--text-muted); }
+.haru-bot-admin-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.haru-bot-admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.haru-bot-json-area {
+  font-family: var(--font-mono) !important;
+  font-size: var(--font-3xs) !important;
+}
+
+@container (max-width: 370px) {
+  .haru-bot-fields { grid-template-columns: minmax(0, 1fr); }
+  .haru-bot-crew button { font-size: var(--font-4xs, var(--font-3xs)); }
+}

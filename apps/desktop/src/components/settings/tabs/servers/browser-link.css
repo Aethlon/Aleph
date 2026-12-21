@@ -1,0 +1,90 @@
+/* Shared browser-link QR card.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+.haru-browser-link {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.haru-browser-link__state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-browser-link__copy h4 {
+  margin: 3px 0 6px;
+  font-size: var(--font-md);
+  font-weight: 550;
+}
+
+.haru-browser-link__copy > p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-browser-link__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.haru-browser-link__lan {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-browser-link__lan input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.haru-browser-link__lan span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haru-browser-link__lan small {
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.haru-browser-link__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-browser-link__note {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+

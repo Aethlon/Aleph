@@ -1,0 +1,283 @@
+.haw-session-details-toggle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+}
+
+.haw-session-details-toggle:hover,
+.haw-session-details-toggle.is-open {
+  border-color: var(--border-accent);
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-session-details-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 0 2px var(--bg-panel);
+}
+
+.haw-session-details-pop {
+  width: 360px;
+  max-height: min(74vh, 640px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: var(--elevation-modal);
+}
+
+.haw-sd-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 13px 11px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haw-sd-head-copy {
+  min-width: 0;
+}
+
+.haw-sd-head strong {
+  display: block;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.haw-sd-sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+
+.haw-sd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-sd-back:hover {
+  color: var(--accent);
+}
+
+.haw-sd-back span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-sd-icon-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.haw-sd-icon-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* -- Menu ---------------------------------------------------------------- */
+
+.haw-sd-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 6px 6px;
+}
+
+.haw-sd-group-label {
+  padding: 3px 10px 8px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 450;
+  letter-spacing: 0.01em;
+}
+
+.haw-sd-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: background 130ms ease-out;
+}
+
+.haw-sd-option:hover,
+.haw-sd-option:focus-visible {
+  background: var(--overlay-hover);
+  outline: none;
+}
+
+.haw-sd-option-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--text-dim);
+}
+
+.haw-sd-option-label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-sd-option-count {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.haw-sd-option-caret {
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+/* -- Detail --------------------------------------------------------------- */
+
+.haw-sd-detail {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 13px 11px;
+}
+
+.haw-sd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  padding: 3px 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haw-sd-row + .haw-sd-row {
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 45%, transparent);
+}
+
+.haw-sd-row > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-sd-row > span:last-child {
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-sd-row[data-tone='ok'] > span:last-child {
+  color: var(--success);
+}
+
+.haw-sd-empty {
+  padding: 8px 0 10px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haw-sd-actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.haw-sd-action {
+  padding: 5px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.haw-sd-action:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-sd-action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.haw-sd-loading {
+  padding: 7px 13px 10px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+}
+
+.haw-sd-goal-objective {
+  margin: 0 0 6px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}

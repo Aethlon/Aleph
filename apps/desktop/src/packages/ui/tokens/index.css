@@ -1,0 +1,19 @@
+/* ── Design token contract ──────────────────────────────────────────────────
+   The single entry point for HARU's theme tokens, one file per concern:
+   `foundation.css` is the :root palette, surfaces, metrics and scales;
+   `themes.css` holds the 20 built-in palettes plus the light-only elevation
+   and glyph groups; `custom-themes.css` derives a user theme from the eight
+   inline values `applyCustomTheme()` writes. The scale files (icon, z-index,
+   motion, breakpoints) extend the contract without redeclaring a token.
+
+   The order below matches the original effective order: the scale files were
+   imported first, then the foundation, themes and custom-theme derivation. */
+@import './icon.css';
+@import './z-index.css';
+@import './motion.css';
+@import './breakpoints.css';
+@import './foundation.css';
+@import './aliases.css';
+@import './density.css';
+@import './themes.css';
+@import './custom-themes.css';

@@ -1,0 +1,246 @@
+/* Quiet Linear-style PR comment / review editor. Tokens only. */
+
+.haru-scm-rc {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.haru-scm-rc .haru-scm-avatar-sm {
+  margin-top: 2px;
+}
+
+.haru-scm-rc-editor {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+
+.haru-scm-rc-editor:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.haru-scm-rc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-scm-rc-mode.haru-scm-select {
+  height: 24px;
+  max-width: 210px;
+  padding: 0 22px 0 7px;
+  border-color: transparent;
+  background-color: transparent;
+  background-position:
+    calc(100% - 11px) 10px,
+    calc(100% - 6px) 10px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--text-main);
+}
+
+.haru-scm-rc-mode.haru-scm-select:hover:not(:disabled) {
+  background-color: var(--overlay-hover);
+  border-color: transparent;
+}
+
+.haru-scm-rc-mode.haru-scm-select:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.haru-scm-rc-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-main) 5%, transparent);
+  flex-shrink: 0;
+}
+
+.haru-scm-rc-view-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-rc-view-toggle button:hover {
+  color: var(--text-main);
+}
+
+.haru-scm-rc-view-toggle button.active {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.haru-scm-rc-textarea {
+  width: 100%;
+  min-height: 58px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.haru-scm-rc-textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-scm-rc-textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.haru-scm-rc-preview {
+  min-height: 58px;
+  padding: 1px 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.haru-scm-rc-preview-empty {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.haru-scm-rc-targets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.haru-scm-rc-target-file.haru-scm-select {
+  max-width: 240px;
+  height: 24px;
+  padding: 0 22px 0 7px;
+  border-color: transparent;
+  background-color: transparent;
+  background-position:
+    calc(100% - 11px) 10px,
+    calc(100% - 6px) 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.haru-scm-rc-target-file.haru-scm-select:hover:not(:disabled) {
+  background-color: var(--overlay-hover);
+  border-color: transparent;
+  color: var(--text-main);
+}
+
+.haru-scm-rc-line.haru-scm-mini-input {
+  max-width: 96px;
+  height: 24px;
+  flex: 0 1 96px;
+  font-size: 11px;
+}
+
+.haru-scm-rc-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  color: var(--error);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.haru-scm-rc-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.haru-scm-rc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+}
+
+.haru-scm-rc-hint {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-scm-rc-hint .haru-kbd {
+  font-size: 9.5px;
+  opacity: 0.85;
+}
+
+.haru-scm-rc-submit.haru-scm-btn {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+.haru-scm-rc-submit.haru-scm-btn:disabled {
+  opacity: 0.42;
+}
+
+.haru-scm-rc :is(button, select, input, textarea):focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-scm-rc-textarea:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-scm-rc *,
+  .haru-scm-rc-editor {
+    transition: none !important;
+  }
+}
+
+@container changes (max-width: 480px) {
+  .haru-scm-rc {
+    gap: 7px;
+  }
+
+  .haru-scm-rc-mode.haru-scm-select {
+    max-width: 170px;
+  }
+
+  .haru-scm-rc-hint {
+    display: none;
+  }
+
+  .haru-scm-rc-foot {
+    justify-content: flex-end;
+  }
+}

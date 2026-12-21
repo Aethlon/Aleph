@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "check": "html-structure",
+      "file": "index.html",
+      "line": 4,
+      "message": "<div> is never closed",
+      "source": "prototype",
+      "status": "fail"
+    },
+    {
+      "check": "css-structure",
+      "file": "card.css",
+      "line": null,
+      "message": "Unused custom property",
+      "source": "prototype",
+      "status": "warn"
+    },
+    {
+      "check": "json",
+      "file": "meta.json",
+      "line": null,
+      "message": "JSON parsed",
+      "source": "serde_json",
+      "status": "pass"
+    }
+  ],
+  "component_id": "card",
+  "ok": false
+}

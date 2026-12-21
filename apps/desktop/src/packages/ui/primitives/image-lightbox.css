@@ -1,0 +1,71 @@
+.haru-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.haru-lightbox-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: var(--radius-md, 10px);
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text-main) 10%, transparent),
+    0 6px 24px color-mix(in srgb, var(--bg-deep) 55%, transparent);
+}
+
+.haru-lightbox-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.haru-lightbox-bar button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-lightbox-zoom {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+}
+
+.haru-lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.haru-lightbox-stage img {
+  max-width: min(92vw, 1600px);
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px color-mix(in srgb, var(--bg-deep) 65%, transparent);
+  cursor: zoom-in;
+}

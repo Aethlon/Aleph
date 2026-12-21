@@ -1,0 +1,48 @@
+/* Progress dots - the running-agent indicator (opencode v2 style).
+   Three dots with a staggered 1200ms opacity pulse. */
+
+.haru-progress-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+}
+
+.haru-progress-dots i {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: currentColor;
+  animation: haru-dot-pulse calc(1.2s * var(--loader-motion-scale, 1)) ease-in-out infinite;
+}
+
+.haru-progress-dots[data-reduced='true'] i {
+  animation: none;
+  opacity: 0.6;
+}
+
+.haru-progress-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.haru-progress-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes haru-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-progress-dots i {
+    animation: none;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,831 @@
+/* Run & Debug surfaces — the rail side panel (DebugPanel.tsx) and the
+   bottom-dock console (DebugConsole.tsx).
+
+   WHY THIS FILE EXISTS: both components shipped ten `haru-debug-*` classes
+   (plus `haru-bp-jump`) that were defined in no stylesheet anywhere in the
+   repo, so the panel rendered as unstyled 16px text. The class inventory is
+   locked down by `__tests__/debugStylesheet.test.ts` — add a class to a
+   component and you must define it here or that test fails.
+
+   HOW IT REACHES THE BUNDLE: imported by DebugPanel.tsx AND DebugConsole.tsx,
+   both of which are statically imported by the `main` entry (AppShell.tsx /
+   BottomDock.tsx). A CSS import behind an `import()` would be code-split into
+   a lazily fetched chunk instead; the same test asserts the static chain so a
+   future dynamic import cannot silently un-style the panel again.
+
+   House rules (docs/UI_STYLE_GUIDE.md §1, §2, §5):
+   - Colour comes only from `var(--*)` tokens in styles/tokens.css. There are 16
+     themes; a literal hex survives all of them as a foreign colour, so the
+     guard test fails on any `#rgb` / `rgba(` in this file.
+   - Borderless: separation comes from the surface ladder and the `--overlay-*`
+     washes, never from a hover border. The hairlines here are structure — a
+     section divider, a group divider, the console header rule and a status
+     accent bar — not state.
+   - Type scale via the `--font-*` tokens; metrics in rem so the panel tracks
+     the app font-size setting.
+   - Transitions stay in the 0.1–0.15s band (guide budget is 240ms on
+     `[0.16, 1, 0.3, 1]`, which is exactly `--ease-out`). base.css kills all
+     of them under `prefers-reduced-motion`.
+   - Density matches the file tree / Problems panel: 11px mono rows on a 22px
+     hit target, ~10px uppercase section labels. The panel is 260–520px wide
+     and is expected to look right at 420px, so every row ellipsises rather
+     than pushing a sibling off the edge.
+
+   SHARED BY ALL THREE SOURCES: `DebugPanel.tsx`, `DebugConsole.tsx` and the
+   vocabulary module both surfaces render (`debugVocabulary.tsx`) — the session
+   strip, the section header, the empty block and the footnote are ONE set of
+   rules, which is what stops the panel and the console describing the same
+   session two different ways. `__tests__/runDebugStylesheet.test.ts` reads all
+   three, so a class rendered in the shared module and defined nowhere fails
+   exactly like one rendered in the panel. */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANEL ROOT
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Compound selector on purpose: `.haru-side-panel-body` (workspace.css) owns
+   `padding: 0.75rem`, and the debug panel's sections carry their own padding.
+   Two classes beat one regardless of which sheet is emitted first, so this
+   does not depend on the bundle's CSS ordering. */
+.haru-side-panel-body.haru-debug-panel {
+  padding: 0;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  /* Rows are inset 8px on each side; without this a horizontal scrollbar would
+     appear whenever a long value defeats the ellipsis. */
+  overflow-x: hidden;
+  /* Anchor scrolls for `haru:goto-line` land here, so jumping to a breakpoint
+     must not drag the whole shell. */
+  overscroll-behavior: contain;
+}
+
+/* Section wrappers are plain divs in the component; keep a click on the
+   padding between sections from selecting text. */
+.haru-debug-panel > div {
+  user-select: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Start / Stop, Continue / Pause / Step / Restart, an empty state's one action,
+   and the REPL run. Icon-only callers sit inside a section header or a row and
+   use `.haru-debug-icon-btn` instead. */
+.haru-debug-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 1.375rem;
+  min-height: 1.375rem;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+}
+
+/* Start and Stop carry their tone inline (`--success` / `--error`), so this
+   hover only changes the wash and the tone survives. */
+.haru-debug-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-debug-btn:active:not(:disabled) { background: var(--overlay-pressed); }
+
+.haru-debug-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-debug-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.haru-debug-btn svg { flex-shrink: 0; }
+
+/* Icon-only square action (remove watch, remove breakpoint, refresh scopes,
+   clear breakpoints, REPL run). */
+.haru-debug-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+}
+
+.haru-debug-icon-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-debug-icon-btn:active:not(:disabled) { background: var(--overlay-pressed); }
+
+.haru-debug-icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  color: var(--text-main);
+}
+
+.haru-debug-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.haru-debug-icon-btn svg { flex-shrink: 0; }
+
+/* Destructive row actions stay out of the way until the row is under the
+   pointer — gated on `hover` so a touch device still shows them. */
+@media (hover: hover) {
+  .haru-debug-row .haru-debug-icon-btn {
+    opacity: 0;
+    transition: opacity 0.12s var(--ease-out), background 0.12s var(--ease-out),
+      color 0.12s var(--ease-out);
+  }
+
+  .haru-debug-row:hover .haru-debug-icon-btn,
+  .haru-debug-row:focus-within .haru-debug-icon-btn {
+    opacity: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SESSION STATE STRIP — the panel and the console
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Session state strip. `border: none` first, then the 3px left bar: the
+   component sets `border-color` inline from the phase tone, and without
+   zeroing the other three sides the initial `medium` width would draw a
+   full outline in the tone colour.
+
+   Always rendered, idle included, so "no session" and "running" are two
+   different objects rather than the presence or absence of one line of text.
+   The wash is what lifts it off the dock card; the accent bar is the only
+   place in the panel where a status colour paints as a shape. */
+.haru-debug-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0.75rem 0.375rem;
+  padding: 0.3125rem 0.5rem;
+  border: none;
+  border-left: 3px solid var(--text-dim);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* The `ProgressDots` / static-icon slot. Fixed so a phase change swaps the mark
+   without re-flowing the label. */
+.haru-debug-status-glyph {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--text-dim);
+}
+
+/* The state word, in the phase tone (inline). Weight and size carry it even in
+   a theme whose tone is close to `--text-dim`. */
+.haru-debug-status-label {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Trailing facts: adapter · program in the panel, line count · adapter in the
+   console, and the idle hint when there is nothing running. Pushed right and
+   ellipsised — it is the first thing that may go when the panel is 260px. */
+.haru-debug-status-meta {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+
+/* Continue / Pause live next to the state they change. */
+.haru-debug-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+}
+
+/* The rest of the transport, one row under the strip: Restart, and the step
+   buttons that only mean anything on a paused frame. */
+.haru-debug-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0.75rem 0.25rem;
+  flex-shrink: 0;
+}
+
+/* The console's header IS the panel's status strip — same phases, same tones,
+   same glyph — so it only overrides geometry: full-bleed, no outer margin, and
+   one hairline to separate the scrollback from the strip. */
+.haru-debug-console-head {
+  margin: 0;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LAUNCH FORM
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* One card around the whole form. The launch bar used to be a column of
+   unlabelled inputs, which read as a form the IDE made up; grouping them under
+   five labels is what turns it back into a form. One step up the surface ladder
+   from the dock card the panel sits on, so the fields below have something to
+   be recessed into. */
+.haru-debug-launch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.375rem 0.75rem 0.5rem;
+  padding: 0.5rem 0.5rem 0.625rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+  box-shadow: 0 0 0 1px var(--dock-ring);
+  flex-shrink: 0;
+}
+
+/* A live session owns the form: every field is disabled, and this is where that
+   is explained instead of leaving a grid of greyed boxes. The bar shifts to the
+   phase tone so the card and the strip above agree. */
+.haru-debug-launch-locked {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--warning) 30%, transparent),
+    inset 2px 0 0 var(--warning);
+}
+
+/* The card's own collapse header is the panel's section header, so its title and
+   chevron are identical - but it sits inside the card's padding, so it drops the
+   row inset a full-width section carries, and so do the footnotes. */
+.haru-debug-launch .haru-debug-section-head,
+.haru-debug-launch .haru-debug-note {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* A labelled block of the form. The rule between two of them is a hairline on
+   the block, not a border around each one: five blocks, no boxes. */
+.haru-debug-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.haru-debug-group + .haru-debug-group {
+  padding-top: 0.5rem;
+  box-shadow: 0 -1px 0 var(--border-subtle);
+}
+
+.haru-debug-group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.haru-debug-group-icon {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--text-faint);
+}
+
+/* Same uppercase mono micro-label the section headers use, one size down — the
+   form's structure and the panel's structure read as one system. */
+.haru-debug-group-label {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* The group's secondary fact (which launch.json), and the collapsed card's own
+   summary line (adapter · program). Right-aligned, trimmed from the end when the
+   panel is narrow. */
+.haru-debug-group-hint {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-debug-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Label above, control below. The `<label htmlFor>` does the accessibility, so
+   the caption is a real label rather than grey text near a box. */
+.haru-debug-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.haru-debug-field-label {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+  cursor: default;
+}
+
+/* One input primitive for the eleven fields. Background is one step back down
+   the ladder from the launch card, so a field reads as a recess rather than as
+   a box painted on the card. */
+.haru-debug-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.12s var(--ease-out), background 0.12s var(--ease-out);
+}
+
+.haru-debug-input::placeholder { color: var(--text-faint); }
+
+.haru-debug-input:focus-visible { border-color: var(--accent); }
+
+.haru-debug-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select.haru-debug-input { cursor: pointer; }
+
+select.haru-debug-input:disabled { cursor: not-allowed; }
+
+textarea.haru-debug-input {
+  min-height: 2.25rem;
+  resize: vertical;
+}
+
+.haru-debug-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+}
+
+.haru-debug-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.haru-debug-check input[type='checkbox'] {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SECTIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.haru-debug-section {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.25rem;
+  flex-shrink: 0;
+}
+
+.haru-debug-section + .haru-debug-section {
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+/* The whole row is the hit target: an 11px chevron alone is not an affordance
+   anyone can aim at. Hover is a wash, focus is a ring, and the row is a button
+   for the keyboard too (Enter/Space, handled in the component). */
+.haru-debug-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.5rem;
+  margin: 0 0.25rem;
+  padding: 0 0.25rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s var(--ease-out);
+}
+
+.haru-debug-section-head:hover { background: var(--overlay-hover); }
+
+.haru-debug-section-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Rotation, not a swap: the eye can follow one glyph between states, and the
+   transition is a transition rather than a repaint. `data-open` is what the
+   component sets; base.css still kills it under prefers-reduced-motion. */
+.haru-debug-section-chevron {
+  flex: 0 0 auto;
+  color: var(--text-dim);
+  transform: rotate(0deg);
+  transition: transform 0.14s var(--ease-out);
+}
+
+.haru-debug-section-chevron[data-open='false'] { transform: rotate(-90deg); }
+
+.haru-debug-section-icon {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+}
+
+.haru-debug-section-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Always rendered, zero included: an absent count is indistinguishable from a
+   forgotten one, and `(0)` is what tells a section apart from a section that
+   has not loaded yet. */
+.haru-debug-section-count {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  flex: 0 0 auto;
+}
+
+/* Refresh / clear. Right-aligned after the count, and never hidden by the
+   row-hover rule further down. */
+.haru-debug-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.haru-debug-section-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TREE ROWS — call stack frames, scopes, variables, watches, breakpoints
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* One row primitive for all five lists. `margin` + the caller's inline
+   `paddingLeft` (12 + 12 per depth level) is what indents the tree: the
+   8px margin plus the 4px default padding puts depth-0 content on the same
+   12px line as the section labels. */
+.haru-debug-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: auto;
+  min-height: 1.375rem;
+  margin: 0 0.5rem;
+  padding: 0 0.25rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s var(--ease-out), color 0.1s var(--ease-out);
+}
+
+/* Every child may shrink so a long value ellipsises instead of pushing the
+   trailing meta column out of the 260px floor of the rail. */
+.haru-debug-row > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Chevrons and the 10px spacer that aligns childless variables must not
+   shrink, or the name column jitters as the tree expands. */
+.haru-debug-row > svg { flex: 0 0 auto; }
+
+/* Interactive children keep their own sizing. They are declared after the
+   generic rule above and with a second class so they outrank it: a shrinking
+   remove button, or a <button> that inherits the row's ellipsis, is a bug
+   rather than a style. */
+.haru-debug-row > .haru-debug-icon-btn { flex: 0 0 auto; min-width: 1.25rem; }
+.haru-debug-row > input { flex: 0 0 auto; }
+
+.haru-debug-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-debug-row:active { background: var(--overlay-pressed); }
+
+/* Keyboard focus lands on the action inside a row, so the row itself has to
+   show it or the focus ring appears on a 20px icon with no context. */
+.haru-debug-row:focus-within {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-debug-row input[type='checkbox'] {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* The frame the editor moved to when it is NOT the frame the variables came
+   from. A dim bar, deliberately weaker than `.haru-debug-row-active` and
+   declared before it, so two frames can be marked at once and the difference is
+   legible: dim bar = the editor is here, accent bar = the variables are here. */
+.haru-debug-row-focus { box-shadow: inset 2px 0 0 var(--text-dim); }
+
+/* The frame the session is stopped on — the one row a user needs to find
+   without reading. Accent bar on the left, wash behind, and it holds that
+   treatment while hovered. */
+.haru-debug-row-active,
+.haru-debug-row-active:hover,
+.haru-debug-row-active:active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* Says which frame the variables, watches and inline gutter values underneath
+   were read for. Without it, "the top of the stack" is indistinguishable from
+   "the frame I picked", which is exactly the confusion this badge exists to
+   remove. */
+.haru-debug-frame-badge {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--overlay-active);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* A row's subject: a frame name, a variable, an expression. It keeps its own
+   width and only gives ground when the row overflows. */
+.haru-debug-row-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The value column. Takes the leftover width so a long value has room to
+   ellipsise at the far edge instead of squeezing its own subject. */
+.haru-debug-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Scope group headers (Local / Global / Watch). Prose weight and a small
+   shoulder, not an uppercase label — a tree group is a section, not a
+   toolbar. */
+.haru-debug-scope-row {
+  margin-top: 0.125rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.haru-debug-scope-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* Trailing meta column: `file:line`, a variable's type, a pending watch, the
+   adapter name, a breakpoint file's armed count. `margin-left: auto` pins it
+   right in every row it appears in, which is what turns five ad-hoc spans into
+   one readable column. */
+.haru-debug-dim {
+  margin-left: auto;
+  padding-left: 0.25rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The line number inside a breakpoint row is the row's main action, so it
+   takes the full width and keeps a 22px-tall hit area of its own. The
+   negative margin makes that hit area match the row's own padding box. */
+.haru-bp-jump {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0 -0.25rem;
+  padding: 0 0.25rem;
+  border-radius: 0.375rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: background 0.1s var(--ease-out), color 0.1s var(--ease-out);
+}
+
+.haru-bp-jump:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SECTION LABELS, EMPTY STATES, SESSION STATE
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Breakpoint file group header. Matches the uppercase mono section headers
+   the shared `SectionHeader` renders, so the two kinds of label read as one. */
+.haru-debug-file-label {
+  display: flex;
+  align-items: center;
+  min-height: 1.375rem;
+  padding: 0.125rem 0.75rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* The nested "Loading…" / "(empty)" lines inside a scope. The section-level
+   empty states do NOT use this: they use the rail's own `.haru-empty` block
+   (icon + sentence + action) so a section that is empty looks like every other
+   empty panel in the shell. The nested callers override `paddingLeft` inline
+   to sit under their tree. */
+.haru-debug-empty {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.375rem 0.75rem;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-style: italic;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* `.haru-empty` (styles/workspace.css) at a density a 260px-wide section can
+   afford, and at a height four of them stacked can afford: the panel is one
+   column under a launch form, and an empty state that pushes the next section
+   off the fold is worse than a terse one. Compound selector on purpose: two
+   classes beat one regardless of which sheet is emitted first, so this does not
+   depend on CSS ordering. */
+.haru-empty.haru-debug-empty-state {
+  gap: 0.5rem;
+  padding: 0.75rem 0.625rem;
+}
+
+/* A footnote under a list, and the only place the panel states a limitation it
+   cannot design away — the two breakpoint caveats and the stack-frame caveat.
+   Deliberately sentence-case prose in a UI that is otherwise mono and terse:
+   these are explanations, not data. */
+.haru-debug-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin: 0.3125rem 0.75rem 0;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  user-select: text;
+}
+
+.haru-debug-note > svg {
+  flex: 0 0 auto;
+  margin-top: 0.1875rem;
+  color: currentColor;
+}
+
+.haru-debug-note > span { min-width: 0; }
+
+.haru-debug-note[data-tone='warning'] { color: var(--warning); }
+
+/* Adapter failure text. Tint plus an inset bar: the one place in the panel
+   that is allowed to shout, because the launch form is inert without it. */
+.haru-debug-error-box {
+  margin: 0.375rem 0.75rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--error);
+  color: var(--error);
+  font-size: var(--font-xs);
+  line-height: 1.45;
+  /* Adapter probe output arrives as raw multi-line stderr. */
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex-shrink: 0;
+  user-select: text;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DEBUG CONSOLE — bottom-dock pane
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* The component sets flex/height/background inline; this owns type, the
+   dock's own radius and the clip so the scrollback cannot paint over the
+   REPL row. */
+.haru-debug-console {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  line-height: 1.55;
+}
+
+/* The REPL prompt is a `›` glyph in the component; the accent colour comes
+   from that span, so the console only needs to keep the caret legible when
+   the input is disabled. */
+.haru-debug-console input:disabled {
+  color: var(--text-faint);
+  cursor: not-allowed;
+}

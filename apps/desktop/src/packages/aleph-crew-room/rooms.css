@@ -1,0 +1,2361 @@
+/* Rooms workspace — borderless HARU surface. Every colour is a token. */
+
+.haru-room-root {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm, 13px);
+}
+
+.haru-room-root *,
+.haru-room-root *::before,
+.haru-room-root *::after {
+  box-sizing: border-box;
+}
+
+.haru-room-root button:focus-visible,
+.haru-room-root input:focus-visible,
+.haru-room-root select:focus-visible,
+.haru-room-root textarea:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-room-muted {
+  color: var(--text-dim);
+  font-size: 12px;
+  margin: 0;
+}
+
+.haru-room-error {
+  color: var(--error, var(--danger, var(--text-main)));
+  font-size: 12px;
+  margin: 0;
+}
+
+.haru-room-notice-inline {
+  color: var(--success, var(--accent));
+  font-size: 12px;
+  margin: 0;
+}
+
+/* -- Controls ------------------------------------------------------------- */
+
+.haru-room-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted, var(--text-main));
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.haru-room-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-room-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.haru-room-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg, var(--bg-deep));
+  font-weight: 600;
+}
+
+.haru-room-btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-fg, var(--bg-deep));
+  filter: brightness(1.06);
+}
+
+.haru-room-btn-danger {
+  color: var(--error, var(--danger, var(--text-main)));
+  border-color: color-mix(in srgb, var(--error, var(--danger, var(--text-main))) 35%, transparent);
+}
+
+.haru-room-btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error, var(--danger, var(--text-main))) 14%, transparent);
+  color: var(--error, var(--danger, var(--text-main)));
+}
+
+.haru-room-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--overlay-hover);
+  color: var(--text-muted, var(--text-main));
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.haru-room-badge[data-tone='running'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.haru-room-badge[data-tone='blocked'] {
+  background: color-mix(in srgb, var(--warning, var(--accent)) 14%, transparent);
+  color: var(--warning, var(--accent));
+}
+
+.haru-room-badge[data-tone='verifying'] {
+  background: color-mix(in srgb, var(--info, var(--accent)) 14%, transparent);
+  color: var(--info, var(--accent));
+}
+
+.haru-room-badge[data-tone='completed'] {
+  background: color-mix(in srgb, var(--success, var(--accent)) 14%, transparent);
+  color: var(--success, var(--accent));
+}
+
+.haru-room-badge[data-tone='failed'] {
+  background: color-mix(in srgb, var(--error, var(--danger, var(--accent))) 14%, transparent);
+  color: var(--error, var(--danger, var(--accent)));
+}
+
+.haru-room-badge[data-tone='cancelled'] {
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+}
+
+.haru-room-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: var(--radius-circle, 50%);
+  background: var(--text-faint, var(--text-dim));
+}
+
+.haru-room-dot[data-tone='running'] {
+  background: var(--accent);
+  animation: haru-room-pulse 1.2s ease-in-out infinite;
+}
+
+.haru-room-dot[data-tone='blocked'] {
+  background: var(--warning, var(--accent));
+}
+
+.haru-room-dot[data-tone='verifying'] {
+  background: var(--info, var(--accent));
+}
+
+.haru-room-dot[data-tone='completed'] {
+  background: var(--success, var(--accent));
+}
+
+.haru-room-dot[data-tone='failed'] {
+  background: var(--error, var(--danger, var(--accent)));
+}
+
+.haru-room-dot[data-tone='cancelled'] {
+  background: var(--text-faint, var(--text-dim));
+}
+
+@keyframes haru-room-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* -- Sidebar -------------------------------------------------------------- */
+
+.haru-room-sidebar {
+  width: 300px;
+  flex: 0 0 300px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.haru-room-sidebar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 12px 10px;
+  flex-shrink: 0;
+}
+
+.haru-room-sidebar-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-room-sidebar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.haru-room-new-btn {
+  padding: 5px 9px;
+}
+
+.haru-room-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-input, 8px);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+}
+
+.haru-room-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.haru-room-search input::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.haru-room-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.haru-room-chip {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.haru-room-chip:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-room-chip.is-active {
+  background: var(--overlay-active);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.haru-room-list-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 14px;
+}
+
+.haru-room-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haru-room-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 9px;
+  border-radius: var(--radius-input, 8px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.haru-room-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-room-row.is-selected {
+  background: var(--overlay-active);
+  border-color: var(--border-subtle);
+}
+
+.haru-room-row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-room-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-row-progress {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-row-objective {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-faint, var(--text-dim));
+}
+
+.haru-room-row-blockers {
+  color: var(--warning, var(--accent));
+}
+
+/* Room member roster: stacked avatars + names in the room list row. */
+.haru-room-row-agents {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haru-room-row-avatars {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.haru-room-row-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: -6px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--overlay-hover);
+  box-shadow: 0 0 0 1.5px var(--bg-surface, var(--bg-card));
+}
+
+.haru-room-row-avatar:first-child {
+  margin-left: 0;
+}
+
+.haru-room-row-avatar > picture {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.haru-room-row-avatar img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.haru-room-row-avatar-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  min-width: 16px;
+  margin-left: -5px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--overlay-active);
+  color: var(--text-dim);
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.haru-room-row-agent-names {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Group room avatar stack in the room header. */
+.haru-room-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.haru-room-avatar-stack-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -7px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--overlay-hover);
+  box-shadow: 0 0 0 2px var(--bg-base, var(--bg-deep));
+}
+
+.haru-room-avatar-stack-item:first-child {
+  margin-left: 0;
+}
+
+.haru-room-avatar-stack-item > picture {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.haru-room-avatar-stack-item img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.haru-room-avatar-stack--lg .haru-room-avatar-stack-item {
+  width: 28px;
+  height: 28px;
+  margin-left: -9px;
+}
+
+.haru-room-avatar > picture {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.haru-room-avatar img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.haru-room-skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 2px;
+}
+
+.haru-room-skeleton-row {
+  height: 58px;
+  border-radius: var(--radius-input, 8px);
+  background: var(--overlay-hover);
+  animation: haru-room-skeleton 1.2s ease-in-out infinite;
+}
+
+@keyframes haru-room-skeleton {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* -- Main shell ----------------------------------------------------------- */
+
+.haru-room-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+.haru-room-main-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--text-dim);
+}
+
+.haru-room-detail {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.haru-room-header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 12px;
+}
+
+.haru-room-detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.haru-room-detail-title-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.haru-room-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.haru-room-back {
+  margin-top: 1px;
+}
+
+.haru-room-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-room-title {
+  margin: 0;
+  font-size: var(--haw-fs-lg, 17px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.haru-room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.haru-room-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.haru-room-meta-path {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 280px;
+}
+
+.haru-room-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.haru-room-header .haru-room-progress-row {
+  max-width: none;
+}
+
+.haru-room-progress {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--overlay-hover);
+  overflow: hidden;
+}
+
+.haru-room-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--accent);
+  transition: width 180ms ease-out;
+}
+
+.haru-room-progress-label {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-notice {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-room-notice[data-tone='error'] {
+  color: var(--error, var(--danger, var(--text-main)));
+  background: color-mix(in srgb, var(--error, var(--danger, var(--accent))) 10%, transparent);
+}
+
+.haru-room-notice[data-tone='success'] {
+  color: var(--success, var(--accent));
+  background: color-mix(in srgb, var(--success, var(--accent)) 10%, transparent);
+}
+
+/* -- Tabs ----------------------------------------------------------------- */
+
+.haru-room-tabs-row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-room-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  overflow-x: auto;
+  border-bottom: none;
+  background: transparent;
+}
+
+.haru-room-tab-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease-out;
+}
+
+.haru-room-tab-more:hover {
+  color: var(--text-main);
+}
+
+.haru-dropdown-item .haru-room-tab-count {
+  margin-left: auto;
+}
+
+.haru-room-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.haru-room-tab:hover {
+  color: var(--text-main);
+}
+
+.haru-room-tab.is-active {
+  color: var(--text-main);
+  border-bottom-color: var(--accent);
+}
+
+.haru-room-tab-count {
+  padding: 0 5px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.haru-room-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 18px 28px;
+}
+
+.haru-room-panel:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haru-room-empty-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.haru-room-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-room-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-room-section-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+/* -- Overview ------------------------------------------------------------- */
+
+.haru-room-objective {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-main);
+  max-width: 68ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-room-latest-line {
+  margin: 4px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-subtle);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: 68ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-room-text-btn {
+  align-self: flex-start;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.haru-room-text-btn:hover {
+  text-decoration: underline;
+}
+
+.haru-room-blocker-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haru-room-blocker-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.haru-room-blocker-row:last-child {
+  border-bottom: none;
+}
+
+.haru-room-blocker-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.haru-room-blocker-assignee {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-member-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haru-room-member-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.haru-room-member-row:last-child {
+  border-bottom: none;
+}
+
+.haru-room-member-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-member-role {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-member-state {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* -- Unavailable members --------------------------------------------------- */
+
+.haru-room-member-row[data-unavailable='true'],
+.haru-room-agent[data-unavailable='true'] {
+  color: var(--text-dim);
+}
+
+.haru-room-member-row[data-unavailable='true'] .haru-room-member-name,
+.haru-room-agent[data-unavailable='true'] .haru-room-agent-name {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.haru-room-member-row[data-unavailable='true'] picture,
+.haru-room-agent[data-unavailable='true'] picture {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.haru-room-badge[data-tone='unavailable'] {
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+}
+
+.haru-room-check-assignee[data-unavailable='true'],
+.haru-room-blocker-assignee[data-unavailable='true'],
+.haru-room-task-assignee[data-unavailable='true'],
+.haru-room-message-target[data-unavailable='true'],
+.haru-room-target[data-unavailable='true'] {
+  color: var(--text-dim);
+}
+
+.haru-room-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haru-room-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  min-width: 0;
+}
+
+.haru-room-check-row:last-child {
+  border-bottom: none;
+}
+
+.haru-room-check-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-room-check-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-check-assignee {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* -- Conversation --------------------------------------------------------- */
+
+.haru-room-root {
+  /* The header reserves the ADE's floating corners against this width. */
+  container-name: haru-room;
+  container-type: inline-size;
+}
+
+.haru-room-root[data-embedded='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* One centred work column for the details header, tabs, panels and notices,
+   the same column the embedded chat uses. */
+.haru-room-root[data-embedded='true'] .haru-room-detail,
+.haru-room-root[data-embedded='true'] .haru-room-notice {
+  width: min(100%, 940px);
+  margin-inline: auto;
+}
+
+/* The embedded chat header shares the transcript's centred column instead of
+   stretching between the window edges. */
+.haru-room-chat-header {
+  width: min(100%, 940px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+}
+.haru-room-chat-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.haru-room-chat-name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.haru-room-chat-name .haru-room-title {
+  font-size: var(--haw-fs-md, 14.5px);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.haru-room-chat-sub {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.haru-room-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out;
+}
+.haru-room-icon-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-room-chat-header + .haru-room-panel {
+  width: min(100%, 940px);
+  margin-inline: auto;
+  overflow: hidden;
+}
+.haru-room-chat-header + .haru-room-panel .haru-room-messages {
+  gap: 22px;
+  padding-block: 12px;
+}
+.haru-room-chat-header + .haru-room-panel .haru-room-message {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: 82%;
+}
+/* Both sides read as chat bubbles: received on the left, own on the right. */
+.haru-room-chat-header + .haru-room-panel .haru-room-message[data-own='false'] {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.haru-room-chat-header + .haru-room-panel .haru-room-message[data-own='true'] {
+  align-self: flex-end;
+  background: var(--overlay-active);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.haru-room-chat-header + .haru-room-panel .haru-room-message[data-kind='system'] {
+  align-self: stretch;
+  max-width: none;
+  background: transparent;
+  border: 1px dashed var(--border-subtle);
+}
+.haru-room-chat-header + .haru-room-panel .haru-room-message-body {
+  font-size: 15px;
+}
+.haru-room-chat-header + .haru-room-panel .haru-room-composer {
+  flex-shrink: 0;
+}
+.haru-room-chat-header + .haru-room-panel textarea {
+  background: transparent;
+  border: none;
+}
+
+/* The ADE canvas floats its rail toggle over the top-left corner and the
+   window controls over the top-right. Reserve a corner only when the
+   centred header column would actually reach it. */
+@container haru-room (max-width: 1024px) {
+  .haru-room-root[data-embedded='true'] .haru-room-header,
+  .haru-room-root[data-embedded='true'] .haru-room-chat-header {
+    padding-left: 3.25rem;
+  }
+}
+
+@container haru-room (max-width: 1200px) {
+  .haru-room-root[data-embedded='true'] .haru-room-header,
+  .haru-room-root[data-embedded='true'] .haru-room-chat-header {
+    padding-right: 8rem;
+  }
+}
+
+/* Conversation keeps the transcript as the only scroller, so an embedded
+   chat and a full-tab chat behave the same. */
+.haru-room-panel.is-conversation {
+  overflow: hidden;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.haru-room-thread-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haru-room-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.haru-room-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.haru-room-jump:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-room-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.haru-room-status-row[data-tone='error'] {
+  color: var(--error, var(--danger, var(--text-main)));
+}
+
+.haru-room-status-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.haru-room-status-time {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-room-composer-wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.haru-room-mentions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 10;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 216px;
+  overflow-y: auto;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--dock-shadow, none);
+}
+
+.haru-room-mention-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.haru-room-mention-option.is-active {
+  background: var(--overlay-active);
+}
+
+.haru-room-mention-option:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-room-mention-option .haru-room-avatar {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+  font-size: 10.5px;
+}
+
+.haru-room-mention-name {
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-mention-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.haru-room-target {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-target strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.haru-room-message-target {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.haru-room-message-time {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-room-message[data-own='true'] {
+  align-self: flex-end;
+  max-width: 82%;
+}
+
+.haru-room-message[data-own='true'] .haru-room-message-head {
+  justify-content: flex-end;
+}
+
+.haru-room-message[data-own='false'] .haru-room-message-head {
+  justify-content: flex-start;
+}
+
+/* A bot reply carries its author's avatar on the left, in the received style,
+   with the head and body stacked beside it. */
+.haru-room-message[data-avatar='true'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
+}
+
+.haru-room-message-avatar {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: flex-start;
+  padding-top: 1px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.haru-room-message-avatar.is-clickable,
+.haru-room-avatar.is-clickable,
+.haru-room-identity-btn {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 50%;
+}
+
+.haru-room-message-avatar.is-clickable:hover,
+.haru-room-avatar.is-clickable:hover,
+.haru-room-identity-btn:hover {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.haru-room-message-avatar.is-clickable:focus-visible,
+.haru-room-avatar.is-clickable:focus-visible,
+.haru-room-identity-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-room-status-avatar {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.haru-room-messages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.haru-room-message {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: var(--radius-card, 12px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.haru-room-message[data-kind='system'] {
+  background: transparent;
+  border-style: dashed;
+}
+
+.haru-room-message-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-message-author {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.haru-room-message-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-room-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding: 6px 6px 6px 10px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: border-color 120ms ease-out;
+}
+
+.haru-room-composer:focus-within {
+  border-color: var(--border-strong);
+}
+
+.haru-room-composer-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  max-height: 140px;
+  resize: none;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.haru-room-composer-input::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.haru-room-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg, var(--bg-deep));
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    color 120ms ease-out,
+    opacity 120ms ease-out;
+}
+
+.haru-room-send:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.haru-room-send:disabled {
+  background: var(--overlay-hover);
+  color: var(--text-faint, var(--text-dim));
+  cursor: default;
+}
+
+/* -- Deactivated room ----------------------------------------------------- */
+
+.haru-room-deactivated {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px dashed var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-room-deactivated-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-room-deactivated-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.haru-room-deactivated-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.haru-room-settings-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.haru-room-field-hint {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+/* -- Agents --------------------------------------------------------------- */
+
+.haru-room-agent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.haru-room-agent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-room-avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: var(--radius-circle, 50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-hover);
+  color: var(--text-muted, var(--text-main));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.haru-room-agent-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.haru-room-agent-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.haru-room-agent-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.haru-room-agent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-agent-id {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-faint, var(--text-dim));
+}
+
+.haru-room-agent-tasks {
+  margin: 2px 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: var(--text-muted, var(--text-main));
+}
+
+/* -- Tasks ---------------------------------------------------------------- */
+
+.haru-room-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-room-create-form {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.haru-room-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  min-width: 0;
+}
+
+.haru-room-field input,
+.haru-room-field select,
+.haru-room-field textarea {
+  padding: 6px 8px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.haru-room-field textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.haru-room-field select[multiple] {
+  min-height: 72px;
+}
+
+.haru-room-field-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.haru-room-field-row > .haru-room-field {
+  flex: 1;
+  min-width: 140px;
+}
+
+.haru-room-checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.haru-room-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.haru-room-checkbox input {
+  accent-color: var(--accent);
+}
+
+.haru-room-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.haru-room-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.haru-room-task-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.haru-room-task-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-room-task-row.is-selected {
+  border-color: var(--accent);
+  background: var(--overlay-active);
+}
+
+.haru-room-task-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-room-task-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.haru-room-task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-dep {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-size: 10.5px;
+}
+
+.haru-room-task-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-room-task-detail-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.haru-room-task-detail-prompt,
+.haru-room-evidence {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-base);
+  color: var(--text-muted, var(--text-main));
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.haru-room-task-output {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* -- Changes -------------------------------------------------------------- */
+
+.haru-room-change-list,
+.haru-room-verification-list,
+.haru-room-artifact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.haru-room-change-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  min-width: 0;
+}
+
+.haru-room-change-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-add {
+  flex-shrink: 0;
+  color: var(--success, var(--accent));
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.haru-room-del {
+  flex-shrink: 0;
+  color: var(--error, var(--danger, var(--text-main)));
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.haru-room-conflict {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--warning, var(--accent)) 14%, transparent);
+  color: var(--warning, var(--accent));
+  font-size: 10.5px;
+}
+
+/* -- Verification --------------------------------------------------------- */
+
+.haru-room-verification-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.haru-room-verification-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.haru-room-verification-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-verification-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+/* -- Activity ------------------------------------------------------------- */
+
+.haru-room-activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haru-room-activity-item {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-room-activity-item:last-child {
+  border-bottom: none;
+}
+
+.haru-room-activity-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: var(--radius-circle, 50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-hover);
+  color: var(--text-muted, var(--text-main));
+}
+
+.haru-room-activity-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haru-room-activity-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.haru-room-activity-kind {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint, var(--text-dim));
+}
+
+.haru-room-activity-time {
+  font-size: 10.5px;
+  color: var(--text-faint, var(--text-dim));
+}
+
+.haru-room-activity-message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.haru-room-activity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* -- Artifacts ------------------------------------------------------------ */
+
+.haru-room-artifact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  min-width: 0;
+}
+
+.haru-room-artifact-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-artifact-version {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* -- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .haru-room-member-drawer {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(100%, 390px);
+    flex: none;
+    box-shadow: -18px 0 42px color-mix(in srgb, var(--bg-deep) 45%, transparent);
+  }
+
+  .haru-room-root {
+    flex-direction: column;
+  }
+
+  .haru-room-sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    max-height: 42%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .haru-room-header {
+    padding: 12px 12px 8px;
+  }
+
+  .haru-room-tabs-row {
+    padding: 0 12px;
+  }
+
+  .haru-room-panel {
+    padding: 14px 12px 20px;
+  }
+
+  .haru-room-notice {
+    padding-inline: 12px;
+  }
+
+  .haru-room-meta-path {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .haru-room-title {
+    font-size: 16px;
+  }
+
+  .haru-room-detail-title-row {
+    flex-wrap: wrap;
+  }
+
+  .haru-room-detail-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-room-btn,
+  .haru-room-chip,
+  .haru-room-row,
+  .haru-room-task-row,
+  .haru-room-tab,
+  .haru-room-jump,
+  .haru-room-send,
+  .haru-room-icon-btn,
+  .haru-room-composer,
+  .haru-room-progress-fill {
+    transition: none;
+  }
+
+  .haru-room-skeleton-row,
+  .haru-room-dot[data-tone='running'] {
+    animation: none;
+  }
+}
+
+
+/* -- Crew member inspector drawer ---------------------------------------- */
+
+/* Panel and inspector share one row: the drawer takes its own column so the
+   conversation, header and composer are never covered by it. */
+.haru-room-detail-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.haru-room-detail-body > .haru-room-panel {
+  min-width: 0;
+}
+
+.haru-room-member-drawer {
+  position: relative;
+  flex: 0 0 clamp(280px, 42%, 360px);
+  width: auto;
+  z-index: 1;
+  animation: haru-room-drawer-in 0.16s ease-out;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border-inline-start: 1px solid var(--border-subtle);
+  box-shadow: -18px 0 42px color-mix(in srgb, var(--bg-deep) 45%, transparent);
+}
+
+@keyframes haru-room-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.haru-room-member-drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 10px;
+}
+
+.haru-room-member-drawer-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.haru-room-member-drawer-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haru-room-member-drawer-title strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-room-member-drawer-title span {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haru-room-member-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-room-member-tabs button {
+  border: 0;
+  border-radius: var(--radius-input, 7px);
+  padding: 5px 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.haru-room-member-tabs button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-room-member-tabs button.is-active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haru-room-member-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.haru-room-member-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.haru-room-member-section h4 {
+  margin: 0;
+  padding-inline-start: 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.haru-room-member-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.haru-room-member-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.haru-room-member-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.haru-room-member-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: var(--radius-input, 7px);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12px;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.haru-room-member-action:hover:not(:disabled) {
+  background: var(--overlay-hover);
+}
+
+.haru-room-member-action.is-danger {
+  color: var(--error);
+}
+
+.haru-room-member-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.haru-room-member-drawer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-room-model-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.haru-room-model-suggest-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.haru-room-model-suggest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.haru-room-model-suggest-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  max-width: 100%;
+  padding: 6px 9px;
+  border-radius: var(--radius-input, 7px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.13s ease-out, background 0.13s ease-out;
+}
+
+.haru-room-model-suggest-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border-subtle));
+  background: var(--overlay-hover);
+}
+
+.haru-room-model-suggest-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.haru-room-model-suggest-meta,
+.haru-room-model-suggest-hint {
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.haru-room-model-suggest-hint {
+  margin: 0;
+}

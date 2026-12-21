@@ -1,0 +1,156 @@
+/* ═══════════════════════════════════════════════════════════════
+   Shadcn/ui ↔ HARU token bridge
+   Maps shadcn's CSS variables onto the app's TYDL design tokens so
+   shadcn components follow the app's 16 themes automatically.
+   Loaded from index.css AFTER tokens.css.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Selectors: `:root` only. The theme class lives ON <html> (uiStore sets
+   documentElement.className = `theme-${id}`), so :root already covers all 16
+   themes. The old `[class*="theme-"]` also matched any descendant whose class
+   merely contained "theme-", re-broadcasting the whole bridge down the tree.
+
+   CRITICAL: this block must only ever define names tokens.css does NOT own.
+   It previously wrote `--accent: var(--bg-active)` and `--border:
+   var(--border-strong)`, both of which tokens.css owns. Being the last rule in
+   the built stylesheet at equal specificity, that clobbered the brand accent in
+   ALL 16 themes — so `--syntax-keyword: var(--accent)` resolved to a near-black
+   and the editor's keywords, types, cursor, selection and focus ring all went
+   dark. Tailwind v4 layers this rule differently in dev than the production
+   minifier does, which is why it only ever showed up in a packaged build.
+   `--shadcn-accent` keeps shadcn's muted hover tone without touching --accent;
+   `--border` is simply left alone, so `border-border` resolves to the real
+   hairline. */
+:root {
+  --background: var(--bg-base);
+  --foreground: var(--text-main);
+  --card: var(--bg-card);
+  --card-foreground: var(--text-main);
+  --popover: var(--bg-panel);
+  --popover-foreground: var(--text-main);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-fg);
+  --secondary: var(--bg-hover);
+  --secondary-foreground: var(--text-main);
+  --muted: var(--bg-surface);
+  --muted-foreground: var(--text-muted);
+  --shadcn-accent: var(--bg-active);
+  --shadcn-accent-foreground: var(--text-main);
+  --destructive: var(--error);
+  --destructive-foreground: var(--bg-deep);
+  --input: var(--border-strong);
+  --ring: var(--accent);
+  --radius: 0.75rem;
+  --sidebar: var(--bg-surface);
+  --sidebar-foreground: var(--text-main);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--accent-fg);
+  --sidebar-accent: var(--bg-hover);
+  --sidebar-accent-foreground: var(--text-main);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--accent);
+
+  --chart-1: var(--accent-purple);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--info);
+  --chart-5: var(--error);
+}
+
+/* Expose the bridged vars as Tailwind v4 theme colors (utilities like
+   bg-background, text-foreground, border-border, bg-popover, ...). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--shadcn-accent);
+  --color-accent-foreground: var(--shadcn-accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Theme selection in HARU is CLASS-based, not `.dark`-based: <html> carries a
+   `.theme-*` class (see tokens.css) and `color-scheme` is set alongside it.
+   There is no `.dark` class anywhere in the app, so the shadcn default
+   `@custom-variant dark (&:is(.dark *))` was dead — every `dark:` utility in
+   the codebase silently compiled to nothing. Point the variant at the real
+   dark-theme classes so `dark:` utilities actually match. Light flavors are
+   the complement, so they are spelled out rather than negated (`:not()` with
+   a class list cannot express "not one of these" safely). */
+@custom-variant dark (
+  :is(
+    [data-theme-mode='dark'],
+    .theme-dark,
+    .theme-midnight,
+    .theme-crew,
+    .theme-dracula,
+    .theme-nord,
+    .theme-tokyo-night,
+    .theme-catppuccin,
+    .theme-obsidian,
+    .theme-rose-pine,
+    .theme-github-dark,
+    .theme-opencode-dark,
+    .theme-custom-dark
+  ) &
+);
+
+/* ── Marker highlight (src/components/ui/marker.tsx) ────────────
+   Inline highlight + animated underline reveal. The underline is a
+   bottom 2px gradient layer whose background-size animates 0 → 100%,
+   so it "draws" left-to-right when the marker mounts. */
+.marker {
+  display: inline;
+  position: relative;
+  padding: 0 0.2em;
+  margin: 0 -0.05em;
+  border-radius: 0.2em;
+  color: var(--text-main);
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 2px),
+    var(--accent) 2px
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: marker-underline-reveal 0.24s var(--ease-out) 0.08s forwards;
+}
+
+@keyframes marker-underline-reveal {
+  to {
+    background-size: 100% 100%;
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "vanta-core"
+version = "0.3.4"
+edition = "2021"
+description = "VANTA shared vocabulary: ids, entities, revisions, channels, fingerprints, change classes"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+# Only the tests that assert the ContextPackage stays prose-free.
+serde_json = "1"

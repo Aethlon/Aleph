@@ -1,0 +1,145 @@
+/* One shadcn/Radix select surface for settings and tool panels. Token-only. */
+
+.haru-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.haru-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease-out, border-color 0.13s ease-out, color 0.13s ease-out;
+}
+
+.haru-select-trigger:hover:not([data-disabled]) {
+  background: var(--overlay-hover);
+  border-color: color-mix(in srgb, var(--text-main) 16%, var(--border-subtle));
+}
+
+.haru-select-trigger[data-state='open'] {
+  background: var(--overlay-hover);
+  border-color: color-mix(in srgb, var(--text-main) 20%, var(--border-subtle));
+}
+
+.haru-select-trigger:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-select-trigger[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.haru-select-trigger-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-select-chevron {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  transition: transform 0.15s ease;
+}
+
+.haru-select-trigger[data-state='open'] .haru-select-chevron {
+  transform: rotate(180deg);
+}
+
+.haru-select-popover {
+  z-index: 1200;
+  min-width: max(180px, var(--radix-select-trigger-width));
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+  font-family: var(--font-sans);
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+.haru-select-popover[data-state='open'] {
+  animation: haru-select-in 0.12s ease-out;
+}
+
+@keyframes haru-select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-select-popover[data-state='open'] {
+    animation: none;
+  }
+}
+
+.haru-select-viewport {
+  max-height: min(280px, var(--radix-select-content-available-height));
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-select-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 6px 30px 6px 8px;
+  border-radius: 6px;
+  color: var(--text-main);
+  font-size: var(--font-xs);
+  line-height: 1.35;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.haru-select-option[data-highlighted] {
+  background: var(--overlay-hover);
+}
+
+.haru-select-option[data-disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.haru-select-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-select-check {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  color: var(--accent);
+}

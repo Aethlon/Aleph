@@ -1,0 +1,10 @@
+[package]
+name = "vanta-incremental"
+version = "0.3.4"
+edition = "2021"
+description = "VANTA delta engine: Merkle state, change batching, semantic classification, transactional commits"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+vanta-core = { path = "../vanta-core" }
+serde = { version = "1", features = ["derive"] }

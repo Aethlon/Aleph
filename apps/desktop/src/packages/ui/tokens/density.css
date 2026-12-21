@@ -1,0 +1,49 @@
+/* ── Density contract ───────────────────────────────────────────────────────
+   One attribute on <html> scales the rhythm of every `@haru/ui` control:
+   `data-density="compact" | "default" | "comfortable"`.
+
+   These are NEW tokens only. Nothing here redeclares a foundation token, so a
+   surface that has not opted into density keeps its existing metrics. Opt in
+   by reading `--density-*` instead of a literal in a primitive or pattern.
+
+   Defaults deliberately mirror the foundation values so switching the
+   attribute on is a no-op until a component consumes the density tokens. */
+:root,
+[data-density='default'] {
+  --density-name: default;
+  --density-control-h: 30px;
+  --density-control-pad-x: 10px;
+  --density-control-gap: 6px;
+  --density-row-h: var(--row-h);
+  --density-row-gap: var(--row-gap);
+  --density-stack-gap: 8px;
+  --density-panel-pad: var(--panel-pad);
+  --density-section-gap: var(--section-gap);
+  --density-icon: 16px;
+}
+
+[data-density='compact'] {
+  --density-name: compact;
+  --density-control-h: 26px;
+  --density-control-pad-x: 8px;
+  --density-control-gap: 4px;
+  --density-row-h: 1.75rem;
+  --density-row-gap: 0.25rem;
+  --density-stack-gap: 6px;
+  --density-panel-pad: 0.5rem;
+  --density-section-gap: 0.625rem;
+  --density-icon: 14px;
+}
+
+[data-density='comfortable'] {
+  --density-name: comfortable;
+  --density-control-h: 34px;
+  --density-control-pad-x: 12px;
+  --density-control-gap: 8px;
+  --density-row-h: 2.25rem;
+  --density-row-gap: 0.75rem;
+  --density-stack-gap: 10px;
+  --density-panel-pad: 1rem;
+  --density-section-gap: 1.125rem;
+  --density-icon: 18px;
+}

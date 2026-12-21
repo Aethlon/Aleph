@@ -1,0 +1,459 @@
+/* Canonical diff renderer (packages/markdown/DiffBlock.tsx).
+   Tokens only: every colour is a var(--*) or a color-mix() of one, so all
+   themes follow. Borderless: hairline separators only, no boxes around rows. */
+
+.haru-diff {
+  margin: 8px 0;
+  border-radius: var(--radius-button);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.haru-diff-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.haru-diff-scroll.is-unbounded {
+  overflow: visible;
+}
+
+.haru-diff-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+}
+
+.haru-diff-empty-path {
+  font-family: var(--font-mono);
+}
+
+/* ── collapsed block ─────────────────────────────────────────────────────── */
+
+.haru-diff-collapsed {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-diff-collapsed:hover {
+  background: var(--overlay-hover);
+}
+
+/* ── file header ─────────────────────────────────────────────────────────── */
+
+.haru-diff-file-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 4px 8px 4px 10px;
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+
+.haru-diff-file-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-diff-file-toggle:hover .haru-diff-path {
+  color: var(--text-main);
+}
+
+.haru-diff-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: transform 0.14s ease-out;
+}
+
+.haru-diff-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.haru-diff-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.haru-diff-badge {
+  flex-shrink: 0;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+}
+
+.haru-diff-badge[data-status='added'] {
+  color: var(--success);
+}
+
+.haru-diff-badge[data-status='deleted'] {
+  color: var(--error);
+}
+
+.haru-diff-badge[data-status='renamed'] {
+  color: var(--info);
+}
+
+.haru-diff-badge[data-status='copied'] {
+  color: var(--text-dim);
+}
+
+.haru-diff-badge[data-status='modified'] {
+  color: var(--warning);
+}
+
+.haru-diff-stat {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-diff-stat .is-add,
+.haru-diff-hunk-count .is-add {
+  color: var(--success);
+}
+
+.haru-diff-stat .is-del,
+.haru-diff-hunk-count .is-del {
+  color: var(--error);
+}
+
+.haru-diff-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ── segmented controls ──────────────────────────────────────────────────── */
+
+.haru-diff-segmented {
+  display: inline-flex;
+  gap: 1px;
+  padding: 1px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haru-diff-segmented button {
+  padding: 2px 7px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-diff-segmented button:hover {
+  color: var(--text-muted);
+}
+
+.haru-diff-segmented button[aria-pressed='true'] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+/* ── actions ─────────────────────────────────────────────────────────────── */
+
+.haru-diff-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 5px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-diff-action:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-diff-action[data-state='copied'] {
+  color: var(--success);
+}
+
+.haru-diff-action[data-state='failed'] {
+  color: var(--error);
+}
+
+/* ── hunks ───────────────────────────────────────────────────────────────── */
+
+.haru-diff-hunk {
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+
+.haru-diff-hunk:last-child {
+  box-shadow: none;
+}
+
+.haru-diff-hunk-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 3px 10px;
+  border: none;
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-faint);
+  font: inherit;
+  font-size: var(--font-3xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-diff-hunk-head:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-diff-hunk-header {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-diff-hunk-count {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-diff-lines {
+  min-width: 0;
+}
+
+/* ── unified rows ────────────────────────────────────────────────────────── */
+
+.haru-diff-row {
+  display: grid;
+  grid-template-columns: 2.9rem 2.9rem 1rem minmax(0, 1fr);
+  align-items: start;
+  min-height: 1.45rem;
+}
+
+.haru-diff-row.is-add {
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+}
+
+.haru-diff-row.is-del {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.haru-diff-row.is-meta {
+  background: var(--overlay-hover);
+}
+
+.haru-diff-row.is-clickable,
+.haru-diff-split-cell.is-clickable {
+  cursor: pointer;
+}
+
+.haru-diff-row.is-clickable:hover,
+.haru-diff-split-cell.is-clickable:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-diff-row.is-selected,
+.haru-diff-split-cell.is-selected {
+  box-shadow: inset 2px 0 0 var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.haru-diff-gutter {
+  padding: 0 5px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  text-align: right;
+  user-select: none;
+  opacity: 0.75;
+}
+
+.haru-diff-sign {
+  color: var(--text-faint);
+  text-align: center;
+  user-select: none;
+}
+
+.haru-diff-row.is-add .haru-diff-sign {
+  color: var(--success);
+}
+
+.haru-diff-row.is-del .haru-diff-sign {
+  color: var(--error);
+}
+
+.haru-diff-text {
+  min-width: 0;
+  padding-right: 10px;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-diff.is-nowrap .haru-diff-text {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.haru-diff-row.is-add .haru-diff-text,
+.haru-diff-split-cell.is-add .haru-diff-text {
+  color: var(--text-main);
+}
+
+.haru-diff-row.is-del .haru-diff-text,
+.haru-diff-split-cell.is-del .haru-diff-text {
+  color: var(--text-main);
+}
+
+/* ── split rows ──────────────────────────────────────────────────────────── */
+
+.haru-diff-split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-width: 520px;
+}
+
+.haru-diff-split-cell {
+  display: grid;
+  grid-template-columns: 2.9rem 1rem minmax(0, 1fr);
+  align-items: start;
+  min-height: 1.45rem;
+  box-shadow: inset -1px 0 0 var(--border-subtle);
+}
+
+.haru-diff-split-cell:last-child {
+  box-shadow: none;
+}
+
+.haru-diff-split-cell.is-add {
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+}
+
+.haru-diff-split-cell.is-del {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.haru-diff-split-cell.is-empty {
+  background: var(--overlay-hover);
+}
+
+/* ── inline segments ─────────────────────────────────────────────────────── */
+
+.haru-diff-word-add {
+  background: color-mix(in srgb, var(--success) 22%, transparent);
+  border-radius: 2px;
+}
+
+.haru-diff-word-del {
+  background: color-mix(in srgb, var(--error) 22%, transparent);
+  border-radius: 2px;
+}
+
+.haru-diff-char-add {
+  background: color-mix(in srgb, var(--success) 34%, transparent);
+  border-radius: 2px;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--success) 60%, transparent);
+}
+
+.haru-diff-char-del {
+  background: color-mix(in srgb, var(--error) 34%, transparent);
+  border-radius: 2px;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--error) 60%, transparent);
+}
+
+/* ── states and show-more ────────────────────────────────────────────────── */
+
+.haru-diff-state {
+  padding: 8px 10px;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+}
+
+.haru-diff-more {
+  display: block;
+  width: 100%;
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: var(--font-3xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-diff-more:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* ── focus ──────────────────────────────────────────────────────────────── */
+
+.haru-diff button:focus-visible,
+.haru-diff-row:focus-visible,
+.haru-diff-split-cell:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-diff-chevron,
+  .haru-diff-segmented button,
+  .haru-diff-action {
+    transition: none;
+  }
+}

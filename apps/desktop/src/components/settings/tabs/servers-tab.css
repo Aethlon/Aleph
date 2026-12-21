@@ -1,0 +1,1045 @@
+/* Servers & access: network map for SSH hosts, browser-link QR panel, and
+   the compact settings rows. Section files live in ./servers and are imported
+   in the original source order so the cascade is unchanged. */
+
+@import './servers/page.css';
+@import './servers/this-machine.css';
+@import './servers/browser-link.css';
+@import './servers/pairing-qr.css';
+@import './servers/status-dot.css';
+@import './servers/server-list.css';
+@import './servers/preview-pane.css';
+@import './servers/network-canvas.css';
+@import './servers/iso-canvas.css';
+@import './servers/env-vault.css';
+@import './servers/server-editor.css';
+@import './servers/add-machine-wizard.css';
+@import './servers/compact-rows.css';
+@import './servers/list-canvas-switch.css';
+
+/* ── Aleph account linking card + local API tokens (Advanced) ───────────── */
+
+.haru-remote-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.haru-aleph-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+/* Linked state: one quiet account line instead of nested cards. */
+.haru-aleph-link[data-state='linked'] {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.haru-aleph-account-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-aleph-account-line__main {
+  display: flex;
+  flex: 1 1 360px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  min-width: 0;
+}
+
+.haru-aleph-account-line__name {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.haru-aleph-account-line__detail {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+}
+
+.haru-aleph-account-line__detail--mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-aleph-account-line__detail[data-tone='warn'] {
+  color: var(--warning);
+}
+
+.haru-aleph-account-line__detail[data-tone='error'] {
+  color: var(--error);
+}
+
+.haru-aleph-account-line__sep {
+  color: var(--text-faint);
+  font-size: var(--font-xs);
+  user-select: none;
+}
+
+.haru-aleph-account-line__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.haru-aleph-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.haru-aleph-inline-btn:hover:not(:disabled) {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-aleph-inline-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.haru-aleph-inline-btn.haru-aleph-btn--danger {
+  border-color: transparent;
+  color: var(--error);
+}
+
+.haru-aleph-inline-btn.haru-aleph-btn--danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--error) 28%, transparent);
+  background: color-mix(in srgb, var(--error) 7%, transparent);
+  color: var(--error);
+}
+
+.haru-aleph-link__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-aleph-link__state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-aleph-link__heading h4 {
+  margin: 3px 0 6px;
+  font-size: var(--font-md);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.haru-aleph-link__heading p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-aleph-link__loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.haru-aleph-spinner {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--text-main) 18%, transparent);
+  border-top-color: var(--text-main);
+  animation: haru-aleph-spin 0.8s linear infinite;
+}
+
+@keyframes haru-aleph-spin {
+  to { transform: rotate(360deg); }
+}
+
+.haru-aleph-alert,
+.haru-aleph-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-input);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.haru-aleph-alert {
+  border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+  color: var(--error);
+}
+
+.haru-aleph-notice {
+  border: 1px solid color-mix(in srgb, var(--success) 30%, var(--border-subtle));
+  color: var(--text-muted);
+}
+
+.haru-aleph-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.haru-aleph-form__field {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.haru-aleph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.haru-aleph-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.haru-aleph-pending__body {
+  flex: 1 1 230px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.haru-aleph-pending > .haru-pairing-qr {
+  flex: 1 1 190px;
+  max-width: 240px;
+  margin-inline: auto;
+}
+
+.haru-aleph-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.haru-aleph-code {
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  user-select: all;
+}
+
+.haru-aleph-expiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-aleph-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.haru-aleph-waiting__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: haru-aleph-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes haru-aleph-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.haru-aleph-linked {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.haru-aleph-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+}
+
+.haru-aleph-meta__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+}
+
+.haru-aleph-meta__label {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haru-aleph-meta__value {
+  color: var(--text-main);
+  font-size: var(--font-xs);
+  overflow-wrap: anywhere;
+}
+
+.haru-aleph-meta__value--mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-aleph-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  line-height: 1.4;
+}
+
+.haru-aleph-badge__dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.haru-aleph-badge[data-tone='online'] {
+  border-color: color-mix(in srgb, var(--success) 32%, transparent);
+  background: color-mix(in srgb, var(--success) 8%, transparent);
+  color: var(--success);
+}
+
+.haru-aleph-badge[data-tone='warn'] {
+  border-color: color-mix(in srgb, var(--warning) 32%, transparent);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  color: var(--warning);
+}
+
+.haru-aleph-badge[data-tone='error'] {
+  border-color: color-mix(in srgb, var(--error) 32%, transparent);
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+}
+
+.haru-aleph-btn--danger {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 35%, var(--border-subtle));
+}
+
+.haru-aleph-btn--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 9%, transparent);
+  border-color: color-mix(in srgb, var(--error) 45%, var(--border-subtle));
+  color: var(--error);
+}
+
+.haru-aleph-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.haru-aleph-confirm p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-aleph-confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.haru-remote-advanced {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.haru-remote-advanced > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: 550;
+}
+
+.haru-remote-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+
+.haru-remote-advanced > summary::before {
+  content: '+';
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-md);
+  line-height: 1;
+}
+
+.haru-remote-advanced[open] > summary::before {
+  content: '−';
+}
+
+.haru-remote-advanced[open] > summary {
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+.haru-remote-advanced__body {
+  padding: 16px 18px 18px;
+}
+
+.haru-remote-advanced__body > div:last-child {
+  margin-bottom: 0 !important;
+}
+
+.haru-remote-advanced__hint {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.55;
+}
+
+.haru-remote-advanced__hint code {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-main);
+}
+
+.haru-remote-local-server {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+}
+
+.haru-remote-local-server__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 180px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.haru-remote-local-server__lan {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+}
+
+.haru-remote-local-server__lan input {
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-aleph-spinner,
+  .haru-aleph-waiting__dot {
+    animation: none;
+  }
+}
+
+@container (max-width: 560px) {
+  .haru-aleph-link,
+  .haru-remote-advanced__body {
+    padding: 14px;
+  }
+
+  .haru-aleph-code {
+    font-size: 26px;
+  }
+
+  .haru-aleph-pending > .haru-pairing-qr {
+    max-width: 100%;
+  }
+}
+
+/* -- Remote tab: minimal, aligned with the new settings surface ----------- */
+
+.haru-remote-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-remote-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-remote-page__head > div:first-child {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.haru-remote-page__head h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.haru-remote-page__head p {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.haru-remote-page__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.haru-remote-page__links button {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.haru-remote-stack {
+  gap: 14px;
+}
+
+/* Aleph device linking card. */
+.haru-aleph-link {
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+
+.haru-aleph-link[data-state='linked'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.haru-aleph-link__head {
+  gap: 4px;
+}
+
+.haru-aleph-link__state {
+  gap: 6px;
+  margin-bottom: 2px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.haru-aleph-link__heading h4 {
+  margin: 2px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-aleph-link__heading p {
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.haru-aleph-link__loading {
+  padding: 4px 0;
+  font-size: 11.5px;
+}
+
+/* Pending linking card: calm hairline panel, code left, QR right. */
+.haru-aleph-pending {
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-deep);
+}
+
+.haru-aleph-pending__body {
+  flex: 1 1 280px;
+  gap: 10px;
+}
+
+.haru-aleph-meta__label {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.haru-aleph-code-row {
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.haru-aleph-code {
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+}
+
+.haru-aleph-code-row .haru-servers-btn,
+.haru-aleph-code-row .haru-servers-btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.haru-aleph-expiry {
+  font-size: 10px;
+}
+
+.haru-aleph-waiting {
+  gap: 7px;
+  font-size: 11.5px;
+}
+
+.haru-aleph-waiting__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.haru-aleph-actions {
+  gap: 6px;
+}
+
+.haru-aleph-actions .haru-servers-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+}
+
+.haru-aleph-actions .haru-servers-btn--accent {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  color: var(--text-main);
+}
+
+.haru-aleph-actions .haru-servers-btn--accent:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-surface));
+}
+
+.haru-aleph-pending > .haru-pairing-qr {
+  flex: 0 1 200px;
+  max-width: 220px;
+  margin-inline: 0;
+}
+
+/* QR card: quiet surface, crisp white code frame. */
+.haru-pairing-qr {
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-surface);
+}
+
+.haru-pairing-qr__frame {
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: white;
+}
+
+.haru-pairing-qr__label {
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.haru-pairing-qr__hint {
+  color: var(--text-faint);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.haru-aleph-form {
+  gap: 10px;
+}
+
+.haru-aleph-form__field {
+  flex: 1 1 220px;
+}
+
+.haru-aleph-form .haru-servers-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/* Cloud sync card. */
+.haru-cloud-sync-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+
+.haru-cloud-sync-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.haru-cloud-sync-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.haru-cloud-sync-copy h4 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.haru-cloud-sync-copy p {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.haru-cloud-sync-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-cloud-sync-refresh:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-cloud-sync-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-cloud-sync-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.haru-cloud-sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--text-faint);
+}
+
+.haru-cloud-sync-state[data-tone='online'] .haru-cloud-sync-dot {
+  background: var(--success);
+}
+
+.haru-cloud-sync-mono {
+  font-family: var(--font-mono);
+}
+
+.haru-cloud-sync-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.haru-cloud-sync-notice[data-tone='success'] {
+  border-color: color-mix(in srgb, var(--success) 30%, var(--border-subtle));
+  background: color-mix(in srgb, var(--success) 7%, transparent);
+  color: var(--text-muted);
+}
+
+.haru-cloud-sync-notice[data-tone='error'] {
+  border-color: color-mix(in srgb, var(--error) 32%, var(--border-subtle));
+  background: color-mix(in srgb, var(--error) 7%, transparent);
+  color: var(--error);
+}
+
+.haru-cloud-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.haru-cloud-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haru-cloud-sync-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-cloud-sync-btn.is-primary {
+  border-color: color-mix(in srgb, var(--text-main) 14%, var(--border-subtle));
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.haru-cloud-sync-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.haru-cloud-sync-hint {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+/* Advanced local tokens: one quiet disclosure card. */
+.haru-remote-advanced {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.haru-remote-advanced > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 16px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-remote-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+
+.haru-remote-advanced > summary::before {
+  content: '+';
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.haru-remote-advanced[open] > summary::before {
+  content: '-';
+}
+
+.haru-remote-advanced > summary:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-remote-advanced__body {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+}
+
+.haru-remote-advanced__hint {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.haru-remote-local-server {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.haru-remote-local-server__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.haru-remote-advanced__body button {
+  height: 30px;
+  border-radius: 8px;
+  font-size: 11.5px;
+}
+
+.haru-remote-devices__intro {
+  font-size: 11.5px;
+}
+
+@media (max-width: 720px) {
+  .haru-aleph-pending {
+    padding: 14px;
+  }
+
+  .haru-aleph-pending > .haru-pairing-qr {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .haru-cloud-sync-card {
+    padding: 14px;
+  }
+}

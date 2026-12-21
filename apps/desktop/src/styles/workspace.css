@@ -1,0 +1,1788 @@
+/* ═══════════════════════════════════════════════════════════════
+   HARU IDE SHELL — borderless dock-card system
+   No chrome borders: surfaces separate by lightness steps, dock
+   cards float on the deep background with a hairline ring and a
+   top highlight (opencode v2 elevation). Hover/active states are
+   translucent alpha overlays derived from --text-main so every
+   theme (16 flavors) stays in sync automatically.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Workspace canvas ── */
+.haru-workspace {
+  display: flex;
+  flex-direction: column;
+  /* 100% of #root, never the viewport. Zoom is composed as two halves:
+     `styles/base.css` divides #root's box by the app-zoom custom property and
+     `html` carries the matching `zoom`, so #root is already the divided width.
+     Measuring this node against the viewport instead made it wider than its own
+     parent at any zoom other than 1, and the right edge was clipped. */
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: var(--font-size-base, 1rem);
+  gap: 0;
+  padding: 0;
+}
+.haru-workspace-row {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  gap: 0;
+}
+/* Restricted-mode strip. A dock card, like the titlebar and status bar, so the
+   warning belongs to the same surface ladder instead of floating over it. */
+.haru-trust-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--warning) 8%, var(--bg-deep));
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  flex-shrink: 0;
+}
+.haru-trust-icon {
+  display: flex;
+  color: var(--warning);
+  flex-shrink: 0;
+}
+.haru-trust-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-muted);
+}
+.haru-trust-text b {
+  color: var(--text-main);
+  font-weight: 600;
+}
+.haru-trust-action {
+  flex-shrink: 0;
+  height: 1.5rem;
+  padding: 0 0.625rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.haru-trust-action:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ── Dock card primitive (floating surfaces only: preview, menu, dialog) ── */
+.haru-dock {
+  border-radius: var(--dock-radius);
+  background: var(--bg-surface);
+  box-shadow: var(--dock-shadow);
+  overflow: clip;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The three shell panes are flat. Hairlines live on the resize handles. */
+.haru-shell-pane {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+/* Rail and side view are one flat pane. The file tree belongs to the sidebar,
+   not to the editor canvas, so both halves read the dedicated sidebar surface
+   token while the centre/chat panes keep the working surface. The resize
+   handle already supplies the hairline between them. */
+.haru-tool-panel {
+  background: var(--sidebar-bg);
+}
+.haru-side-content {
+  background: var(--sidebar-bg);
+}
+.haru-center-pane {
+  background: var(--bg-surface);
+}
+.haru-chat-pane {
+  background: var(--bg-surface);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TITLEBAR — borderless navigation strip
+   ═══════════════════════════════════════════════════════════════ */
+.haru-titlebar {
+  position: relative;
+  height: var(--chrome-h);
+  min-height: var(--chrome-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0;
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+  border-radius: 0;
+  -webkit-app-region: drag;
+  user-select: none;
+  z-index: 200;
+}
+.haru-no-drag {
+  -webkit-app-region: no-drag;
+}
+.haru-dashboard-trigger {
+  margin-right: 0.125rem;
+}
+
+.haru-titlebar-back {
+  width: 1.75rem;
+  height: 1.75rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.haru-titlebar-back:hover {
+  color: var(--text-main);
+  background: var(--overlay-hover);
+  transform: translateY(-1px);
+}
+
+/* Session tabs — inverted active tab, no borders, no filled cards */
+.haru-titlebar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1;
+}
+.haru-titlebar-working {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--accent);
+  font-size: var(--font-2xs);
+  white-space: nowrap;
+}
+
+/* The header's right cluster: Agent, the three panel toggles, then a wider
+   gap before the window controls so a window action is never a misclick. */
+.haru-titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  flex-shrink: 0;
+}
+.haru-titlebar-right .haru-titlebar-window-switch {
+  margin-right: 0.75rem;
+}
+.haru-titlebar-toggles {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+/* Header quick-open. It is a button styled as a search field: the actual
+   palette already exists, so this only forwards the chord. Absolutely centred
+   on the window, not on the leftover flex space. */
+.haru-titlebar-search-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(11rem, 22vw, 20rem);
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.haru-titlebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 1.875rem;
+  padding: 0 0.625rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+  pointer-events: auto;
+}
+.haru-titlebar-search:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-titlebar-search > span {
+  flex: 1;
+  text-align: left;
+}
+.haru-titlebar-search > kbd {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+  background: var(--kbd-chip-bg);
+  padding: 0.0625rem 0.3rem;
+  border-radius: 0.25rem;
+}
+
+/* Project switcher in the header. The trigger is chrome, not a card; the
+   popover is transient and is the only surface allowed to float here. */
+.haru-project-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  max-width: 15rem;
+  padding: 0 0.5rem 0 0.25rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.haru-project-trigger:hover {
+  background: var(--overlay-hover);
+}
+.haru-project-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.haru-project-avatar-fallback {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: var(--font-2xs);
+  font-weight: 700;
+}
+.haru-project-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 9.5rem;
+}
+.haru-project-popover {
+  border: none;
+  animation: haru-popover-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes haru-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.haru-project-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem;
+  padding: 0 0.625rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+.haru-project-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+.haru-project-search input::placeholder {
+  color: var(--text-faint);
+}
+.haru-project-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 0.375rem 0.375rem;
+}
+.haru-project-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.haru-project-option:hover,
+.haru-project-option.cursor {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-project-option.current {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+.haru-project-option-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+}
+.haru-project-option-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-xs);
+}
+.haru-project-option-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+}
+.haru-project-empty {
+  padding: 0.75rem;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+.haru-project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.375rem;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  flex-shrink: 0;
+}
+.haru-project-actions button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.haru-project-actions button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* Panel toggles sit with the window controls, as icon-first chrome. */
+.haru-titlebar-toggle {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.haru-titlebar-toggle:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-titlebar-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* Window controls are a separate zone from the panel toggles: one clear gap,
+   no divider line. */
+.haru-titlebar .haru-window-controls {
+  margin-left: 2rem;
+}
+/* A pressed toggle is a state, not a hover: tint + ring + a small underline,
+   so it stays legible without relying on colour alone. */
+.haru-titlebar-toggle[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.haru-titlebar-toggle[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.25rem;
+  width: 0.75rem;
+  height: 0.125rem;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.haru-kbd {
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  padding: 0.0625rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--kbd-chip-bg);
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACTIVITY RAIL — icon-only, 60px, dock card
+   ═══════════════════════════════════════════════════════════════ */
+.haru-sidebar {
+  position: relative;
+  width: var(--rail-w);
+  min-width: var(--rail-w);
+  max-width: var(--rail-w);
+  flex: 0 0 var(--rail-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0;
+  gap: 0.25rem;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  z-index: 100;
+  overflow: visible;
+}
+/* The rail slot is flat: the agent window proved a borderless column reads as
+   shell chrome rather than a card floating beside the editor. */
+.haru-sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+.haru-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  align-items: center;
+}
+
+.haru-sidebar-item {
+  position: relative;
+  width: var(--rail-item);
+  height: var(--rail-item);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.haru-sidebar-item:hover {
+  color: var(--text-main);
+  background: var(--overlay-hover);
+}
+/* A selected view is one quiet filled disc, not an accent tile: the icon and
+   the fill carry the state, which keeps the minimal rail monochrome. */
+.haru-sidebar-item.active {
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 18%, transparent);
+  box-shadow: none;
+}
+.haru-sidebar-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pressed focus: an accent outline drawn INSIDE the card. The ring would
+   otherwise sit on top of the neighbouring icon, and the rail's 0.25rem gutter
+   is not enough room for an outset one. */
+.haru-sidebar-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+/* Rail tooltip. It is rendered in a portal on document.body: the rail sits
+   inside panes that clip their children for rounded corners and resize
+   animations, so an absolutely positioned tooltip here was always one wrapper
+   away from disappearing. */
+.haru-sidebar-item-tooltip {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--row-radius);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  box-shadow: var(--dock-ring), var(--elevation-modal);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: left center;
+  animation: haru-tooltip-in 0.12s ease-out;
+}
+@keyframes haru-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.haru-sidebar-item-tooltip[data-side='left'] {
+  transform-origin: right center;
+}
+.haru-sidebar-item-tooltip > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Count chip. Same metrics as the sidebar's `.haru-badge`, so a number looks
+   identical in the rail and in the panel it belongs to. */
+.haru-sidebar-item-badge {
+  position: absolute;
+  right: -0.125rem;
+  bottom: -0.125rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--badge-h);
+  height: var(--badge-h);
+  padding: 0 var(--badge-px);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  box-shadow: var(--dock-ring);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.72);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.haru-sidebar-item.active .haru-sidebar-item-badge {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.haru-sidebar-footer {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding-top: 0.75rem;
+}
+
+/* ── Merged rail + side view (one dock card) ── */
+/* The grid menu is portaled: the rail sits inside panes that clip their
+   children, so an absolutely positioned menu would be swallowed. */
+.haru-sidebar-menu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  min-width: 13.5rem;
+  max-width: min(24rem, calc(100vw - 5rem));
+  padding: 0.375rem;
+  border-radius: 0.875rem;
+  background: var(--bg-panel);
+  box-shadow: var(--dock-ring), var(--elevation-modal);
+  animation: haru-tooltip-in 0.12s ease-out;
+}
+.haru-sidebar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  height: 2.125rem;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+.haru-sidebar-menu-item > span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.haru-sidebar-menu-item:hover {
+  color: var(--text-main);
+  background: var(--overlay-hover);
+}
+.haru-sidebar-menu-item.active {
+  color: var(--text-main);
+  background: var(--overlay-active);
+}
+.haru-sidebar-menu-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.haru-tool-panel {
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+}
+/* Shared workbench frame: rail + optional side view. It is a layout pass-through
+   so the rail keeps its own fixed width and the side view keeps the remaining
+   space, exactly as when both were direct children of the tool panel. */
+.haru-workbench-sidebar-frame {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.haru-workbench-rail {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: 0;
+}
+/* The spacer in the shared top bar: pushes the right-hand controls over while
+   staying a Tauri drag region. */
+.haru-topbar-spacer {
+  flex: 1;
+  min-width: 12px;
+}
+/* Only while a rail switch is animating. Applying this permanently would make
+   every manual drag lag behind the pointer by 220ms. */
+.haru-tool-panel--animating,
+.haru-chat-side--animating,
+.haru-terminal-panel--animating {
+  transition:
+    flex 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-grow 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-basis 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: flex, flex-basis, width, height;
+}
+/* Inside the merged card the rail is a strip of the same surface, not a second
+   floating card. The panel itself carries the background and radius. */
+.haru-tool-panel > .haru-sidebar,
+.haru-tool-panel .haru-sidebar {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  height: 100%;
+  padding: 0.5rem 0;
+}
+.haru-side-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+  container-name: side-panel;
+}
+/* Wide views (git / memory) are now the centre full-view stage, not an overlay. */
+.haru-expanded-view {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+.haru-expanded-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* Full-view Memory is inset as one rounded sheet so its body reads as a
+   deliberate work surface, then laid out like Settings: a quiet nav column and
+   a fluid detail column inside a centred page. */
+.haru-expanded-view[data-panel='memory'] {
+  padding: 0.5rem;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-bar {
+  background: transparent;
+  padding: 0 0.75rem;
+  min-height: 2.5rem;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-bar-title {
+  display: none;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-split {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1.25rem, 3vw, 3rem) 2.5rem;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav {
+  background: transparent;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-scroll {
+  padding: 0;
+  border-radius: 0;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-row {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding-left: 0.875rem;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-row:hover {
+  background: transparent;
+  color: var(--text-main);
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-row.selected {
+  background: transparent;
+  color: var(--accent);
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-row.selected::before {
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-row.selected .haru-row-icon {
+  color: var(--accent);
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-nav-foot {
+  box-shadow: none;
+  padding: 0.5rem 0.875rem;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-body {
+  border-radius: 0;
+  padding: 0;
+}
+.haru-expanded-view[data-panel='memory'] .haru-memory-body[data-bleed='true'] {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.haru-expanded-body > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+/* Keep the panel actions on the first rail tile's baseline. The H badge used
+   to occupy that band; with it gone the header only needs the tile's height. */
+.haru-side-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0 0.75rem;
+  flex-shrink: 0;
+}
+.haru-side-panel-close {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.haru-side-panel-close:hover {
+  color: var(--text-main);
+  background: var(--overlay-hover);
+}
+.haru-side-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.haru-side-expand:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-side-expand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* File-tree quick actions live in the panel header: create file, create folder,
+   refresh. Flat icon buttons, no pill or border. */
+.haru-side-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.0625rem;
+  flex-shrink: 0;
+}
+.haru-side-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.haru-side-action:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-side-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.haru-side-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+}
+
+/* ── Sidebar list vocabulary ───────────────────────────────────────────────
+   One row height, one header, one chip, one empty block, shared by every panel
+   that opens beside the rail. Before this the file tree, the outline, the
+   project context strip and the history timeline each had their own row height,
+   their own idea of a count and their own way of saying "nothing here", so four
+   panels stacked in one column read as four different applications.
+
+   Depth still comes from the surface ladder + overlays (guide §1): hover and
+   selection are translucent washes, and selection also gets an accent bar so it
+   is a shape as well as a colour. Nothing here paints a border. */
+.haru-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  min-height: var(--row-h);
+  padding: 0 var(--row-pad-x);
+  /* `border: none` is load-bearing on the rows that are real <button>s: without
+     it the UA's buttonborder draws a grid line the moment one panel's list
+     chooses buttons instead of divs. */
+  border: none;
+  border-radius: var(--row-radius);
+  color: var(--text-muted);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  line-height: 1.4;
+  text-align: left;
+  user-select: none;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+/* A pointer is a promise that the row does something, so only the rows that
+   actually take a click wear one - the same rows, in every panel. */
+button.haru-row,
+.haru-row[role='treeitem'],
+.haru-row[role='option'],
+.haru-row[role='button'] {
+  cursor: pointer;
+}
+.haru-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+/* Selected comes after hover on purpose: a selected row keeps its own fill under
+   the pointer instead of dropping back to a plain hover wash. */
+.haru-row[aria-selected='true'],
+.haru-row.selected {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+.haru-row[aria-selected='true']::before,
+.haru-row.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 0.125rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.haru-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.haru-row[aria-disabled='true'] {
+  color: var(--text-faint);
+  cursor: default;
+}
+.haru-row[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--text-faint);
+}
+
+.haru-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+.haru-row:hover .haru-row-icon,
+.haru-row[aria-selected='true'] .haru-row-icon,
+.haru-row.selected .haru-row-icon {
+  color: var(--text-muted);
+}
+/* The label is the only part allowed to give up width, so a long name
+   truncates while the icon, the chevron and the count stay put. */
+.haru-row-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Monospace is an affordance, not a font choice: it says "path or identifier"
+   the way a hue would, and it survives all 16 themes unchanged. */
+.haru-row-label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+.haru-row-meta {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+}
+
+/* ── File tree ─────────────────────────────────────────────────────────────
+   The tree is part of the sidebar surface, not a floating list on the editor
+   canvas. Rows keep the shared `.haru-row` hit area and focus ring; this block
+   only tightens the horizontal gutters and makes the pointer/selection state
+   legible at a glance. */
+.haru-file-tree {
+  padding: 0.125rem 0 0.375rem;
+  min-height: 0;
+}
+.haru-file-tree .haru-file-row {
+  margin: 0.0625rem 0.375rem;
+  padding-right: 0.375rem;
+  min-height: var(--row-h);
+}
+.haru-file-tree .haru-file-row[aria-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 12%, var(--overlay-active));
+}
+.haru-file-tree .haru-file-row[aria-selected='true'] .haru-row-label {
+  font-weight: 600;
+}
+/* The chevron is chrome: quiet until the pointer or the keyboard is on the
+   row, then it matches the label's contrast. */
+.haru-file-chevron {
+  color: var(--text-faint);
+  opacity: 0.7;
+  transition:
+    color 0.12s ease,
+    opacity 0.12s ease;
+}
+.haru-file-row:hover .haru-file-chevron,
+.haru-file-row:focus-visible .haru-file-chevron,
+.haru-file-row[aria-selected='true'] .haru-file-chevron {
+  color: var(--text-muted);
+  opacity: 1;
+}
+/* Child counts are secondary information. They stay out of the way until the
+   row is hovered, focused or selected instead of repeating a number on every
+   expanded folder. */
+.haru-file-row .haru-badge {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.haru-file-row:hover .haru-badge,
+.haru-file-row:focus-visible .haru-badge,
+.haru-file-row[aria-selected='true'] .haru-badge {
+  opacity: 1;
+}
+
+/* Section header: an uppercase micro-label on a fixed height with an optional
+   trailing chip - the one shape every panel's sections share. No rule under it,
+   because guide §1 keeps the shell borderless and the other headers in it (tab
+   strip, status strip) separate by surface alone. */
+.haru-section {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: var(--section-h);
+  min-height: var(--section-h);
+  padding: 0 var(--row-pad-x);
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  user-select: none;
+}
+.haru-section-title {
+  /* The section name is primary: it keeps its natural width and the secondary
+     index label gives way first. The cap only guards very long titles. */
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 85%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.haru-section-meta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.haru-section-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The default file panel is narrower than the full title + index headline, so
+   the secondary label hides before the section name is ellipsized. Widening
+   the panel (or expanding the section) brings the headline back. */
+@container side-panel (max-width: 300px) {
+  .haru-section-meta-text {
+    display: none;
+  }
+}
+/* A section header that opens and closes something is a button, so it wears the
+   row hover wash and announces `aria-expanded`. `width: 100%` because a button
+   is content-sized by default and these headers span the whole panel. */
+button.haru-section {
+  width: 100%;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+button.haru-section:hover {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+.haru-section-chevron {
+  display: flex;
+  align-items: center;
+  color: var(--text-faint);
+  transition: transform 0.14s var(--ease-out);
+}
+.haru-section-chevron[data-expanded='true'] {
+  transform: rotate(90deg);
+  color: var(--text-dim);
+}
+
+/* Count chip - the ONE count treatment in the shell. Monospace so digits line up
+   between a folder badge, a symbol total and a message count. */
+.haru-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--badge-h);
+  height: var(--badge-h);
+  padding: 0 var(--badge-px);
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.78);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.haru-badge[data-tone='accent'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.haru-badge[data-tone='warning'] {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+.haru-badge[data-tone='error'] {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+}
+.haru-badge[data-tone='success'] {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: var(--success);
+}
+
+/* Empty state: guide §5 - icon, one sentence, one action. Never a blank pane. */
+.haru-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.haru-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+}
+.haru-empty-sentence {
+  color: var(--text-muted);
+  max-width: 32ch;
+}
+.haru-empty-hint {
+  color: var(--text-faint);
+  max-width: 36ch;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WORKBENCH — tab strip + editor + terminal
+   ═══════════════════════════════════════════════════════════════ */
+.haru-editor-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+/* Editor stage root. The width is inherited, never declared: `align-self:
+   stretch` + `min-width: 0` make this node track the pane's cross size exactly
+   like the tab strip and status strip do, so no level below it can fall back to
+   a content-measured width.
+
+   Deliberately NOT capped and NOT centred. A `max-width` here was tried and
+   reverted: centring it in the dock opened a ~260px void between the file tree
+   and the first line of code and left the minimap stranded in mid-air instead
+   of on the window edge, which read as a cramped editor floating away from its
+   own sidebar. Line numbers belong against the left edge and the minimap
+   against the right, and readability at any width is the wrap column's job
+   (`wordWrapColumn`), not this box's. */
+.haru-editor-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  align-self: stretch;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  /* The code canvas is the workspace surface itself, edge to edge. No inset
+     gutter, radius or second card: a lighter frame around a darker Monaco box
+     read as a boxed-on-box and pulled focus off the code. */
+  padding: 0;
+  background: var(--bg-surface);
+}
+.haru-editor-tab {
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+/* Monaco defines its canvas colours in a generated theme stylesheet. Point the
+   editor background at the same surface token as its shell so the code, gutter
+   and surrounding panel read as one plane instead of a black inset card. */
+.haru-editor-tab .monaco-editor,
+.haru-editor-tab .monaco-editor-background,
+.haru-editor-tab .monaco-editor .margin {
+  background-color: var(--bg-surface) !important;
+}
+/* One slot per open text tab. Its direct child is the read-only Monaco surface,
+   which is a flex item with `width: auto` and therefore with an automatic
+   minimum size — it resolves to its *min-content* width (the longest
+   unbreakable line of the open file), which is what stranded the canvas short
+   of the pane's right edge with the minimap parked on that edge instead. Give
+   the level a definite width from the parent and let it shrink the rest of the
+   way. */
+.haru-editor-tab > * {
+  width: 100%;
+  min-width: 0;
+}
+/* ── Shell pane hairlines ───────────────────────────────────────────────
+   The separator itself is a 1px theme hairline. Its ::before extends the
+   pointer target without adding visual width. */
+.haru-resize-handle {
+  background: var(--border-subtle);
+}
+.haru-resize-handle::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+}
+.haru-resize-handle[data-orientation='horizontal']::before {
+  inset: 0 -4px;
+}
+.haru-resize-handle[data-orientation='vertical']::before {
+  inset: -4px 0;
+}
+
+/* The editor split uses the same handle primitive. The indicator is a short
+   accent pill that appears only on hover, never a permanent border. */
+.haru-panel-separator {
+  background: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHAT PANEL — agent conversation dock card
+   ═══════════════════════════════════════════════════════════════ */
+.haru-chat-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.haru-chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  /* Spacing scale for the panel: every chat surface below composes from these
+     steps so the header, thread and composer stay on one rhythm. The last two
+     are read from TS, so the message gutter and the pill clearance have one
+     definition for both the stylesheet and the thread. */
+  --chat-gap: 0.5rem;
+  --chat-pad: 0.75rem;
+  --chat-pad-y: 0.625rem;
+  --chat-gutter: 1.25rem;
+  --chat-tail: 3rem;
+}
+/* No rule under the header: guide §1 keeps the shell borderless, and every
+   other header in it (tab strip, status strip) separates by surface alone. */
+.haru-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 var(--chat-pad);
+  flex-shrink: 0;
+}
+.haru-chat-brand {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+.haru-chat-session {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 40%;
+  min-width: 0;
+  flex-shrink: 1;
+}
+/* Thread switcher: the IDE reads the same canonical threads as the agent
+   window, so the header needs a quiet way to change which one is open. */
+.haru-chat-thread {
+  display: flex;
+  min-width: 0;
+  max-width: 46%;
+  flex-shrink: 1;
+  align-items: center;
+}
+.haru-chat-thread select {
+  width: 100%;
+  min-width: 0;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.haru-chat-thread select:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+.haru-chat-thread select:focus-visible {
+  outline: none;
+  border-color: var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-main);
+}
+.haru-chat-thread select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.haru-chat-thread option {
+  background: var(--bg-panel);
+  color: var(--text-main);
+}
+.haru-chat-working {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.haru-chat-counts {
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+  min-width: 0;
+}
+/* The action group carries the right margin so the header stays right-aligned
+   even when there is no count and no run in flight. */
+.haru-chat-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-left: auto;
+  padding-left: 0.25rem;
+  flex-shrink: 0;
+}
+.haru-chat-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.haru-chat-action:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-chat-action:active:not(:disabled) {
+  background: var(--overlay-active);
+}
+.haru-chat-action:disabled {
+  color: var(--text-faint);
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* The thread owns its scroll container (Virtuoso), so this wrapper only
+   establishes the flex box — it must not scroll or the two fight each other
+   and the composer ends up overlapping the last message. */
+.haru-chat-messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.haru-chat-empty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.haru-chat-empty:hover {
+  scrollbar-color: var(--border) transparent;
+}
+.haru-chat-empty-body {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+  padding: 1.25rem 0 1rem;
+  min-height: 0;
+}
+.haru-chat-composer {
+  flex-shrink: 0;
+  padding: 0.5rem 0.625rem 0.625rem;
+}
+.haru-chat-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--chat-gap);
+}
+
+/* Progress dots moved to packages/motion/styles/progress-dots.css. */
+
+/* ═══════════════════════════════════════════════════════════════
+   STATUS BAR — borderless chip row
+   ═══════════════════════════════════════════════════════════════ */
+.haru-statusbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--status-h);
+  min-height: var(--status-h);
+  min-width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 0 0.75rem;
+  background: var(--bg-surface);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+  border-radius: 0;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.haru-statusbar > * {
+  min-width: 0;
+  flex-shrink: 0;
+}
+.haru-status-dir {
+  flex: 0 0 auto;
+  max-width: min(24ch, 22vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.haru-status-right {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.haru-status-runtime,
+.haru-status-msgs,
+.haru-status-repo,
+.haru-status-indexer {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.haru-status-hints {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Priority hiding keeps the bar one line without dropping the controls that
+   are actually clickable. At 1440 the editor hints, message count and cache
+   count go first; the focused file, language and LSP state outrank them. At
+   narrow widths the indexer summary and shell label follow, then the path
+   keeps its room ahead of the right-hand runtime group. */
+@media (max-width: 1500px) {
+  .haru-status-hints,
+  .haru-status-msgs,
+  .haru-status-msgs-sep,
+  .haru-status-cached,
+  .haru-status-cached-sep {
+    display: none;
+  }
+}
+@media (max-width: 1280px) {
+  .haru-status-shell,
+  .haru-status-shell-sep {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .haru-status-cursor,
+  .haru-status-indexer,
+  .haru-status-indexer-sep {
+    display: none;
+  }
+  .haru-statusbar .haru-status-language {
+    display: none;
+  }
+}
+.haru-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+  white-space: nowrap;
+}
+.haru-status-chip:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-status-chip.active {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EDITOR TAB STRIP — minimal horizontal scrollbar on hover
+   ═══════════════════════════════════════════════════════════════ */
+.haru-editor-tabs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.18s ease;
+}
+.haru-editor-tabs:hover {
+  scrollbar-color: var(--border) transparent;
+}
+.haru-editor-tabs::-webkit-scrollbar {
+  height: 5px;
+}
+.haru-editor-tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+.haru-editor-tabs::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+}
+.haru-editor-tabs:hover::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+.haru-editor-tabs::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBARS — thin, auto-hide (atrium pattern)
+   ═══════════════════════════════════════════════════════════════ */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.2s ease;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── Focus ring: accent outline, not border ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — dock gutters collapse, radius shrinks
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .haru-workspace {
+    --dock-gap: 0px;
+    padding: 0;
+    gap: 0;
+  }
+  .haru-workspace-row {
+    gap: 0;
+  }
+  .haru-titlebar-tab {
+    max-width: 7.5rem;
+  }
+  .haru-titlebar-search-wrap {
+    width: clamp(10rem, 24vw, 14rem);
+  }
+  .haru-titlebar-search {
+    justify-content: center;
+  }
+  .haru-titlebar-search > span,
+  .haru-titlebar-search > kbd {
+    display: none;
+  }
+  .haru-titlebar .haru-window-controls {
+    margin-left: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-sidebar-item,
+  .haru-titlebar-ctrl,
+  .haru-titlebar-back,
+  .haru-titlebar-new,
+  .haru-status-chip,
+  .haru-sidebar-item-tooltip,
+  .haru-row,
+  .haru-section,
+  .haru-section-chevron,
+  .haru-project-popover,
+  .haru-tool-panel--animating,
+  .haru-chat-side--animating,
+  .haru-terminal-panel--animating {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* -- Shimmer (agent thinking placeholder) ---------------------------- */
+.haru-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--overlay-hover) 30%,
+    color-mix(in srgb, var(--text-main) 9%, transparent) 50%,
+    var(--overlay-hover) 70%
+  );
+  background-size: 220% 100%;
+  animation: haru-shimmer-slide 1.6s ease-in-out infinite;
+}
+@keyframes haru-shimmer-slide {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -90% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-shimmer {
+    animation: none;
+  }
+}
+
+/* ── Agent-active editor decorations ── */
+.haru-agent-edit-line {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.haru-agent-edit-glyph::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}

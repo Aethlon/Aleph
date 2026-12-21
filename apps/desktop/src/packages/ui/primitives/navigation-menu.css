@@ -1,0 +1,160 @@
+/* Navigation menu: a flat nav row with a raised disclosure panel. Token-only. */
+.haru-navmenu {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.haru-navmenu-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haru-navmenu[data-orientation='vertical'] .haru-navmenu-list {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.haru-navmenu-item {
+  position: relative;
+  min-width: 0;
+}
+
+.haru-navmenu-link,
+.haru-navmenu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--motion-duration-micro, 120ms) ease-out,
+    color var(--motion-duration-micro, 120ms) ease-out;
+}
+
+.haru-navmenu-link:hover,
+.haru-navmenu-trigger:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-navmenu-link:focus-visible,
+.haru-navmenu-trigger:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-navmenu-link[data-active='true'],
+.haru-navmenu-link[aria-current='page'] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-navmenu-trigger[aria-expanded='true'] {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-navmenu-trigger svg {
+  flex: 0 0 auto;
+  transition: transform var(--motion-duration-fast, 150ms) ease-out;
+}
+
+.haru-navmenu-trigger[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.haru-navmenu-content {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
+  animation: haru-navmenu-in var(--motion-duration-micro, 120ms) ease-out;
+}
+
+.haru-navmenu[data-orientation='vertical'] .haru-navmenu-content {
+  left: calc(100% + 4px);
+  top: 0;
+}
+
+.haru-navmenu-content a,
+.haru-navmenu-content button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.haru-navmenu-content a:hover,
+.haru-navmenu-content button:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-navmenu-content a:focus-visible,
+.haru-navmenu-content button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@keyframes haru-navmenu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-navmenu-content {
+    animation: none;
+  }
+
+  .haru-navmenu-trigger svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .haru-navmenu-content {
+    min-width: 160px;
+    max-width: calc(100vw - 16px);
+  }
+}

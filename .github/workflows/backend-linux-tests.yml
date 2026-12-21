@@ -1,0 +1,93 @@
+# Linux backend unit tests.
+#
+# Runs `cargo test -p haru --lib` on the pinned 1.95.0 toolchain, plus the
+# headless server + CLI smoke test (scripts/linux-smoke.sh), changed-file
+# rustfmt, Clippy and `cargo check`.
+# The Windows runner is .github/workflows/backend-windows-tests.yml.
+name: Backend Linux tests
+
+"on":
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-linux-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-tests:
+    name: cargo test (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # `crates/mermaid-rs-renderer` is compiled into the app but
+          # pinned as a submodule; the build fails without it.
+          submodules: recursive
+
+      # Tauri 2 Linux build dependencies for the `haru` app crate.
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake perl pkg-config curl wget file \
+            libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev \
+            libjavascriptcoregtk-4.1-dev libsoup-3.0-dev \
+            libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf
+
+      # The app crate embeds frontend files; build the web assets first.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build frontend assets
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95.0
+          components: clippy, rustfmt
+
+      # rust-toolchain.toml pins the Windows GNU host; every Rust step here
+      # overrides it with the Linux GNU toolchain of the same version.
+      # `--test-threads=1` is deliberate: several suites share process-wide
+      # registries (vanta, event_bus, the world).
+      - name: Run backend unit tests
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0-x86_64-unknown-linux-gnu
+        run: cargo test -p haru --lib --no-fail-fast -- --test-threads=1
+
+      - name: Headless server + CLI smoke test (Linux)
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0-x86_64-unknown-linux-gnu
+        run: bash scripts/linux-smoke.sh
+
+      # The repository predates rustfmt enforcement, so the full check is
+      # baseline-aware: only files changed by this PR must be formatted.
+      - name: Check Rust formatting (changed files)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          RUSTUP_TOOLCHAIN: 1.95.0-x86_64-unknown-linux-gnu
+        run: node scripts/ci-rustfmt-changed.mjs
+
+      - name: Rust static checks (Linux)
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0-x86_64-unknown-linux-gnu
+        run: |
+          cargo clippy -p haru --lib --no-deps
+          cargo check -p haru --lib

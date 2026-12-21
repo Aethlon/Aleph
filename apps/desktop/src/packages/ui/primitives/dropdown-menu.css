@@ -1,0 +1,119 @@
+/* ── @haru/ui dropdown menu ────────────────────────────────────────────────
+   Token-only. The panel is a transient surface, so it takes the elevated
+   surface and the modal elevation; rows use the overlay washes instead of
+   drawing a border around each item. Works in every theme and both modes
+   because every value resolves through the theme contract. */
+
+.haru-dropdown-content {
+  position: fixed;
+  z-index: var(--z-context-menu);
+  max-width: min(380px, calc(100vw - 16px));
+  max-height: min(440px, calc(100vh - 16px));
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  box-shadow: var(--elevation-modal);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  animation: haru-dropdown-in 0.12s var(--motion-ease-standard, ease-out);
+}
+
+@keyframes haru-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-dropdown-content {
+    animation: none;
+  }
+}
+
+.haru-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--density-control-h, 30px);
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.haru-dropdown-item:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-dropdown-item:focus-visible,
+.haru-dropdown-item:focus {
+  background: var(--overlay-hover);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haru-dropdown-item[aria-checked='true'] {
+  color: var(--accent);
+}
+
+.haru-dropdown-item[data-danger='true'] {
+  color: var(--error);
+}
+
+.haru-dropdown-item[data-danger='true']:hover,
+.haru-dropdown-item[data-danger='true']:focus {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+}
+
+.haru-dropdown-item[data-disabled='true'],
+.haru-dropdown-item[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.haru-dropdown-item-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--text-dim);
+}
+
+.haru-dropdown-item[aria-checked='true'] .haru-dropdown-item-icon {
+  color: var(--accent);
+}
+
+.haru-dropdown-separator {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--border-subtle);
+}
+
+.haru-dropdown-label {
+  padding: 6px 8px 4px;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.haru-dropdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}

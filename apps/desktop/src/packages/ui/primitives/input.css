@@ -1,0 +1,94 @@
+/* ── @haru/ui input ─────────────────────────────────────────────────────────
+   Token-only. One hairline shell on the surface ladder; focus and invalid
+   states are pseudo-class driven so no component re-renders for them. */
+
+.haru-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.haru-input--bare {
+  gap: 0;
+}
+
+.haru-input-label {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.haru-input-shell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--density-control-h, 30px);
+  padding: 0 var(--density-control-pad-x, 10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+  transition: border-color var(--motion-duration-fast, 150ms) ease,
+    box-shadow var(--motion-duration-fast, 150ms) ease;
+}
+
+.haru-input-shell:hover {
+  border-color: var(--border-strong);
+}
+
+.haru-input-shell:focus-within {
+  border-color: var(--border-accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-input-shell[data-invalid='true'] {
+  border-color: var(--error);
+}
+
+.haru-input-shell[data-invalid='true']:focus-within {
+  outline-color: var(--error);
+}
+
+.haru-input--bare .haru-input-shell {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.haru-input--bare .haru-input-shell:focus-within {
+  outline: none;
+}
+
+.haru-input-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding-right: 8px;
+  color: var(--text-dim);
+}
+
+.haru-input-field {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+}
+
+.haru-input-field::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-input-error {
+  color: var(--error);
+  font-size: var(--font-3xs);
+}

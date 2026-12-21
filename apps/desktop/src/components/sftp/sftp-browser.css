@@ -1,0 +1,617 @@
+/* Remote files (SFTP) — shared by Settings → Servers, the agent dock and the
+   IDE chat dock. Token-only; no theme-specific colours. */
+
+.haru-remote-files {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  container-type: inline-size;
+}
+
+.haru-remote-files[data-variant='modal'] {
+  background: transparent;
+  height: auto;
+  max-height: min(64vh, 560px);
+}
+
+/* ── Saved-server bar ───────────────────────────────────────────────────── */
+
+.haru-remote-files-serverbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-remote-files-server-select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.haru-remote-files-server-select > span {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haru-remote-files-server-select select {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+}
+
+.haru-remote-files-server-select select:disabled {
+  opacity: 0.55;
+}
+
+.haru-remote-files-server-lock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.haru-remote-files-server-lock > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haru-remote-files-server-lock strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-remote-files-server-lock small {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-remote-files-vault {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+}
+
+.haru-remote-files-vault[data-missing] {
+  color: var(--warning);
+}
+
+/* ── Start / empty states ───────────────────────────────────────────────── */
+
+.haru-remote-files-start,
+.haru-remote-files-state {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.haru-remote-files-start-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 4px;
+  border-radius: 13px;
+  background: var(--accent-soft, color-mix(in srgb, var(--accent) 12%, transparent));
+  color: var(--accent);
+}
+
+.haru-remote-files-start strong,
+.haru-remote-files-state strong {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 550;
+}
+
+.haru-remote-files-start p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-remote-files-state {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-remote-files-state > span {
+  max-width: 44ch;
+}
+
+.haru-remote-files-hint {
+  color: var(--warning);
+  font-size: var(--font-2xs);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.haru-remote-files-primary,
+.haru-remote-files-secondary,
+.haru-remote-files-state button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.13s ease-out,
+    border-color 0.13s ease-out,
+    color 0.13s ease-out;
+}
+
+.haru-remote-files-primary {
+  border-color: transparent;
+  background: var(--text-main);
+  color: var(--bg-base);
+  font-weight: 550;
+}
+
+.haru-remote-files-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text-main) 88%, var(--bg-base));
+}
+
+.haru-remote-files-secondary:hover:not(:disabled),
+.haru-remote-files-state button:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  border-color: color-mix(in srgb, var(--text-main) 16%, var(--border-subtle));
+  color: var(--text-main);
+}
+
+.haru-remote-files-primary:disabled,
+.haru-remote-files-secondary:disabled,
+.haru-remote-files-state button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.haru-remote-files-start .haru-remote-files-primary {
+  margin-top: 6px;
+}
+
+/* ── Path toolbar ───────────────────────────────────────────────────────── */
+
+.haru-remote-files-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-remote-files-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  transition:
+    background 0.13s ease-out,
+    color 0.13s ease-out;
+}
+
+.haru-remote-files-tool:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-remote-files-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.haru-remote-files-crumbs {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.haru-remote-files-crumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.haru-remote-files-crumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haru-remote-files-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haru-remote-files-crumbs button,
+.haru-remote-files-crumbs span {
+  max-width: 13ch;
+  overflow: hidden;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-remote-files-crumbs button {
+  cursor: pointer;
+}
+
+.haru-remote-files-crumbs button:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-remote-files-crumbs span[aria-current='page'] {
+  color: var(--text-main);
+}
+
+.haru-remote-files-crumb-sep {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  opacity: 0.6;
+}
+
+/* ── Filter row ─────────────────────────────────────────────────────────── */
+
+.haru-remote-files-subbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 6px 10px;
+}
+
+.haru-remote-files-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text-faint);
+}
+
+.haru-remote-files-filter:focus-within {
+  border-color: var(--accent);
+}
+
+.haru-remote-files-filter input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  outline: none;
+}
+
+.haru-remote-files-filter input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-remote-files-count {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-remote-files-working {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+}
+
+/* ── Notices ────────────────────────────────────────────────────────────── */
+
+.haru-remote-files-notice {
+  flex-shrink: 0;
+  margin: 0 10px 6px;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--success) 28%, var(--border-subtle));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--success) 7%, transparent);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-remote-files-state[role='alert'] {
+  color: var(--error);
+}
+
+.haru-remote-files-state[role='alert'] > span {
+  color: var(--text-muted);
+}
+
+.haru-remote-files-state[role='alert'] button {
+  margin-top: 4px;
+}
+
+/* ── File list ──────────────────────────────────────────────────────────── */
+
+.haru-remote-files-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.haru-remote-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 2px 6px 10px;
+  list-style: none;
+}
+
+.haru-remote-files-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  border-radius: 7px;
+}
+
+.haru-remote-files-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-remote-files-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-remote-files-entry:disabled {
+  cursor: default;
+}
+
+.haru-remote-files-row[data-dir] .haru-remote-files-entry {
+  color: var(--text-main);
+}
+
+.haru-remote-files-entry--file {
+  cursor: default;
+}
+
+.haru-remote-files-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-remote-files-meta {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-remote-files-chevron {
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+.haru-remote-files-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-right: 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition:
+    background 0.13s ease-out,
+    color 0.13s ease-out;
+}
+
+.haru-remote-files-download:hover:not(:disabled) {
+  background: var(--overlay-active);
+  color: var(--accent);
+}
+
+.haru-remote-files-download:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── New-folder dialog ──────────────────────────────────────────────────── */
+
+.haru-remote-files-folder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.haru-remote-files-folder-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.haru-remote-files-folder-form label > span {
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-remote-files-folder-form input {
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.haru-remote-files-folder-form input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.haru-remote-files-folder-form p {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.haru-remote-files-folder-error {
+  color: var(--error);
+  font-size: var(--font-2xs);
+}
+
+.haru-remote-files-folder-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ── Utilities / responsive ─────────────────────────────────────────────── */
+
+.haru-remote-files-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.haru-remote-files[data-variant='dock'] .haru-remote-files-serverbar,
+.haru-remote-files[data-variant='dock'] .haru-remote-files-toolbar {
+  padding-inline: 8px;
+}
+
+@container (max-width: 420px) {
+  .haru-remote-files-vault {
+    display: none;
+  }
+
+  .haru-remote-files-server-select > span {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .haru-remote-files-tool--labeled > span {
+    display: none;
+  }
+
+  .haru-remote-files-vault {
+    display: none;
+  }
+}

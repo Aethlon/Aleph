@@ -1,0 +1,148 @@
+# Portable HARU binaries: the terminal CLI (`haru`) and the headless server
+# (`haru-server`).
+#
+# Each matrix entry runs scripts/build-binaries.ps1 for one Rust target, which
+# produces dist-binaries/<target>/ with the binaries, SHA256SUMS and
+# manifest.json. Those folders are uploaded as workflow artifacts, and on a
+# `v*` tag they are attached to the GitHub release.
+#
+# The desktop GUI is deliberately not built here: Tauri links WebView2 /
+# WebKitGTK / WKWebView, so it is platform-specific and ships through the Tauri
+# release pipeline (scripts/build-release.ps1). See docs/BINARIES.md.
+name: Release binaries
+
+"on":
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-binaries-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # rust-toolchain.toml pins the Windows GNU toolchain for the dev host; each
+  # CI runner installs the matching 1.95.0 toolchain for its own platform.
+  # rustup would otherwise try to fetch the Windows GNU channel on Linux/macOS.
+  RUSTUP_TOOLCHAIN: 1.95.0
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: windows-latest
+            target: x86_64-pc-windows-gnu
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          # Static binary: built on Alpine (musl host) with static OpenSSL.
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            musl: true
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          # x64 macOS. Swap for any x64 runner label GitHub offers.
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # crates/mermaid-rs-renderer is a workspace member pinned as a
+          # submodule; cargo cannot load the workspace without it.
+          submodules: recursive
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95.0
+          targets: ${{ matrix.target }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: binaries-${{ matrix.target }}
+
+      - name: Install Linux dependencies (glibc)
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libssl-dev pkg-config
+
+      - name: Install MinGW linker (windows-gnu)
+        id: msys2
+        if: matrix.target == 'x86_64-pc-windows-gnu'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc
+
+      - name: Add MinGW to PATH (windows-gnu)
+        if: matrix.target == 'x86_64-pc-windows-gnu'
+        shell: pwsh
+        run: echo "${{ steps.msys2.outputs.msys2-location }}\mingw64\bin" >> $env:GITHUB_PATH
+
+      - name: Build static Linux binaries (musl)
+        if: matrix.musl
+        shell: bash
+        run: |
+          # Alpine is a musl host, so the output links musl statically;
+          # openssl-libs-static provides the OpenSSL archives that reqwest's
+          # native-tls needs (OPENSSL_STATIC prefers them over the .so).
+          # rust-toolchain.toml pins the Windows GNU channel, so the container
+          # gets an explicit RUSTUP_TOOLCHAIN.
+          docker run --rm \
+            -v "$PWD:/src" -w /src \
+            -e RUSTUP_TOOLCHAIN=1.95.0 \
+            -e CARGO_TARGET_DIR=/tmp/target \
+            -e OPENSSL_STATIC=1 \
+            rust:1.95.0-alpine sh -c '
+              apk add --no-cache musl-dev openssl-dev openssl-libs-static perl make pkgconf
+              cargo build --release --locked -p haru-cli --bin haru
+              cargo build --release --locked -p haru-server --bin haru-server
+              mkdir -p /src/target/x86_64-unknown-linux-musl/release
+              cp /tmp/target/release/haru /tmp/target/release/haru-server /src/target/x86_64-unknown-linux-musl/release/
+            '
+          pwsh scripts/build-binaries.ps1 -Target x86_64-unknown-linux-musl -SkipBuild
+
+      - name: Build and package
+        if: ${{ !matrix.musl }}
+        shell: pwsh
+        run: ./scripts/build-binaries.ps1 -Target ${{ matrix.target }} -Locked
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: haru-${{ matrix.target }}
+          path: dist-binaries/${{ matrix.target }}/
+          if-no-files-found: error
+
+  release:
+    name: Attach to GitHub release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-binaries
+
+      - name: Attach binaries, checksums and manifests
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-binaries/**/*
+          fail_on_unmatched_files: true

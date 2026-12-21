@@ -1,0 +1,153 @@
+/* Calendar: quiet month grid on the surface ladder. Token-only. */
+.haru-calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 100%;
+  padding: 8px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  font-family: var(--font-sans);
+}
+
+.haru-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-calendar-caption {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: var(--font-xs);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.haru-calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background var(--motion-duration-micro, 120ms) ease-out,
+    color var(--motion-duration-micro, 120ms) ease-out;
+}
+
+.haru-calendar-nav:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-calendar-nav:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-calendar-grid {
+  border-collapse: collapse;
+  width: auto;
+}
+
+.haru-calendar-grid th {
+  padding: 2px 0 4px;
+  color: var(--text-dim);
+  font-size: var(--font-3xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haru-calendar-cell {
+  padding: 0;
+  text-align: center;
+}
+
+.haru-calendar-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--density-control-h, 30px) + 2px);
+  height: calc(var(--density-control-h, 30px) + 2px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: var(--font-2xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background var(--motion-duration-micro, 120ms) ease-out,
+    color var(--motion-duration-micro, 120ms) ease-out;
+}
+
+.haru-calendar-day:hover:not(:disabled) {
+  background: var(--overlay-hover);
+}
+
+.haru-calendar-day:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haru-calendar-day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.haru-calendar-day[data-outside='true'] {
+  color: var(--text-faint);
+}
+
+.haru-calendar-day[data-today='true'] {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.haru-calendar-day[data-selected='true'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.haru-calendar-cell.is-in-range {
+  background: var(--overlay-hover);
+}
+
+.haru-calendar-cell.is-in-range .haru-calendar-day {
+  border-radius: 0;
+}
+
+.haru-calendar-cell.is-range-start {
+  border-start-start-radius: var(--radius-sm);
+  border-end-start-radius: var(--radius-sm);
+}
+
+.haru-calendar-cell.is-range-end {
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+}
+
+@media (max-width: 380px) {
+  .haru-calendar {
+    padding: 4px;
+  }
+
+  .haru-calendar-day {
+    width: var(--density-control-h, 30px);
+    height: var(--density-control-h, 30px);
+    font-size: var(--font-3xs);
+  }
+}

@@ -1,0 +1,340 @@
+/* TYDL — Design Tokens
+   Instrument Serif + Inter + Syne + JetBrains Mono
+   (Inter and JetBrains Mono are self-hosted from public/fonts/ via
+   @font-face in src/index.css, so the app renders correctly offline. The
+   remaining families are system stacks.) */
+
+:root {
+  /* 'Inter' and 'JetBrains Mono' are @font-face'd from public/fonts/ at the
+     bottom of src/index.css. The remaining stacks are system fallbacks: the
+     families they used to name are no longer fetched, so naming them would only
+     invite a remote font coming back. */
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  /* Assistant replies only. Geist Sans is bundled in public/fonts/ and stays
+     independent of the user's app-UI font choice; the chat surfaces opt into
+     it through this token instead of changing --font-sans globally. */
+  --font-assistant: 'Geist Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Prose rhythm for assistant replies. Kept just below the old --font-md step
+     and paired with a fixed measure so a 1000px thread column does not run a
+     line past a comfortable reading length. */
+  --font-assistant-size: calc(var(--font-size-base) * 1.18);
+  --font-assistant-leading: 1.74;
+  --font-assistant-measure: 72ch;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-dotmatrix: ui-monospace, 'Cascadia Mono', monospace;
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 0.15s ease-out;
+  --smooth: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-input: 8px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-container: 16px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  /* Shapes, not theme choices: a pill and a circle look the same in every
+     palette, so they stay structural tokens instead of one-off literals. */
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* TYDL Design System Palette — Editorial Minimalism */
+  --bg-deep:    #0D0D0B;
+  --bg-base:    #0D0D0B;
+  --bg-surface: #141412;
+  --bg-card:    #161614;
+  --bg-panel:   #1A1A18;
+  --bg-elevated: #1E1E1C;
+  --bg-hover:   #1B1B19;
+  --bg-active:  #232320;
+
+  /* Shell aliases track the surface ladder rather than pinning a second copy
+     of the palette. Declaring them as token references at :root means every
+     .theme-* block only has to set the six surfaces; the terminal, sidebar,
+     workspace canvas and context rail follow automatically. */
+  --ctx-bg: var(--bg-deep);
+  --ctx-rail-w: calc(var(--font-size-base, 14px) * 3.7);
+
+  --ws-bg: var(--bg-deep);
+  --ws-radius: 12px;
+  --ws-gap: 0px;
+
+  /* Accent — Dynamic CSS Variable */
+  --accent-color: #6BAF8B;
+  --accent: var(--accent-color, #6BAF8B);
+  /* Readable foreground ON --accent. Dark accents take white; the bright
+     accents used by dark presets take a tinted ink, otherwise white text on a
+     pastel accent is only ~2:1. Every .theme-* block sets its own pair. */
+  --accent-fg: #07130E;
+  --accent-purple: var(--accent);
+  --accent-purple-dim: rgba(107, 175, 139, 0.08);
+  --accent-purple-glow: rgba(107, 175, 139, 0.12);
+  --accent-2: #B5B0A8;
+  --accent-dim: rgba(255,255,255,0.03);
+  --accent-glow: rgba(255,255,255,0.05);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  /* QR plates stay light-on-dark for scanner contrast. */
+  --qr-plate: #ffffff;
+  --qr-ink: #111111;
+
+  /* Typographic tones */
+  --text-main:  #F0EDE8;
+  --text-muted: #B5B0A8;
+  --text-tertiary: #9E9C94;
+  --text-dim:   #8A8880;
+  --text-faint: #6F6C66;
+
+  /* Syntax tokens — code highlighting colors. Themes can override these to
+     decouple editor colors from the UI chrome (e.g. Obsidian keeps its
+     purple accent in the chrome but uses neutral code colors). */
+  --syntax-comment: var(--text-dim);
+  --syntax-keyword: var(--accent);
+  --syntax-string: var(--success);
+  --syntax-number: var(--warning);
+  --syntax-type: var(--accent-2);
+  --syntax-function: var(--info);
+
+  /* Semantic tokens — the roles a language server can actually distinguish and
+     the six --syntax-* hues above cannot. Monarch only knows a token's shape
+     (keyword vs string); a server knows what an identifier *is*, and that is
+     what makes code readable: a call, a receiver, a parameter, a struct field
+     and a type must not all be the same green. Every slot is derived from the
+     theme's own hues with color-mix, so every built-in theme gets a coherent palette
+     from these definitions alone.
+
+     Each hue carries an explicit fallback because a custom property left
+     undefined by a theme makes the WHOLE color-mix() invalid at computed-value
+     time, not just the missing component - the slot would resolve to nothing
+     and the token would fall back to flat body text. --accent and --accent-color
+     are in a var() cycle by construction (see --accent above), so they are
+     genuinely undefined in a stylesheet-only context; the custom themes only
+     work because applyCustomTheme() writes --accent inline on <html>. */
+  --sem-function: var(--info, #60a5fa);
+  --sem-method: color-mix(in srgb, var(--info, #60a5fa) 60%, var(--accent-2, #b5b0a8) 40%);
+  --sem-type: var(--accent-2, #b5b0a8);
+  --sem-parameter: color-mix(in srgb, var(--text-main, #f0ede8) 72%, var(--info, #60a5fa) 28%);
+  --sem-property: color-mix(in srgb, var(--text-main, #f0ede8) 76%, var(--success, #5ec490) 24%);
+  --sem-variable: var(--text-main, #f0ede8);
+  --sem-constant: var(--warning, #fbbf24);
+  --sem-namespace: color-mix(in srgb, var(--text-muted, #8a8880) 68%, var(--info, #60a5fa) 32%);
+  --sem-decorator: color-mix(in srgb, var(--accent, #6BAF8B) 50%, var(--warning, #fbbf24) 50%);
+  --sem-macro: color-mix(in srgb, var(--accent, #6BAF8B) 68%, var(--warning, #fbbf24) 32%);
+  --sem-modifier: var(--text-dim, #6f6c66);
+  --sem-operator: var(--text-muted, #8a8880);
+  /* Standard-library symbols recede so first-party code reads first. */
+  --sem-library: color-mix(in srgb, var(--text-main, #f0ede8) 66%, var(--bg-base, #0d0d0b) 34%);
+
+  /* Borders — thin, low contrast 1px */
+  --border: #232320;
+  --border-strong: #2B2B28;
+  /* Derived from --text-main, never a fixed dark value: every .theme-* class
+     lives on <html>, i.e. on this same element, so the substitution already
+     sees the active theme's --text-main. A literal here leaked a near-black
+     hairline into all 10 light themes — the rail footer's divider, the file
+     tree's waterfall connectors, the context menu and the problems panel. */
+  --border-subtle: color-mix(in srgb, var(--text-main) 6%, var(--bg-deep));
+  --border-accent: rgba(107, 175, 139, 0.25);
+
+  /* Elevation — like opencode's v2 shadows */
+  --elevation-raised: 0 2px 8px rgba(0,0,0,0.3);
+  --elevation-card: 0 10px 28px rgba(0, 0, 0, 0.24);
+  --elevation-modal: 0 8px 32px rgba(0,0,0,0.5);
+
+  /* Project avatars. A fixed 8-hue wheel, mid-dark so --accent-fg stays
+     readable on every one; shared by the hub rows and the titlebar switcher. */
+  --avatar-1: #4f46e5;
+  --avatar-2: #2563eb;
+  --avatar-3: #0891b2;
+  --avatar-4: #059669;
+  --avatar-5: #d97706;
+  --avatar-6: #dc2626;
+  --avatar-7: #7c3aed;
+  --avatar-8: #c026d3;
+
+  /* Vanta Code Intelligence Universe Canvas — derived from the active theme so
+     switching themes changes the canvas, panels and labels together. */
+  --vanta-canvas-bg: var(--bg-deep);
+  --vanta-surface: var(--bg-surface);
+  --vanta-panel: var(--bg-panel);
+  --vanta-elevated: var(--bg-elevated);
+  --vanta-border: var(--border);
+  --vanta-text: var(--text-main);
+  --vanta-text-muted: var(--text-muted);
+  --vanta-text-faint: var(--text-dim);
+  --vanta-repo-0: #7b78ff;
+  --vanta-repo-1: #34d399;
+  --vanta-repo-2: #e879f9;
+  --vanta-repo-3: #38bdf8;
+  --vanta-repo-4: #60a5fa;
+  --vanta-repo-5: #f59e0b;
+  --vanta-repo-6: #fb7185;
+  --vanta-repo-7: #2dd4bf;
+  --vanta-agent-active: #fbbf24;
+
+  /* Status tones */
+  --error: #f87171;
+  --warning: #fbbf24;
+  --success: #5ec490;
+  --info: #60a5fa;
+
+  /* Diff / git surfaces. Derived from the status tones so every theme gets a
+     coherent pair without a 16-theme table: an added line is a success wash,
+     a removed line is an error wash, and a modified line is an info wash. */
+  --diff-added: color-mix(in srgb, var(--success) 14%, transparent);
+  --diff-added-strong: color-mix(in srgb, var(--success) 28%, transparent);
+  --diff-removed: color-mix(in srgb, var(--error) 14%, transparent);
+  --diff-removed-strong: color-mix(in srgb, var(--error) 28%, transparent);
+  --diff-modified: color-mix(in srgb, var(--info) 14%, transparent);
+  --diff-modified-strong: color-mix(in srgb, var(--info) 28%, transparent);
+
+  /* Editor highlight ladder — the ONE set of shares behind Monaco's
+     selection / occurrence / find / range washes (monacoSetup.ts mirrors these
+     percentages as EDITOR_HIGHLIGHT_LADDER for the theme colours, which are
+     hex literals by API) and the DOM ::selection below. Every rung is a wash
+     over --bg-base, never a solid fill, so selected text keeps its foreground
+     and stays legible: measured worst case across all 20 themes is 5.35:1
+     for --text-main on --editor-selection (floor 4.5:1, asserted in
+     themePalettes.test.ts) at a still-visible 1.29:1 against --bg-base, the
+     rest of the edge being the solid --editor-selection-edge. The previous
+     46% accent selection (editor-overlays.css) and Monaco's own saturated
+     orange find defaults (#EA5C00 other-matches, #d18616 overview ruler) are
+     what made repeated blocks shout across the editor and the minimap. */
+  --editor-selection: color-mix(in srgb, var(--accent) 20%, var(--bg-base));
+  --editor-selection-idle: color-mix(in srgb, var(--text-main) 9%, var(--bg-base));
+  --editor-selection-edge: var(--accent);
+  --editor-occurrence: color-mix(in srgb, var(--accent) 11%, var(--bg-base));
+  --editor-occurrence-strong: color-mix(in srgb, var(--accent) 12%, var(--bg-base));
+  --editor-find-match: color-mix(in srgb, var(--warning) 25%, var(--bg-base));
+  --editor-find-active: color-mix(in srgb, var(--warning) 45%, var(--bg-base));
+  --editor-range-highlight: color-mix(in srgb, var(--accent) 6%, var(--bg-base));
+  /* App-wide text selection is the active editor rung, foreground unchanged.
+     A plain (unregistered) property on purpose: base.css keeps ::selection
+     off the transitioned-token fast path (see the note there). */
+  --selection-fill: var(--editor-selection);
+
+  /* Lane colors — subtle */
+  --lane-1: #3a3a44;
+  --lane-2: #5c5c66;
+  --lane-3: #9e9ea8;
+  --lane-4: #5c5c66;
+  --lane-5: #9e9ea8;
+
+  /* Terminal + sidebar aliases follow the ladder too (see --ctx-bg above). */
+  --term-bg: var(--bg-deep);
+  --term-tab-bg: var(--bg-surface);
+  --term-input-bg: var(--bg-surface);
+  --term-dropdown-bg: var(--bg-deep);
+
+  /* Sidebar */
+  --sidebar-bg: var(--bg-deep);
+  --sidebar-rail-bg: var(--bg-deep);
+  --sidebar-rail-w: 52px;
+
+  /* ── Borderless shell system (theme-agnostic: derives from --text-main) ── */
+  --overlay-hover: color-mix(in srgb, var(--text-main) 5%, transparent);
+  --overlay-active: color-mix(in srgb, var(--text-main) 9%, transparent);
+  --overlay-pressed: color-mix(in srgb, var(--text-main) 13%, transparent);
+  --dock-radius: 12px;
+  --dock-gap: 8px;
+  --dock-ring: 0 0 0 0.5px color-mix(in srgb, var(--text-main) 7%, transparent);
+  --dock-shadow:
+    var(--dock-ring),
+    0 -0.5px 0 color-mix(in srgb, var(--text-main) 3%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.16);
+  --chrome-h: 3rem;     /* titlebar height */
+  --rail-w: 4.25rem;     /* icon rail (~60px at the default 14px text scale) */
+  --status-h: 1.75rem;  /* status bar height */
+  --kbd-chip-bg: color-mix(in srgb, var(--text-main) 7%, transparent);
+
+  /* ── Rail + sidebar list metrics ─────────────────────────────────────────
+     One rhythm for the icon column and the panel beside it, so a row in the
+     file tree, a symbol in the outline and a message in the history all sit on
+     the same baseline grid. Layout only — every colour below is still one of
+     the overlays above, which is what keeps every built-in theme in step. */
+  --rail-item: 2.75rem;   /* rail hit area: rail width less one gutter each side */
+  --rail-item-radius: 0.625rem;
+  --row-h: 2rem;          /* sidebar list row height (~28px at 14px base) */
+  --row-radius: 0.5rem;
+  --row-gap: 0.5rem;
+  --row-pad-x: 0.625rem;
+  --section-h: 2.25rem;   /* sidebar section header height */
+  --section-gap: 0.875rem;
+  --badge-h: 1.25rem;     /* count chip */
+  --badge-px: 0.3125rem;
+  --tooltip-gap: 0.5rem;  /* rail tooltip offset from the icon column */
+
+  /* ── Panel body + memory panel metrics ─────────────────────────────────────
+     The gap between a panel's chrome and the thing it is chrome *for*. The
+     file tree's `.haru-side-panel-body` and the memory sub-views both want one
+     gutter, and a sub-view that invents its own is what makes four panels in one
+     column read as four different applications. Layout only, like the block
+     above: every colour still comes from the overlays. */
+  --panel-pad: 0.75rem;
+  /* The memory panel's two horizontal control strips — its own header and the
+     graph toolbar — share one height, so switching sub-tabs does not change how
+     tall the chrome above the canvas is. */
+  --memory-bar-h: 2rem;
+  /* A memory card's own padding, and the gap between cards in a memory list.
+     The gap is deliberately under `--section-gap`: these are records in one
+     list, not sections of a document. */
+  --memory-card-pad: 0.625rem;
+  --memory-card-gap: 0.5rem;
+  /* ── Graph framing ────────────────────────────────────────────────────────
+     Read by `features/memory/graph/graphModel.ts` through the same hidden probe
+     the palette uses (canvas cannot resolve `var()`), so the numbers cytoscape
+     gets are the ones tokens.css declares. */
+  --graph-fit-pad: 1.75rem;      /* clearance between the drawing and the canvas edge */
+  --graph-solo-min-px: 3rem;     /* floor: smallest apparent size of a lone node */
+  --graph-solo-share: 0.28;      /* and a share of the canvas, so a bigger panel
+                                    gets a bigger node rather than the same speck */
+
+  /* ── File/folder glyph palette ──────────────────────────────────────────
+     MaterialIcons.tsx keeps ONE fixed hue per file/folder role: the palette is
+     data (which language, which role), not chrome, so it must not change with
+     the theme. The raw hues are all mid-light, though, and 11 of the 17 fall
+     under 3:1 against --bg-surface on every light theme — the glyphs vanish.
+     So each hue is mixed toward the theme's far pole: white on dark themes,
+     black on light ones. The mix runs in oklch, which scales lightness and
+     chroma together and therefore keeps the hue recognisable. The light-theme
+     values live in the grouped rule below the theme flavors. */
+  --glyph-keep: 90%;      /* share of the raw hue kept */
+  --glyph-shift-to: #ffffff;
+
+  /* ── Unified font scale (relative to --font-size-base) ── */
+  /* `--font-size-base` is the single knob for the whole app and the user picks
+     it anywhere from 9px to 22px (APP_FONT_SIZE_MIN/MAX). `3xs` is exactly the
+     base so the smallest role a label or a chip can take IS the user's chosen
+     size, which is what makes one control honest about the entire interface.
+     The steps above it are compressed rather than a textbook 1.25 ratio: with
+     the base that small, a geometric scale would push body copy and headings
+     into separate visual worlds instead of staying distinguishable. */
+  --font-size-base: 14px;
+  --font-3xs: var(--font-size-base);                              /* smallest role */
+  --font-2xs: calc(var(--font-size-base) * 1.0556);
+  --font-xs: calc(var(--font-size-base) * 1.1111);
+  --font-sm: calc(var(--font-size-base) * 1.1667);
+  --font-md: calc(var(--font-size-base) * 1.2222);
+  --font-lg: calc(var(--font-size-base) * 1.2778);
+  --font-xl: calc(var(--font-size-base) * 1.3333);
+  --font-2xl: calc(var(--font-size-base) * 1.4444);
+  --font-3xl: calc(var(--font-size-base) * 1.5556);
+  --font-4xl: calc(var(--font-size-base) * 1.7778);
+  /* Headline sizes, for the few places that genuinely need to be much larger
+     than body copy (settings section titles, the agent window's task heading). */
+  --font-5xl: calc(var(--font-size-base) * 2.0);
+  --font-6xl: calc(var(--font-size-base) * 2.3333);
+  /* Icon glyph boxes track the smallest text step rather than a fixed px, so
+     an icon in a button still lines up once the user scales the text up. */
+  --icon-xs: calc(var(--font-size-base) * 0.5);
+  --icon-sm: calc(var(--font-size-base) * 0.6);
+  --icon-md: calc(var(--font-size-base) * 0.7);
+  --icon-lg: calc(var(--font-size-base) * 0.85);
+}

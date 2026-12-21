@@ -1,0 +1,44 @@
+/* ADE stylesheet aggregator. Loads the design system, then every feature
+   file in the exact order the monolith used, so the cascade is unchanged.
+   Section order matters: later files intentionally refine earlier ones.
+   The design system import stays at the top of styles/shell.css. */
+
+@import './styles/shell.css';
+@import './styles/rail-base.css';
+@import './styles/canvas-home.css';
+@import './styles/composer.css';
+@import './styles/conversation.css';
+@import './styles/scheduled-tasks.css';
+@import './styles/right-dock.css';
+@import './styles/supervisor.css';
+@import './styles/responsive.css';
+@import './styles/chrome-polish.css';
+@import './styles/conversation-menus.css';
+@import './styles/history.css';
+@import './styles/rail-checkpoints.css';
+@import './styles/failure-banner.css';
+@import './styles/review-tab.css';
+@import './styles/browser-tab.css';
+@import './styles/reply-actions.css';
+@import './styles/home-suggestions.css';
+@import './styles/plan-gate.css';
+@import './styles/composer-branch.css';
+@import './styles/right-dock-polish.css';
+@import './styles/plan-preview.css';
+@import './styles/quote-drafts.css';
+@import './styles/new-tab.css';
+@import './styles/terminal-tab.css';
+@import './styles/checkpoints.css';
+@import './styles/composer-pickers.css';
+@import './styles/background-jobs.css';
+@import './styles/run-events.css';
+@import './styles/new-tab-dashboard.css';
+@import './styles/background-work.css';
+@import './styles/home-dashboard.css';
+@import './styles/message-navigator.css';
+@import './styles/new-session.css';
+@import './styles/session-target.css';
+@import './styles/project-picker.css';
+@import './styles/home-footer.css';
+@import './styles/split.css';
+@import './styles/capy.css';

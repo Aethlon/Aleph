@@ -1,0 +1,2293 @@
+/* Rail — dense, quiet project navigation. Augments the base agent-window
+   rules; every colour comes from a token or a color-mix of one. */
+
+/* ── Top: new conversation + view nav ────────────────────────────────────── */
+
+.haw-rail .haw-rail-top {
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.haw-rail {
+  width: 340px;
+  min-width: 340px;
+  border: 0;
+  background: var(--bg-deep);
+}
+
+/* The expanded rail shares the titlebar's 32px icon column. */
+.haw-rail:not(.haw-rail-collapsed) .haw-rail-top,
+.haw-rail:not(.haw-rail-collapsed) .haw-rail-scroll {
+  padding-left: 1.75rem;
+}
+
+.haw-rail:not(.haw-rail-collapsed) .haw-new-conversation {
+  padding-left: 4px;
+}
+
+.haw-rail-collapsed {
+  width: 64px;
+  min-width: 64px;
+}
+
+.haw-rail-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haw-rail .haw-new-conversation {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-card);
+  box-shadow: none;
+  font-size: var(--haw-fs-sm);
+  font-weight: 600;
+  transition:
+    background 0.14s ease-out,
+    border-color 0.14s ease-out,
+    color 0.14s ease-out;
+}
+
+.haw-rail .haw-new-conversation:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+}
+
+.haw-rail .haw-new-conversation:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-rail-aux {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition:
+    background 0.14s ease-out,
+    color 0.14s ease-out;
+}
+
+.haw-rail-aux:hover {
+  border-color: transparent;
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail-aux[aria-pressed='true'] {
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.haw-rail-aux:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-actions .haw-rail-search {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail:not(.haw-rail-collapsed) .haw-rail-actions .haw-new-conversation {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--haw-space-2);
+  justify-content: flex-start;
+  gap: 8px;
+  color: var(--text-main);
+}
+
+.haw-new-conversation-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  font-weight: 550;
+}
+
+.haw-workspace:not(.is-narrow) .haw-rail-shell .haw-rail .haw-rail-navitem {
+  height: 32px;
+  font-size: 13px;
+}
+
+.haw-workspace:not(.is-narrow) .haw-rail-navicon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.haw-workspace:not(.is-narrow) .haw-rail-shell .haw-rail .haw-rail-conv {
+  min-height: 32px;
+  padding-block: 3px;
+}
+
+.haw-workspace:not(.is-narrow) .haw-rail .haw-rail-conv-title {
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.haw-session-status {
+  padding: 6px 8px 4px;
+  font-size: var(--haw-fs-xs);
+  color: var(--text-dim);
+}
+
+.haw-rail .haw-bots-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.haw-bots-toggle[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+
+.haw-bots-working {
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+.haw-bot-stack:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 1px 6px 4px;
+}
+
+.haw-rail .haw-bot-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: color-mix(in srgb, var(--bg-card) 82%, var(--bg-surface));
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-main) 5%, transparent);
+  font-size: var(--haw-fs-sm);
+  padding: 0;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease-out,
+    border-color 0.14s ease-out,
+    background 0.14s ease-out;
+}
+
+.haw-rail .haw-bot-avatar:hover {
+  transform: translateY(-1px);
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg-card) 68%, var(--bg-surface));
+}
+
+.haw-rail .haw-bot-avatar[aria-current],
+.haw-rail .haw-bot-avatar[data-running] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-main) 5%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.haw-rail .haw-bot-avatar img,
+.haw-rail .haw-bot-avatar picture {
+  display: block;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.haw-rail .haw-bot-avatar.haw-bot-add {
+  border: 1px dashed var(--border-subtle);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haw-rail .haw-bot-avatar.haw-bot-add:hover {
+  border-color: var(--border);
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-bot-add:hover {
+  background: var(--overlay-pressed);
+}
+
+.haw-bot-avatar:is(:hover, :focus-visible, [aria-current]) {
+  z-index: 1;
+}
+
+.haw-bot-avatar:is(:focus-visible, [aria-current]),
+.haw-bots-toggle:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-rail .haw-bot-avatar .haw-run-dot.haw-run-live {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 2px var(--bg-deep);
+  z-index: 2;
+}
+
+.haw-rail-bots-only {
+  padding-inline: var(--haw-rail-pad);
+  overflow-y: auto;
+  padding-bottom: 80px;
+}
+
+.haw-workspace.is-narrow .haw-inbox-bots :is(.haw-bot-avatar, .haw-icon-btn, .haw-bots-toggle) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.haw-workspace.is-narrow .haw-bot-stack {
+  column-gap: 8px;
+}
+
+.haw-rail .haw-rail-nav {
+  gap: 3px;
+}
+
+.haw-rail .haw-rail-navitem {
+  height: 32px;
+  padding: 0 8px;
+  gap: 9px;
+  border-radius: var(--radius-input);
+  font-size: 13px;
+}
+
+.haw-rail-primary-nav {
+  padding: 0;
+}
+
+.haw-rail .haw-rail-navitem.haw-active {
+  background: color-mix(in srgb, var(--accent) 7%, var(--overlay-active));
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-navitem.haw-active .haw-rail-navicon {
+  color: var(--accent);
+}
+
+.haw-rail-navhint {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: -0.01em;
+}
+
+.haw-rail .haw-rail-badge {
+  height: 15px;
+  border: 1px solid var(--border-accent);
+  background: var(--accent-soft);
+  font-size: var(--font-3xs);
+}
+
+/* ── Scroll region + section header ──────────────────────────────────────── */
+
+.haw-rail .haw-rail-scroll {
+  padding: 0.25rem 0.625rem 0.5rem;
+}
+
+.haw-rail .haw-rail-section-head {
+  padding: 0.5rem 0.375rem 0.25rem;
+}
+
+.haw-rail .haw-rail-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haw-rail-section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.haw-rail-addproj {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Project groups ──────────────────────────────────────────────────────── */
+
+.haw-rail .haw-rail-group {
+  contain-intrinsic-size: auto 148px;
+}
+
+.haw-rail .haw-rail-group + .haw-rail-group {
+  margin-top: 2px;
+}
+
+.haw-rail-projrow {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 1px;
+  border-radius: var(--radius-input);
+  transition: background 0.12s ease-out;
+}
+
+.haw-rail-projrow:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-rail-projrow[data-active='true'] {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.haw-rail-projrow[data-active='true']:hover {
+  background: color-mix(in srgb, var(--accent) 4%, var(--overlay-hover));
+}
+
+.haw-rail .haw-rail-projhead {
+  flex: 1;
+  min-width: 0;
+  gap: 0.5rem;
+  min-height: 34px;
+  padding: 0.3125rem 0.375rem 0.3125rem 0.4375rem;
+  border-radius: var(--radius-input);
+  background: transparent;
+}
+
+.haw-rail .haw-rail-projhead:hover {
+  background: transparent;
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-projhead:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haw-rail-chev {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--text-faint);
+}
+
+.haw-rail-projmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 1px solid color-mix(in srgb, var(--text-main) 7%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--text-main) 5%, transparent);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* Project avatars use the shared 8-hue wheel; the active project keeps its
+   colour and gets a ring instead of turning accent-coloured. Tone fills for
+   the project mark and session letter badge are declared together below. */
+.haw-rail-projrow[data-active='true'] .haw-rail-projmark {
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* -- Recently opened ------------------------------------------------ */
+
+.haw-rail-recent-section {
+  padding-bottom: 0.25rem;
+}
+
+.haw-rail-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.haw-rail-recent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 30px;
+  padding: 0.25rem 0.4375rem;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-rail-recent:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail-recent.haw-selected {
+  background: color-mix(in srgb, var(--accent) 7%, var(--overlay-active));
+  color: var(--text-main);
+}
+
+.haw-rail-recent-dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  border-radius: 50%;
+}
+
+.haw-rail-recent-dot[data-tone='1'] { background: var(--avatar-1); }
+.haw-rail-recent-dot[data-tone='2'] { background: var(--avatar-2); }
+.haw-rail-recent-dot[data-tone='3'] { background: var(--avatar-3); }
+.haw-rail-recent-dot[data-tone='4'] { background: var(--avatar-4); }
+.haw-rail-recent-dot[data-tone='5'] { background: var(--avatar-5); }
+.haw-rail-recent-dot[data-tone='6'] { background: var(--avatar-6); }
+.haw-rail-recent-dot[data-tone='7'] { background: var(--avatar-7); }
+.haw-rail-recent-dot[data-tone='8'] { background: var(--avatar-8); }
+
+.haw-rail-recent .haw-rail-conv-title {
+  font-size: var(--haw-fs-sm);
+  font-weight: 450;
+}
+
+.haw-rail-recent .haw-rail-conv-time {
+  font-size: var(--font-3xs);
+}
+
+.haw-rail-recent .haw-run-dot {
+  margin-left: auto;
+}
+
+.haw-rail .haw-rail-projname {
+  color: var(--text-muted);
+  font-size: calc(var(--haw-fs-md) + 1px);
+  font-weight: 600;
+}
+
+.haw-rail-projrow[data-active='true'] .haw-rail-projname {
+  color: var(--text-main);
+}
+
+.haw-rail-projstate {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.haw-rail-projcount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--text-main) 5%, transparent);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1;
+}
+
+.haw-rail-projadd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition:
+    opacity 0.12s ease-out,
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-rail-projrow:hover .haw-rail-projadd,
+.haw-rail-projrow:focus-within .haw-rail-projadd {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.haw-rail-projadd:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-rail-projadd:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Hover tooltips are the custom TooltipLayer (data-tip), never native title. */
+@media (hover: none) {
+  .haw-rail-projadd {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ── Conversation rows ───────────────────────────────────────────────────── */
+
+.haw-rail-conv-list {
+  position: relative;
+  margin-top: 1px;
+}
+
+.haw-rail-conv-list::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 5px;
+  left: 12px;
+  width: 1px;
+  background: color-mix(in srgb, var(--text-main) 6%, transparent);
+  pointer-events: none;
+}
+
+.haw-rail .haw-rail-conv {
+  gap: 8px;
+  min-height: 32px;
+  padding: 3px 6px 3px 5px;
+  border-radius: var(--radius-input);
+}
+
+/* The row body and the delete action are siblings. The body fills the row; the
+   action sits outside it so keyboard focus never lands inside another button. */
+.haw-rail .haw-rail-conv-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-rail .haw-rail-conv-main:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.haw-rail .haw-rail-conv.haw-indented {
+  width: calc(100% - 1.125rem);
+  margin-left: 1.125rem;
+}
+
+.haw-rail .haw-rail-conv.haw-selected {
+  background: color-mix(in srgb, var(--accent) 8%, var(--overlay-active));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-conv.haw-selected::before {
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+.haw-rail-conv-lead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+  flex-shrink: 0;
+}
+
+.haw-rail-project-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* A real favicon replaces the letter, inset so it reads at 22px. */
+.haw-rail-project-icon--image {
+  padding: 2px;
+  overflow: hidden;
+}
+
+.haw-rail-project-icon--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Project letter badges (header mark + session row icon) use the shared 8-hue
+   avatar wheel. Mixing each hue toward the rail surface keeps the hue identity
+   while giving --text-main >= 4.5:1 on every tone: dark themes keep a deeper
+   fill with light letters, light themes a softer tint with dark letters. */
+.haw-rail-projmark[data-tone],
+.haw-rail-project-icon[data-tone] {
+  --rail-badge-share: 60%;
+  border-color: transparent;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--rail-badge-hue) var(--rail-badge-share), var(--bg-deep));
+}
+
+.haw-rail-projmark[data-tone='1'],
+.haw-rail-project-icon[data-tone='1'] { --rail-badge-hue: var(--avatar-1); }
+.haw-rail-projmark[data-tone='2'],
+.haw-rail-project-icon[data-tone='2'] { --rail-badge-hue: var(--avatar-2); }
+.haw-rail-projmark[data-tone='3'],
+.haw-rail-project-icon[data-tone='3'] { --rail-badge-hue: var(--avatar-3); }
+.haw-rail-projmark[data-tone='4'],
+.haw-rail-project-icon[data-tone='4'] { --rail-badge-hue: var(--avatar-4); }
+.haw-rail-projmark[data-tone='5'],
+.haw-rail-project-icon[data-tone='5'] { --rail-badge-hue: var(--avatar-5); }
+.haw-rail-projmark[data-tone='6'],
+.haw-rail-project-icon[data-tone='6'] { --rail-badge-hue: var(--avatar-6); }
+.haw-rail-projmark[data-tone='7'],
+.haw-rail-project-icon[data-tone='7'] { --rail-badge-hue: var(--avatar-7); }
+.haw-rail-projmark[data-tone='8'],
+.haw-rail-project-icon[data-tone='8'] { --rail-badge-hue: var(--avatar-8); }
+
+:is(
+  [data-theme-mode='light'],
+  .theme-light,
+  .theme-sand,
+  .theme-opencode-light,
+  .theme-nord-light,
+  .theme-solarized-light,
+  .theme-github-light,
+  .theme-catppuccin-latte,
+  .theme-tokyo-day,
+  .theme-rose-pine-dawn,
+  .theme-gruvbox-light,
+  .theme-custom-light
+) :is(.haw-rail-projmark[data-tone], .haw-rail-project-icon[data-tone]) {
+  --rail-badge-share: 18%;
+}
+
+.haw-rail-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  margin: 0;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-card);
+  color: var(--text-faint);
+}
+
+.haw-rail-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+}
+
+.haw-rail-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+}
+
+.haw-rail-search input::placeholder {
+  color: var(--text-faint);
+}
+
+.haw-rail-conv-marker {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  opacity: 0.45;
+}
+
+.haw-rail .haw-rail-conv-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, var(--text-main) 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, var(--text-main) 82%, transparent 100%);
+}
+
+.haw-rail-conv-tail {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.haw-rail .haw-rail-conv-time {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  opacity: 0.85;
+}
+
+.haw-rail .haw-rail-queued {
+  padding: 0 5px;
+  border: 1px solid var(--border-accent);
+  background: var(--accent-soft);
+  font-size: var(--font-3xs);
+}
+
+.haw-rail .haw-rail-worktree {
+  color: var(--accent);
+  opacity: 0.65;
+}
+
+/* ── Status dots: live, queued, unread ───────────────────────────────────── */
+
+.haw-rail .haw-run-dot {
+  width: 5px;
+  height: 5px;
+  min-width: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  opacity: 0.55;
+}
+
+.haw-rail .haw-run-dot.haw-run-live {
+  background: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.haw-rail .haw-run-dot.haw-run-pending {
+  background: var(--warning);
+  opacity: 0.9;
+}
+
+.haw-rail .haw-run-dot.haw-run-unread {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  opacity: 1;
+}
+
+.haw-rail .haw-rail-conv[data-state='running'] .haw-rail-conv-title,
+.haw-rail .haw-rail-conv[data-state='pending'] .haw-rail-conv-title {
+  color: var(--text-main);
+}
+
+/* ── See all + empty ─────────────────────────────────────────────────────── */
+
+.haw-rail .haw-rail-seeall {
+  width: calc(100% - 1.125rem);
+  margin-left: 1.125rem;
+  padding: 3px 6px 3px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+}
+
+.haw-rail .haw-rail-seeall:hover {
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0.875rem 0.5rem;
+}
+
+.haw-rail-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-panel) 42%, transparent);
+  color: var(--text-faint);
+}
+
+.haw-rail .haw-rail-empty strong {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haw-rail-empty-hint {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+/* ── Compact footer ──────────────────────────────────────────────────────── */
+
+.haw-rail .haw-rail-bottom {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  margin-top: auto;
+  padding: 0.625rem 0.875rem 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--text-main) 5%, transparent);
+}
+
+.haw-rail-utility-nav {
+  padding: 0;
+}
+
+.haw-rail-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 0.25rem;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  white-space: nowrap;
+}
+
+.haw-rail-foot-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-faint);
+}
+
+.haw-rail-foot-stat > svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.haw-rail-foot-divider {
+  width: 1px;
+  height: 9px;
+  background: color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.haw-rail-foot-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.haw-rail .haw-rail-settings {
+  flex: none;
+  height: 32px;
+  gap: 8px;
+  padding: 0 0.5rem;
+  border-radius: var(--radius-input);
+  font-size: 13px;
+}
+
+.haw-rail .haw-rail-settings:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── Collapsed strip ─────────────────────────────────────────────────────── */
+
+.haw-rail.haw-rail-collapsed .haw-rail-top {
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.375rem 0.5rem;
+}
+
+.haw-rail.haw-rail-collapsed .haw-rail-bottom {
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.haw-rail.haw-rail-collapsed .haw-rail-navitem {
+  width: 40px;
+  height: 32px;
+  border-radius: var(--radius-input);
+}
+
+.haw-rail button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-rail *,
+  .haw-rail *::before,
+  .haw-rail *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* -- Larger rail type and the reference-style footer --------------------- */
+
+.haw-rail-recent-section {
+  display: none;
+}
+
+.haw-rail-section-label {
+  font-size: var(--haw-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.haw-rail-projname {
+  font-size: calc(var(--haw-fs-md) + 1px);
+  font-weight: 600;
+}
+
+.haw-rail-projhead {
+  cursor: pointer;
+}
+
+.haw-rail-chev {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.haw-rail-chev:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail-conv {
+  position: relative;
+  min-height: 32px;
+}
+
+.haw-rail-conv-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haw-rail-conv-time {
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.haw-rail-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-rail-footer-item:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* Collapsed rail peeks over the canvas instead of squeezing it. */
+.haw-rail-collapsed.haw-rail-peek {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 340px;
+  min-width: 340px;
+  z-index: 60;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--bg-deep) 65%, transparent);
+}
+
+
+/* Session row close control: hides the row without deleting it or stopping a
+   live run. Permanent deletion lives in the row context menu. */
+.haw-rail .haw-rail-conv:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* The row itself is no longer focusable; keep its focus ring off. */
+.haw-rail .haw-rail-conv:focus {
+  outline: none;
+}
+
+.haw-rail .haw-rail-conv-close {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition:
+    opacity 0.12s ease,
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.haw-rail .haw-rail-conv:hover .haw-rail-conv-close,
+.haw-rail .haw-rail-conv-close:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* No hover on touch devices: keep it reachable on the open session. */
+@media (hover: none) {
+  .haw-rail .haw-rail-conv.haw-selected .haw-rail-conv-close {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.haw-rail .haw-rail-conv-close:hover {
+  color: var(--text-main);
+  background: var(--overlay-active);
+}
+
+.haw-rail-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg-base) 66%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.haw-rail-dialog {
+  width: min(470px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--radius-container);
+  background: var(--bg-panel);
+  box-shadow: var(--dock-ring), var(--dock-shadow);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haw-rail-dialog h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.haw-rail-dialog p {
+  margin: 10px 0 0;
+  color: var(--text-dim);
+  font-size: var(--haw-fs-sm);
+  line-height: 1.55;
+}
+
+.haw-rail-dialog-session {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: var(--haw-fs-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-dialog-error {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  color: var(--error);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.45;
+}
+
+.haw-rail-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.haw-rail-dialog-actions button {
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-input);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.13s ease,
+    border-color 0.13s ease,
+    opacity 0.13s ease;
+}
+
+.haw-rail-dialog-cancel {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.haw-rail-dialog-cancel:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail-dialog-delete {
+  border: 1px solid color-mix(in srgb, var(--error) 42%, transparent);
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.haw-rail-dialog-delete:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 20%, transparent);
+}
+
+.haw-rail-dialog-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ── History: one mixed list of sessions, chats and rooms ────────────────── */
+
+.haw-rail-history {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 1px;
+  min-width: 0;
+}
+
+.haw-rail-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv--chat {
+  min-height: 32px;
+  padding-block: 3px;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv--chat .haw-rail-conv-title {
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.haw-rail-chat-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-rail-conv--chat:hover .haw-rail-chat-bubble,
+.haw-rail-conv--chat.haw-selected .haw-rail-chat-bubble {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+/* Rooms ride the same row as a conversation: same lead, title and tail, so
+   sessions, chats and rooms line up in one History list. The room mark carries
+   the status tone; a running room shows ProgressDots instead of a dot. */
+.haw-rail-room-bubble[data-tone='running'] { color: var(--accent); }
+.haw-rail-room-bubble[data-tone='verifying'] { color: var(--info); }
+.haw-rail-room-bubble[data-tone='blocked'] { color: var(--warning); }
+.haw-rail-room-bubble[data-tone='completed'] { color: var(--success); }
+.haw-rail-room-bubble[data-tone='failed'] { color: var(--error); }
+
+.haw-rail-room-state {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.haw-rail-room-state[data-tone='running'] { background: var(--accent); }
+.haw-rail-room-state[data-tone='verifying'] { background: var(--info); }
+.haw-rail-room-state[data-tone='blocked'] { background: var(--warning); }
+.haw-rail-room-state[data-tone='completed'] { background: var(--success); }
+.haw-rail-room-state[data-tone='failed'] { background: var(--error); }
+
+/* Multi-agent rooms show a stacked avatar cluster in place of the generic room
+   glyph; DM rows show the single agent's avatar. */
+.haw-rail-conv--room-group .haw-rail-conv-lead {
+  width: 44px;
+  min-width: 44px;
+}
+
+.haw-rail-room-avatars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 22px;
+}
+
+.haw-rail-room-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -8px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+  box-shadow: 0 0 0 2px var(--bg-deep);
+}
+
+.haw-rail-room-avatar:first-child {
+  margin-left: 0;
+}
+
+.haw-rail-room-avatar > picture {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.haw-rail-room-avatar img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.haw-rail-room-avatars--single .haw-rail-room-avatar {
+  width: 22px;
+  height: 22px;
+  margin-left: 0;
+}
+
+.haw-rail-room-avatar-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  min-width: 18px;
+  margin-left: -7px;
+  padding: 0 3px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--text-main) 12%, var(--bg-card));
+  box-shadow: 0 0 0 2px var(--bg-deep);
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+/* ── Profile footer ──────────────────────────────────────────────────────── */
+
+.haw-rail-footer-wrap {
+  position: relative;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-rail-footer {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-top: 0;
+  flex-shrink: 0;
+}
+
+.haw-rail-profile {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+
+.haw-rail-profile:hover,
+.haw-rail-profile[aria-expanded='true'] {
+  background: var(--overlay-hover);
+}
+
+.haw-rail-profile:focus-visible {
+  outline: 1px solid var(--border-strong);
+  outline-offset: 1px;
+}
+
+.haw-rail-profile-caret {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: color 0.12s ease-out;
+}
+
+.haw-rail-profile:hover .haw-rail-profile-caret,
+.haw-rail-profile[aria-expanded='true'] .haw-rail-profile-caret {
+  color: var(--text-muted);
+}
+
+.haw-rail-profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-main) 8%, var(--bg-card));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.haw-rail-profile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haw-rail-profile-name {
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-profile-sub {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-profile-id {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer drop-up: aligned to the sidebar edges above the account chip. */
+.haw-rail-account {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% + 6px);
+  z-index: 60;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-panel, var(--bg-card));
+  box-shadow:
+    0 18px 40px -18px color-mix(in srgb, var(--bg-deep) 70%, transparent),
+    0 2px 8px color-mix(in srgb, var(--bg-deep) 28%, transparent);
+  font-family: var(--font-sans);
+  transform-origin: bottom left;
+  animation: haw-rail-account-in 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes haw-rail-account-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.haw-rail-account-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haw-rail-account-identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-rail-account-name {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-account-email {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-account-id {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail-account-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 4px;
+}
+
+.haw-rail-account-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--border-subtle);
+}
+
+.haw-rail-account-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 450;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haw-rail-account-item:hover,
+.haw-rail-account-item:focus-visible {
+  background: var(--overlay-hover);
+}
+
+.haw-rail-account-item:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.haw-rail-account-item.is-danger {
+  color: var(--error);
+}
+
+.haw-rail-account-item.is-danger:hover,
+.haw-rail-account-item.is-danger:focus-visible {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.haw-rail-account-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.haw-rail-account-item.is-danger .haw-rail-account-icon {
+  color: var(--error);
+}
+
+.haw-rail-account-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-workspace.is-narrow .haw-rail-shell .haw-rail .haw-rail-conv.haw-rail-conv--chat,
+.haw-workspace.is-narrow .haw-rail-shell .haw-rail .haw-rail-conv.haw-rail-conv--room {
+  min-height: 44px;
+  padding-block: 6px;
+}
+
+/* -- Final sidebar polish: borderless, image-2-style navigation ---------- */
+
+.haw-workspace .haw-rail-shell .haw-rail {
+  border-right: 0;
+  box-shadow: none;
+}
+
+.haw-rail .haw-rail-top {
+  padding: 6px 10px 2px;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-top {
+  padding: 6px 10px 2px;
+}
+
+.haw-rail-primary-nav {
+  gap: 1px;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-navitem {
+  height: 32px;
+  padding: 0 8px;
+  gap: 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--text-muted);
+}
+
+.haw-rail .haw-rail-navitem:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-navitem.haw-active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-navitem.haw-active .haw-rail-navicon {
+  color: var(--text-main);
+}
+
+/* New session is an action, not a selected view: it stays unhighlighted until
+   hovered, so the only resting wash in the nav is the active view. */
+.haw-rail .haw-rail-navitem--new {
+  margin: 1px 0 3px;
+  background: transparent;
+  color: var(--text-main);
+  font-weight: 550;
+}
+
+.haw-rail .haw-rail-navitem--new:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-rail .haw-rail-navicon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+}
+
+.haw-rail .haw-rail-navicon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.haw-rail-search-wrap {
+  padding: 2px 0 4px;
+}
+
+.haw-rail .haw-rail-search {
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--overlay-hover);
+  box-shadow: none;
+}
+
+.haw-rail .haw-rail-search:focus-within {
+  background: var(--overlay-active);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.haw-rail-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.haw-rail-search-clear:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-rail .haw-rail-scroll,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-scroll {
+  border-top: 0;
+  padding: 2px 10px 10px;
+}
+
+.haw-rail .haw-rail-section-head,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-section-head {
+  padding: 6px 6px 2px;
+  border: 0;
+}
+
+.haw-rail .haw-rail-section-label {
+  color: var(--text-dim);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.haw-rail .haw-rail-conv-list::before,
+.haw-rail .haw-rail-conv.haw-selected::before {
+  display: none;
+}
+
+.haw-rail .haw-rail-conv,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv {
+  min-height: 32px;
+  padding: 3px 6px;
+  gap: 8px;
+  border-radius: 9px;
+}
+
+.haw-rail .haw-rail-conv:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-rail .haw-rail-conv.haw-selected,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv.haw-selected {
+  background: var(--overlay-active);
+  box-shadow: none;
+}
+
+.haw-rail-conv-lead {
+  width: 22px;
+  min-width: 22px;
+}
+
+.haw-rail-project-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.haw-rail-chat-bubble {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-main) 7%, transparent);
+  color: var(--text-muted);
+}
+
+.haw-rail .haw-rail-conv-title,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv--chat .haw-rail-conv-title {
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-conv--chat {
+  min-height: 32px;
+  padding-block: 3px;
+}
+
+.haw-rail-footer {
+  border-top: 0;
+  padding: 6px 10px 8px;
+}
+
+.haw-rail-profile-avatar {
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--text-main) 8%, var(--bg-card));
+}
+
+.haw-rail .haw-bot-avatar:not(.haw-bot-add) {
+  border: none;
+  background: transparent;
+}
+
+/* -- History rows (image-style): rounded card, brand tile, minimal lattice -- */
+
+.haw-rail-history-list {
+  gap: 2px;
+}
+
+/* History rows stay unhighlighted at rest; only the selected row keeps the
+   wash, so a scan of the list has no persistent card fill on every row. */
+.haw-rail .haw-rail-history-list .haw-rail-conv,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv {
+  min-height: 32px;
+  padding: 3px 6px;
+  gap: 8px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  transition: background 0.12s ease-out;
+}
+
+/* Hover is a subtle affordance on inactive rows only. The workspace-scoped
+   selector matches the resting rule's specificity so the wash actually paints,
+   and `:not(.haw-selected)` keeps the selected row's accent wash intact. */
+.haw-rail .haw-rail-history-list .haw-rail-conv:hover:not(.haw-selected) {
+  background: color-mix(in srgb, var(--text-main) 9%, transparent);
+}
+
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv:hover:not(.haw-selected) {
+  background: color-mix(in srgb, var(--text-main) 9%, transparent);
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv.haw-selected,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv.haw-selected {
+  background: color-mix(in srgb, var(--accent) 10%, var(--overlay-active));
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* History rows show a two-line title + context, with the timestamp at right,
+   so past sessions, chats and rooms read like a real activity log. */
+.haw-rail-conv-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haw-rail-conv-copy .haw-rail-conv-title {
+  flex: none;
+  width: 100%;
+}
+
+.haw-rail-conv-sub {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-time {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* Compact Crew notification strip: avatars only, with unread count badges.
+   The expanded text stack was removed so the rail stays quiet. */
+.haw-rail .haw-crew-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 8px 8px;
+}
+
+.haw-crew-strip[hidden] {
+  display: none;
+}
+
+.haw-crew-empty {
+  margin: 0;
+  padding: 3px 2px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.haw-crew-avatar-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haw-crew-avatar-btn:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-crew-avatar-btn.is-selected,
+.haw-crew-avatar-btn[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border-subtle));
+  background: var(--overlay-active);
+}
+
+.haw-crew-avatar-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-crew-avatar-btn[data-disabled] {
+  opacity: 0.55;
+}
+
+.haw-crew-avatar-btn picture img {
+  border-radius: 11px;
+}
+
+.haw-crew-room-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+  color: var(--accent);
+}
+
+.haw-crew-room-icon[data-tone='blocked'] {
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface));
+}
+
+.haw-crew-room-icon[data-tone='completed'] {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, var(--bg-surface));
+}
+
+.haw-crew-room-icon[data-tone='failed'] {
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 14%, var(--bg-surface));
+}
+
+.haw-crew-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  border: 1px solid var(--bg-deep);
+  background: color-mix(in srgb, var(--accent) 45%, var(--bg-deep));
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 1px var(--bg-deep);
+}
+
+.haw-captain-time {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-project-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-chat-bubble {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+/* The running marker is a quiet monochrome grid, not a pill with a glow. */
+.haw-rail .haw-rail-conv-tail .haru-lattice {
+  --lattice-tone: var(--text-main);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.haw-rail .haw-rail-conv-tail .haru-lattice .haru-lattice-cell {
+  background: color-mix(in srgb, var(--text-main) 16%, transparent);
+  box-shadow: none;
+  opacity: 0.45;
+  transform: none;
+}
+
+.haw-rail .haw-rail-conv-tail .haru-lattice .haru-lattice-cell[data-active='1'],
+.haw-rail .haw-rail-conv-tail .haru-lattice .haru-lattice-cell[data-active='2'] {
+  background: var(--text-main);
+  color: var(--text-main);
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  animation: haw-rail-lattice-wave calc(1.35s * var(--loader-motion-scale, 1)) ease-in-out infinite;
+  animation-delay: calc(var(--cell-order, 0) * 55ms);
+}
+
+.haw-rail .haw-rail-conv-tail .haru-lattice[data-reduced='true'] .haru-lattice-cell {
+  animation: none;
+}
+
+@keyframes haw-rail-lattice-wave {
+  0%, 100% { opacity: 0.22; }
+  45% { opacity: 0.95; }
+}
+
+/* Hovering a history row swaps the status mark for the close control. The
+   control floats over the tail so rows keep one right edge. */
+.haw-rail .haw-rail-history-list .haw-rail-conv-close {
+  position: absolute;
+  /* The row's own 3px vertical padding defines the content box; spanning it
+     (instead of top:50% + translateY) keeps the X centered with the tail even
+     when the row grows to two lines. */
+  top: 3px;
+  bottom: 3px;
+  right: 6px;
+  z-index: 2;
+  width: 24px;
+  height: auto;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv:not(.haw-rail-conv--room):is(:hover, :has(.haw-rail-conv-close:focus-visible)) .haw-rail-conv-tail {
+  opacity: 0;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail {
+  transition: opacity 0.1s ease-out;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-close:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haw-rail-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.haw-rail .haw-rail-bottom,
+.haw-rail-foot-divider {
+  border-top: 0;
+}
+
+/* -- History thread rows: airy, minimal, new-theme selected state ---------- */
+
+.haw-rail .haw-rail-history-list {
+  gap: 6px;
+  padding: 2px 0 4px;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv {
+  min-height: 44px;
+  padding: 6px 8px;
+  gap: 10px;
+  border-radius: 10px;
+  background: transparent;
+  transition:
+    background 0.16s ease-out,
+    box-shadow 0.16s ease-out;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv:hover:not(.haw-selected),
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv:hover:not(.haw-selected) {
+  background: var(--overlay-hover);
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv.haw-selected,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv.haw-selected {
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-lead {
+  width: 26px;
+  min-width: 26px;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-project-icon,
+.haw-rail .haw-rail-history-list .haw-rail-chat-bubble {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-project-icon--image {
+  padding: 2px;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-title {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 24px;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-time {
+  font-size: 10.5px;
+}
+
+/* Running thread: compact accent lattice at the right edge. */
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail .haru-lattice {
+  --lattice-tone: var(--accent);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail .haru-lattice .haru-lattice-cell {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  opacity: 0.5;
+  transform: none;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail .haru-lattice .haru-lattice-cell[data-active='1'],
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail .haru-lattice .haru-lattice-cell[data-active='2'] {
+  background: var(--accent);
+  color: var(--accent);
+  opacity: 0.95;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Close control: only on hover/focus, quiet and centered in the row. */
+.haw-rail .haw-rail-history-list .haw-rail-conv-close {
+  top: 6px;
+  bottom: 6px;
+  right: 8px;
+  width: 26px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-close:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+/* Final thread row pass: single-line title, big glyph, right-aligned lattice. */
+.haw-rail .haw-rail-history-list .haw-rail-conv,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv {
+  min-height: 40px;
+  padding: 5px 8px;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-copy {
+  gap: 0;
+}
+
+/* Right-edge alignment: tail (time/lattice) and close share one centered slot. */
+.haw-rail .haw-rail-history-list .haw-rail-conv,
+.haw-workspace .haw-rail-shell .haw-rail .haw-rail-history-list .haw-rail-conv {
+  padding-right: 42px;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-tail {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  min-width: 34px;
+  justify-content: center;
+  gap: 0;
+  pointer-events: none;
+}
+
+.haw-rail .haw-rail-history-list .haw-rail-conv-close {
+  right: 4px;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+@media (hover: none) {
+  .haw-rail .haw-rail-history-list .haw-rail-conv.haw-selected .haw-rail-conv-tail {
+    opacity: 0;
+  }
+}

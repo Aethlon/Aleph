@@ -1,0 +1,1275 @@
+/* First-run provider setup — one quiet band in the agent window.
+   The band is the only composition on the surface: a headline, a compact
+   provider row, and the two exits. Provider auth opens in a focused dialog so
+   the first view never grows a detail card. */
+
+.frp-screen {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(36px, 8vh, 96px) clamp(18px, 4vw, 52px);
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.frp-band {
+  width: min(100%, 1120px);
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.frp-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 14px;
+  text-align: center;
+}
+
+.frp-title {
+  margin: 0;
+  font-size: var(--font-2xl);
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+}
+
+.frp-subtitle {
+  margin: 0;
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+.frp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-auto-rows: 96px;
+  gap: 8px;
+  transition:
+    grid-auto-rows 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.frp-tile {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 11px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    padding 0.22s ease;
+}
+
+
+.frp-tile:hover {
+  background: var(--overlay-hover);
+  border-color: var(--border);
+}
+
+.frp-tile[data-active] {
+  background: var(--overlay-active);
+  border-color: var(--border-strong);
+}
+
+.frp-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.frp-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.frp-tile-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--text-muted);
+}
+
+.frp-tile[data-active] .frp-tile-mark {
+  color: var(--text-main);
+}
+
+.frp-tile-glyph {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.frp-tile-glyph[data-tone='success'],
+.frp-tile-action[data-tone='success'] {
+  color: var(--success);
+}
+
+.frp-tile-glyph[data-tone='warning'],
+.frp-tile-action[data-tone='warning'] {
+  color: var(--warning);
+}
+
+.frp-tile-glyph[data-tone='danger'],
+.frp-tile-action[data-tone='danger'] {
+  color: var(--danger);
+}
+
+.frp-tile-name {
+  font-size: var(--font-xs);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frp-tile-action {
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+
+/* READY: the grid stays operable but steps back. Rows shrink instead of the
+   section unmounting, so the band settles by animation rather than a jump and
+   keyboard users keep the same tab stops. */
+.frp-band[data-state='ready'] .frp-grid {
+  grid-auto-rows: 56px;
+  opacity: 0.55;
+}
+
+.frp-band[data-state='ready'] .frp-grid:hover,
+.frp-band[data-state='ready'] .frp-grid:focus-within {
+  opacity: 0.92;
+}
+
+.frp-band[data-state='ready'] .frp-tile {
+  padding: 8px 10px;
+}
+
+.frp-band[data-state='ready'] .frp-tile-action {
+  display: none;
+}
+
+.frp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.frp-foot-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+.frp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.frp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+.frp-link:hover {
+  color: var(--text-main);
+}
+
+.frp-link:focus-visible,
+.frp-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.frp-btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.frp-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.frp-btn.ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.frp-btn.ghost:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.frp-btn.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-fg);
+}
+
+.frp-btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--text-main));
+}
+
+.frp-btn.primary:disabled {
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+/* ── Ready ──────────────────────────────────────────────────────────────── */
+
+.frp-ready {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--success) 28%, var(--border-subtle));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--success) 6%, transparent);
+  overflow: hidden;
+}
+
+.frp-ready-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-main);
+}
+
+.frp-ready-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.frp-ready-name {
+  font-size: var(--font-2xs);
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+.frp-ready-note {
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+.frp-ready-check {
+  margin-left: auto;
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+/* ── Found on this computer ──────────────────────────────────────────────── */
+
+.frp-found {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-surface) 45%, transparent);
+}
+
+.frp-found-title {
+  margin: 0;
+  font-size: var(--font-3xs);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.frp-found-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.frp-found-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 26px;
+}
+
+.frp-found-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.frp-found-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.frp-found-label {
+  font-size: var(--font-2xs);
+  font-weight: 400;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frp-found-path {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frp-found-use {
+  margin-left: auto;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.frp-found-use:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--text-main));
+  border-color: transparent;
+}
+
+.frp-found-use:disabled {
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.frp-found-use:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Detection-only hint: one line, full text on title. */
+.frp-found-hint {
+  margin-left: auto;
+  min-width: 0;
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  color: var(--text-dim);
+  text-align: right;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frp-found-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 0 0;
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  color: var(--danger);
+  line-height: 1.45;
+}
+
+.frp-found-error span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Focused provider dialog ─────────────────────────────────────────────── */
+
+.frp-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.frp-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 24px;
+}
+
+.frp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+.frp-back:hover {
+  color: var(--text-main);
+}
+
+.frp-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.frp-dialog-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-hover);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.frp-dialog-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.frp-dialog-heading h2 {
+  margin: 0;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.frp-dialog-status {
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+.frp-dialog-status[data-tone='success'] {
+  color: var(--success);
+}
+
+.frp-dialog-status[data-tone='warning'] {
+  color: var(--warning);
+}
+
+.frp-dialog-status[data-tone='danger'] {
+  color: var(--danger);
+}
+
+.frp-dialog-guidance {
+  margin: 0;
+  font-size: var(--font-2xs);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.frp-dialog-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  font-size: var(--font-3xs);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.frp-dialog-detail[data-tone='success'] {
+  color: var(--success);
+}
+
+.frp-dialog-detail[data-tone='warning'] {
+  color: var(--warning);
+}
+
+.frp-dialog-detail[data-tone='danger'] {
+  color: var(--danger);
+}
+
+.frp-dialog-detail[data-tone='neutral'] {
+  color: var(--text-dim);
+}
+
+.frp-dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.frp-dialog .frp-account {
+  margin-top: 1px;
+}
+
+.frp-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 700px) {
+  .frp-screen {
+    align-items: flex-start;
+    padding: 34px 14px 40px;
+  }
+
+  .frp-band {
+    gap: 22px;
+  }
+
+  .frp-intro {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .frp-grid {
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    grid-auto-rows: 92px;
+  }
+
+  .frp-found-row {
+    flex-wrap: wrap;
+  }
+
+  .frp-found-hint {
+    flex-basis: 100%;
+    margin-left: 22px;
+    text-align: left;
+  }
+
+  .frp-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .frp-foot-note {
+    order: 2;
+  }
+
+  .frp-actions {
+    align-self: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frp-grid,
+  .frp-tile,
+  .frp-link,
+  .frp-btn,
+  .frp-back,
+  .frp-found-use {
+    transition: none;
+  }
+}
+
+.frp-sharing {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 8px 2px;
+  color: var(--text-dim);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.frp-sharing input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.frp-sharing strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.frp-sharing small {
+  display: block;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ── Stepped first-run onboarding (plain full-screen) ───────────────────── */
+
+.frp-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  align-items: flex-start;
+  background: var(--bg-deep);
+}
+
+.frp-wizard {
+  width: min(100%, 960px);
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.frp-wizard-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.frp-wizard-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.frp-wizard-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--text-main), var(--text-dim));
+}
+
+.frp-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frp-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.frp-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.frp-step.is-current {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-subtle));
+  color: var(--text-main);
+}
+
+.frp-step.is-current .frp-step-index {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.frp-step.is-done .frp-step-index {
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+}
+
+.frp-wizard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.frp-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.frp-step-eyebrow {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.frp-wizard .frp-title {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 300;
+  text-align: left;
+}
+
+.frp-wizard .frp-subtitle {
+  max-width: 640px;
+  font-size: var(--font-sm);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.frp-mode-row {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+}
+
+.frp-mode-btn {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.frp-mode-btn:hover {
+  color: var(--text-main);
+}
+
+.frp-mode-btn[aria-pressed='true'] {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.frp-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.frp-theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.frp-theme-card:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+}
+
+.frp-theme-card[data-active] {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: var(--overlay-active);
+}
+
+.frp-theme-swatches {
+  display: flex;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+
+.frp-theme-swatches > span {
+  flex: 1;
+}
+
+.frp-theme-name {
+  font-size: var(--font-xs);
+  font-weight: 500;
+}
+
+.frp-theme-mode {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+}
+
+.frp-wizard-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.frp-wizard-actions .frp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.frp-actions-spacer {
+  flex: 1;
+}
+
+/* Embedded provider step inside the wizard */
+.frp-provider-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.frp-band.frp-embedded {
+  width: 100%;
+  margin: 0;
+  gap: 16px;
+}
+
+.frp-band.frp-embedded .frp-grid {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.frp-band.frp-embedded .frp-foot {
+  padding-top: 4px;
+}
+
+.frp-quiet {
+  margin: 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+/* Local model detection */
+.frp-local {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+}
+
+.frp-local-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.frp-local-title {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.frp-local-sub {
+  margin: 3px 0 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.frp-local-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.frp-local-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+
+.frp-local-copy {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.frp-local-copy strong {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 550;
+}
+
+.frp-local-path {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frp-local-select {
+  height: 30px;
+  max-width: 220px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+}
+
+.frp-local-use {
+  height: 30px;
+  padding: 0 12px;
+}
+
+.frp-local-note,
+.frp-local-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.frp-local-note {
+  color: var(--success);
+}
+
+.frp-local-error {
+  color: var(--danger);
+}
+
+/* First Crew step */
+.frp-crew-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.frp-crew-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 138px;
+}
+
+.frp-crew-avatar-caption {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.frp-avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 100%;
+}
+
+.frp-avatar-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.frp-avatar-choice:hover {
+  background: var(--overlay-hover);
+}
+
+.frp-avatar-choice[data-active] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--overlay-active);
+}
+
+.frp-avatar-choice img {
+  display: block;
+  border-radius: 6px;
+}
+
+.frp-role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.frp-role-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.frp-role-card:hover {
+  border-color: var(--border);
+  background: var(--overlay-hover);
+}
+
+.frp-role-card[data-active] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--overlay-active);
+}
+
+.frp-role-card strong {
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 550;
+}
+
+.frp-role-card span {
+  color: var(--text-dim);
+  font-size: var(--font-3xs);
+  line-height: 1.35;
+}
+
+.frp-crew-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.frp-crew-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.frp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.frp-field > span:first-child {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+}
+
+.frp-input {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  outline: none;
+}
+
+.frp-input:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.frp-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.frp-summary-value {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  overflow-wrap: anywhere;
+}
+
+/* Ready step */
+.frp-ready-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.frp-ready-summary > div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+}
+
+.frp-ready-summary > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.frp-ready-summary dt {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.frp-ready-summary dd {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.frp-sharing-ready {
+  padding: 4px 2px;
+}
+
+@media (max-width: 700px) {
+  .frp-wizard-screen {
+    padding: 24px 14px 32px;
+  }
+
+  .frp-crew-card {
+    flex-direction: column;
+  }
+
+  .frp-crew-row,
+  .frp-ready-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .frp-ready-summary > div:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .frp-ready-summary > div:last-child {
+    border-bottom: 0;
+  }
+}

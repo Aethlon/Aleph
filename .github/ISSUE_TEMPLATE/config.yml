@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/Aethlon/Aleph/security/advisories/new
+    about: Report privately — never open a public issue for an exploit. See SECURITY.md.
+  - name: Ask a question / learn how something works
+    url: https://github.com/Aethlon/Aleph/discussions
+    about: Usage questions and feature discussion live in Discussions. See SUPPORT.md.

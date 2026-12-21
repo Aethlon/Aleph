@@ -1,0 +1,204 @@
+/* Compact 7x7 glow micro-LED LatticeLoader — 100% theme tokens, zero hardcoded hex/rgb. */
+
+.haru-lattice {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(7, var(--lattice-cell, 2.5px));
+  grid-template-rows: repeat(7, var(--lattice-cell, 2.5px));
+  gap: var(--lattice-gap, 1.5px);
+  padding: 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lattice-tone, var(--accent)) 8%, transparent);
+  border: 0;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--lattice-tone, var(--accent)) 18%, transparent);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.haru-lattice[data-size='xs'] {
+  --lattice-cell: 2px;
+  --lattice-gap: 1px;
+  padding: 2px;
+  border-radius: 5px;
+}
+
+.haru-lattice[data-size='sm'] {
+  --lattice-cell: 2.5px;
+  --lattice-gap: 1.5px;
+}
+
+.haru-lattice[data-size='md'] {
+  --lattice-cell: 3px;
+  --lattice-gap: 2px;
+  padding: 4px;
+  border-radius: 7px;
+}
+
+.haru-lattice[data-status='working'],
+.haru-lattice[data-status='starting'] {
+  --lattice-tone: var(--accent);
+}
+
+.haru-lattice[data-status='warning'] {
+  --lattice-tone: var(--warning);
+}
+
+.haru-lattice[data-status='success'] {
+  --lattice-tone: var(--success);
+}
+
+.haru-lattice[data-status='failed'] {
+  --lattice-tone: var(--error);
+}
+
+.haru-lattice[data-status='idle'] {
+  --lattice-tone: var(--text-dim);
+}
+
+.haru-lattice-cell {
+  width: var(--lattice-cell, 2.5px);
+  height: var(--lattice-cell, 2.5px);
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--lattice-tone, var(--accent)) 16%, transparent);
+  opacity: 0.25;
+  transform: scale(0.86);
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.haru-lattice-cell[data-active='1'] {
+  background: var(--lattice-tone, var(--accent));
+  opacity: 0.96;
+  transform: scale(1);
+  box-shadow:
+    0 0 4px color-mix(in srgb, var(--lattice-tone, var(--accent)) 85%, transparent),
+    0 0 8px color-mix(in srgb, var(--lattice-tone, var(--accent)) 45%, transparent);
+}
+
+.haru-lattice-cell[data-active='2'] {
+  background: color-mix(in srgb, var(--lattice-tone, var(--accent)) 68%, var(--text-main));
+  opacity: 1;
+  transform: scale(1.06);
+  box-shadow:
+    0 0 5px var(--lattice-tone, var(--accent)),
+    0 0 11px color-mix(in srgb, var(--lattice-tone, var(--accent)) 62%, transparent);
+}
+
+.haru-lattice[data-status='working'] .haru-lattice-cell[data-active='1'],
+.haru-lattice[data-status='working'] .haru-lattice-cell[data-active='2'] {
+  animation: haru-lattice-wave calc(1.35s * var(--loader-motion-scale, 1)) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--cell-order, 0) * 55ms);
+}
+
+.haru-lattice[data-status='starting'] .haru-lattice-cell[data-active='1'],
+.haru-lattice[data-status='starting'] .haru-lattice-cell[data-active='2'] {
+  animation: haru-lattice-sweep calc(1.1s * var(--loader-motion-scale, 1)) ease-in-out infinite;
+  animation-delay: calc(var(--cell-order, 0) * 45ms);
+}
+
+.haru-lattice[data-status='warning'] .haru-lattice-cell[data-active='1'],
+.haru-lattice[data-status='warning'] .haru-lattice-cell[data-active='2'] {
+  animation: haru-lattice-beacon calc(1.6s * var(--loader-motion-scale, 1)) ease-in-out infinite;
+  animation-delay: calc(var(--cell-order, 0) * 35ms);
+}
+
+.haru-lattice[data-status='success'] .haru-lattice-cell[data-active='1'],
+.haru-lattice[data-status='success'] .haru-lattice-cell[data-active='2'] {
+  animation: haru-lattice-settle calc(1.9s * var(--loader-motion-scale, 1)) ease-out infinite;
+  animation-delay: calc(var(--cell-order, 0) * 28ms);
+}
+
+.haru-lattice[data-status='failed'] .haru-lattice-cell[data-active='1'],
+.haru-lattice[data-status='failed'] .haru-lattice-cell[data-active='2'] {
+  animation: haru-lattice-alert calc(1.25s * var(--loader-motion-scale, 1)) ease-in-out infinite;
+  animation-delay: calc(var(--cell-order, 0) * 22ms);
+}
+
+@keyframes haru-lattice-wave {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(0.75);
+    box-shadow: none;
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 5px var(--lattice-tone, var(--accent)),
+      0 0 11px color-mix(in srgb, var(--lattice-tone, var(--accent)) 55%, transparent);
+  }
+}
+
+@keyframes haru-lattice-sweep {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(1px) scale(0.78);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.5px) scale(1.1);
+    box-shadow:
+      0 0 5px var(--lattice-tone, var(--accent)),
+      0 0 10px color-mix(in srgb, var(--lattice-tone, var(--accent)) 50%, transparent);
+  }
+}
+
+@keyframes haru-lattice-beacon {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes haru-lattice-settle {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 6px var(--lattice-tone, var(--success)),
+      0 0 12px color-mix(in srgb, var(--lattice-tone, var(--success)) 55%, transparent);
+  }
+}
+
+@keyframes haru-lattice-alert {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 6px var(--lattice-tone, var(--error)),
+      0 0 12px color-mix(in srgb, var(--lattice-tone, var(--error)) 60%, transparent);
+  }
+}
+
+.haru-lattice[data-reduced='true'] .haru-lattice-cell {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-lattice-cell {
+    animation: none !important;
+  }
+}
+
+/* Sub-agent variant: violet grid with the wave running backwards, so a
+   delegated worker never reads as the main agent. */
+.haru-lattice[data-variant='subagent'][data-status='working'],
+.haru-lattice[data-variant='subagent'][data-status='starting'] {
+  --lattice-tone: var(--avatar-7);
+}
+
+.haru-lattice[data-variant='subagent'] .haru-lattice-cell[data-active] {
+  animation-direction: reverse;
+  animation-duration: calc(1.8s * var(--loader-motion-scale, 1));
+}

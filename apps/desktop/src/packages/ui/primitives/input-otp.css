@@ -1,0 +1,69 @@
+/* One-time-code slots. Token-only, wraps at narrow widths. */
+.haru-otp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-otp-slot {
+  width: calc(var(--density-control-h, 30px) + 4px);
+  height: calc(var(--density-control-h, 30px) + 6px);
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+  background: var(--bg-base);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  font-family: var(--font-mono);
+  font-size: var(--font-md);
+  line-height: 1;
+  caret-color: var(--accent);
+  transition:
+    border-color var(--motion-duration-micro, 120ms) ease-out,
+    background var(--motion-duration-micro, 120ms) ease-out;
+}
+
+.haru-otp-slot:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.haru-otp-slot:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--border-accent);
+}
+
+.haru-otp-slot:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.haru-otp-slot[data-filled='true'] {
+  background: var(--bg-surface);
+}
+
+.haru-otp[data-invalid='true'] .haru-otp-slot {
+  border-color: var(--error);
+}
+
+.haru-otp-separator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+@media (max-width: 420px) {
+  .haru-otp {
+    gap: 4px;
+  }
+
+  .haru-otp-slot {
+    width: var(--density-control-h, 30px);
+    height: var(--density-control-h, 30px);
+    font-size: var(--font-sm);
+  }
+}

@@ -1,0 +1,239 @@
+[package]
+name = "haru"
+version = "0.1.0"
+description = "Haru Agentic Coding Studio"
+license = "MIT"
+authors = ["you"]
+edition = "2021"
+default-run = "haru"
+# Examples are built only when explicitly requested (`cargo build --example â€¦`).
+# `examples/haru_index.rs` predates the Wry-concrete IndexerManager and does not
+# compile against tauri 2.x; it must not block `cargo test` target discovery.
+autoexamples = false
+
+[lib]
+name = "haru_lib"
+crate-type = ["staticlib", "rlib"]
+
+# VANTA is the incremental world-state engine. Six production crates plus one
+# bench-only crate (`vanta-lab`), in a strict dependency DAG:
+#
+#   vanta-core
+#     +- vanta-parser       tree-sitter facade, grammar registry, fingerprints
+#     +- vanta-incremental  merkle, change batching, delta engine
+#     |    +- vanta-index   sparse influence matrices, direct indexes, store
+#     |         +- vanta-query    memoized queries, ContextPackage
+#     |              +- vanta-world   agents, claims, rules, events
+#     +- vanta-lab         cross-crate experiments (not linked into the app)
+#
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+# Embeds the Common Controls v6 manifest into the test executables on Windows
+# (windres for the GNU toolchain, rc.exe for MSVC). Already in the dependency
+# graph through tauri-winrt-notification; see build.rs and haru-test.rc.
+embed-resource = "3"
+
+[dependencies]
+haru-host = { path = "../../../crates/haru-host" }
+haru-crew = { path = "../../../crates/haru-crew" }
+haru-orchestrator = { path = "../../../crates/haru-orchestrator" }
+haru-quality = { path = "../../../crates/haru-quality" }
+haru-runtime = { path = "../../../crates/haru-runtime" }
+haru-telemetry = { path = "../../../crates/haru-telemetry" }
+haru-config = { path = "../../../crates/haru-config" }
+mermaid-rs-renderer = { path = "../../../crates/mermaid-rs-renderer", default-features = false }
+
+# Aleph device linking: Aethlon Connect connector (reverse tunnel + per-service
+# local gateway header injection), vendored under crates/ so CI builds it.
+aethlon-connect = { path = "../../../crates/aethlon-connect" }
+
+# VANTA: the incremental world-state engine, and the service layer that wires it
+# into this app. `src/vanta/` is the only place the app touches the engine; it
+# owns the four things the crates deliberately do not â€” a per-project service
+# registry (`VantaRegistry`), agent policy (capabilities, limits, the
+# twelve-state lifecycle), persistence for the world (the nine `vanta_*` tables
+# in `src/vanta/schema.rs`, which `vanta-index` does not create), and rendering a
+# `ContextPackage` into prompt text. The engine itself stays free of Tauri, of
+# host concepts and of prompt prose.
+vanta-core = { path = "../../../crates/vanta-core" }
+vanta-parser = { path = "../../../crates/vanta-parser" }
+vanta-incremental = { path = "../../../crates/vanta-incremental" }
+vanta-index = { path = "../../../crates/vanta-index" }
+vanta-query = { path = "../../../crates/vanta-query" }
+vanta-world = { path = "../../../crates/vanta-world" }
+
+tauri = { version = "2", features = ["devtools", "unstable", "tray-icon", "image-png", "image-ico"] }
+tauri-plugin-opener = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-process = "2"
+# Pinned exactly: tauri-plugin-updater reads its public key and endpoints out of
+# the app config that `tauri::generate_context!` embeds, and its `Config` struct
+# gains fields release-to-release. A caret range would silently float to a
+# release that requires a newer `tauri` than the one this app is locked to.
+# 2.12.0 is the newest release whose own requirement (`tauri ^2.10`) the pinned
+# tauri 2.11.5 satisfies; 2.13+ demands `tauri ^2.12`.
+tauri-plugin-updater = "=2.12.0"
+rusqlite = { version = "0.31.0", features = ["bundled", "bundled-full"] }
+# PostgreSQL explorer. The sync `postgres` client fits the spawn_blocking
+# command shape used by the SQLite path; TLS goes through SChannel on Windows.
+postgres = { version = "0.19", features = ["with-chrono-0_4", "with-serde_json-1"] }
+postgres-native-tls = "0.5"
+native-tls = "0.2"
+fallible-iterator = "0.2"
+walkdir = "2.5"
+aes-gcm = "0.10"
+dirs = "5"
+rand = "0.8"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.11", features = ["json", "stream", "blocking"] }
+futures = "0.3"
+tokio-stream = "0.1"
+url = "2"
+urlencoding = "2.1"
+uuid = { version = "1", features = ["v4", "fast-rng"] }
+anyhow = "1"
+thiserror = "1"
+portable-pty = "0.8"
+sysinfo = "0.30"
+chrono = "0.4"
+windows-sys = { version = "0.52", features = ["Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", "Win32_Foundation"] }
+
+# In-process git (libgit2 bindings). v0.1.0 forked the `git` binary on every
+# call (80â€“250ms cold spawn on Windows) which made branch switches feel slow.
+# git2 keeps git operations under 30ms p50 on a 5k-file repo.
+git2 = { version = "0.18", default-features = false, features = ["vendored-openssl"] }
+
+# Filesystem watcher used by the editor (reload-on-disk-change) and tree.
+notify = { version = "6", default-features = false, features = ["macos_kqueue"] }
+
+# Native dialog (folder picker)
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+
+# SSH client for remote server profiles. Pure-Rust transport (ring backend)
+# so the Windows build does not need Perl/OpenSSL sources; ed25519 and ECDSA
+# keys plus password auth are supported.
+russh = { version = "0.65", default-features = false, features = ["ring", "flate2"] }
+russh-sftp = "4.0"
+
+# Concurrency primitives â€” parking_lot is non-poisoning and faster than std::sync.
+# A panic inside a holder of std::sync::Mutex poisons the lock and every later
+# `lock().unwrap()` panics in turn, which has been crashing v0.1.0.
+parking_lot = "0.12"
+base64 = "0.22"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+
+lazy_static = "1.4"
+once_cell = "1.19"
+lsp-types = "0.94"
+
+# Managed LSP runtimes (`src/lsp/managed/`). HARU installs Node itself and the
+# language-server packages itself, so three archive formats and a real digest
+# are unavoidable:
+#   tar + flate2 â†’ npm `.tgz` (pyright-typeserver) and node `.tar.gz`
+#   zip          â†’ node `-win-x64.zip`
+#   sha2 + hex   â†’ `SHASUMS256.txt` / GitHub asset `digest` verification
+# Deliberately NOT `xz2`: node ships a `.tar.gz` for every platform we support,
+# and pulling in `xz2` would add an `xz-sys` C build to every Tauri build for
+# a file we never read. `zip`'s non-default features (aes, lzma, zstd, â€¦) are
+# off so none of those C deps come along either.
+tar = "0.4"
+flate2 = "1"
+# Dictation runtime/model packages are `.tar.bz2`; this is the pure-Rust
+# decompressor, so no libbz2 C build is added to the Tauri build.
+bzip2-rs = "0.1"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+hex = "0.4"
+# Load the pinned sherpa-onnx C API DLL at runtime (no link-time native dep).
+libloading = "0.7"
+
+# Graph computation engine for memory graph
+petgraph = "0.6"
+
+# Binary serialization for memory cache
+bincode = "1.3"
+
+# Tree-sitter for AST-based parsing.
+# 0.27 is required for ABI 15 grammars (0.22 capped at ABI 14, which is why the
+# grammar crates were pinned a full minor line behind). `examples/ts_baseline.rs`
+# diffs the node-kind and field-name sets per language across this upgrade.
+tree-sitter = "0.27"
+tree-sitter-rust = "0.24"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-cpp = "0.23"
+
+# Sparse influence matrices for the vanta delta engine. Roaring, not a dense
+# NxN matrix: a file edit expands only the affected frontier.
+roaring = "0.11"
+
+# WAL + snapshot encoding. `bincode` (1.3) is still used elsewhere in the
+# backend, but rkyv is the maintainer-recommended successor and can be memory
+# mapped back in place on load.
+rkyv = { version = "0.8", default-features = false, features = ["std", "alloc", "little_endian", "bytecheck"] }
+
+
+# Fast non-cryptographic hashing & async utils for Living Index
+twox-hash = "1.6"
+notify-debouncer-full = "0.3"
+tokio-util = "0.7"
+
+# HTTP + SSE server for the headless daemon (background orchestration).
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+
+# YAML frontmatter for SKILL.md parsing.
+serde_yaml = "0.9"
+
+# SQLite connection pooling for index/memory hot paths (WAL + busy_timeout).
+r2d2 = "0.8"
+r2d2_sqlite = "0.24"
+
+# gitignore-aware file filtering (per-directory ignore stack, Zed-style).
+ignore = "0.4"
+
+# Workspace text search/replace (user regexes + gitignore-style glob matching).
+regex = "1"
+globset = "0.4"
+
+# OS recycle-bin delete support (fs_delete_path use_trash).
+trash = "3"
+
+
+[target.'cfg(windows)'.dependencies]
+# WebView2 CapturePreview is the native screenshot path. The versions match the
+# ones wry/tauri already resolve; a second windows-core ABI would not interop.
+webview2-com = "0.38"
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+] }
+
+[target.'cfg(not(windows))'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+
+[[example]]
+name = "haru_bench"
+path = "examples/haru_bench.rs"
+
+# Grammar-drift guard for the tree-sitter 0.22 -> 0.27 upgrade: dumps the
+# node-kind and field-name sets per language so the two can be diffed.
+[[example]]
+name = "ts_baseline"
+path = "examples/ts_baseline.rs"

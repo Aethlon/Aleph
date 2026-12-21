@@ -1,0 +1,5 @@
+.git
+.git/**
+thinking-orbs/**
+**/node_modules/**
+**/target/**

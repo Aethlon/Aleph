@@ -1,0 +1,193 @@
+/* Isometric canvas (retained; no current TSX consumer).
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+.haru-isocanvas {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--text-main) 4%, transparent),
+      transparent 58%
+    ),
+    var(--bg-base);
+}
+
+.haru-isocanvas__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.haru-isocanvas__svg:active {
+  cursor: grabbing;
+}
+
+.haru-isocanvas__grid line {
+  stroke: color-mix(in srgb, var(--text-main) 7%, transparent);
+  stroke-width: 1;
+}
+
+.haru-isocanvas__links path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-main) 28%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.haru-iso-shadow {
+  fill: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+}
+
+.haru-iso-top {
+  fill: var(--bg-panel);
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  transition: stroke 0.13s ease-out, fill 0.13s ease-out;
+}
+
+.haru-iso-top--hub {
+  fill: var(--bg-surface);
+  stroke: color-mix(in srgb, var(--text-main) 16%, var(--border-subtle));
+}
+
+.haru-iso-left {
+  fill: var(--bg-surface);
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.haru-iso-right {
+  fill: var(--bg-card);
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.haru-iso-node {
+  cursor: grab;
+  outline: none;
+}
+
+.haru-iso-node:active {
+  cursor: grabbing;
+}
+
+.haru-iso-node:hover .haru-iso-top,
+.haru-iso-node:focus-visible .haru-iso-top {
+  stroke: color-mix(in srgb, var(--text-main) 26%, var(--border-subtle));
+}
+
+.haru-iso-node[data-selected] .haru-iso-top {
+  stroke: color-mix(in srgb, var(--accent) 62%, var(--border-subtle));
+  stroke-width: 1.4;
+}
+
+.haru-iso-label {
+  fill: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 550;
+  pointer-events: none;
+}
+
+.haru-iso-sub {
+  fill: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.71);
+  pointer-events: none;
+}
+
+.haru-iso-meta {
+  fill: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.54);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.haru-iso-hub-dot {
+  fill: var(--accent);
+}
+
+.haru-iso-status {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 40%, transparent));
+  pointer-events: none;
+}
+
+.haru-iso-add {
+  cursor: pointer;
+}
+
+.haru-iso-top--add {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--text-main) 18%, transparent);
+  stroke-dasharray: 3 3;
+}
+
+.haru-iso-add:hover .haru-iso-top--add {
+  fill: var(--overlay-hover);
+  stroke: color-mix(in srgb, var(--text-main) 32%, transparent);
+}
+
+.haru-iso-add-label {
+  fill: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-lg);
+  font-weight: 300;
+  pointer-events: none;
+}
+
+.haru-isocanvas__controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.haru-isocanvas__controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.haru-isocanvas__controls button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-isocanvas__hint {
+  position: absolute;
+  bottom: 9px;
+  left: 11px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .haru-isocanvas {
+    height: 360px;
+  }
+}
+

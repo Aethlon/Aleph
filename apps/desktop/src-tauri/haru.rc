@@ -1,0 +1,13 @@
+// Windows application manifest for every HARU binary, including test
+// harnesses.
+//
+// The Tauri-linked dependency tree imports TaskDialogIndirect from
+// comctl32.dll. Without a manifest requesting the Common Controls v6
+// side-by-side assembly, Windows resolves comctl32.dll to v5 and the process
+// exits with STATUS_ENTRYPOINT_NOT_FOUND before main() runs.
+//
+// build.rs links this resource with `cargo:rustc-link-arg` (all binary-like
+// targets) and turns off tauri-build's own manifest so exactly one RT_MANIFEST
+// exists in each executable. On the GNU toolchain the resource is compiled by
+// windres, on MSVC by rc.exe.
+1 24 "haru.manifest"

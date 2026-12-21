@@ -1,0 +1,111 @@
+HARU
+Notices for third-party and derived works
+Copyright (c) 2026 Haru contributors.
+
+This file records attributions that HARU's own MIT licence (see LICENSE)
+cannot cover: attribution owed to third-party projects whose code is
+vendored, linked, or ported into this product.
+
+The full inventory — upstream URLs, pinned commits, licences, and whether each
+item is compiled into the shipped application — lives in
+THIRD-PARTY-NOTICES.md. This file holds the notice texts.
+
+
+================================================================================
+1. Graphify
+================================================================================
+
+Derived from the Apache License 2.0 licensed project Graphify
+(https://github.com/Graphify-Labs/graphify). The attribution below is
+reproduced verbatim from Graphify's own NOTICE file.
+
+--------------------------------------------------------------------------------
+Graphify
+Copyright 2026 Safi Shamsi and the Graphify contributors.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Portions of this software were contributed under the MIT License prior to the
+relicensing and remain available under those terms. The original MIT license
+text is retained in LICENSE-MIT.
+--------------------------------------------------------------------------------
+
+Licence terms of the ports
+--------------------------
+
+The Graphify-derived code in this repository is a **port into Rust**, and is
+distributed under the **Apache License, Version 2.0**, following the current
+licence of the upstream project. Apache-2.0 §4(a) and §4(b) permit
+derivative works provided the licence and its notice travel with the work;
+HARU satisfies that by shipping this file alongside `LICENSE`.
+
+Apache-2.0 §4(d) additionally requires that modified files carry prominent
+notices stating that they were changed. HARU satisfies that by the per-module
+and per-function doc comments reproduced in the source itself — for example the
+module headers in `apps/desktop/src-tauri/src/memory/graph/*.rs`, which open with lines such
+as "(graphify/cluster.py port)", and the module docs in
+`crates/vanta-index/src/lib.rs`, which record a specific correction for
+each ported algorithm. This NOTICE does not replace those in-file notices; it
+states the change at the distribution level.
+
+Portions predating Graphify's relicensing were contributed under the MIT
+License and remain available under MIT. HARU's ports are made from the
+Apache-2.0 relicensed sources, so the Apache-2.0 terms above are the operative
+ones for the Rust code. Where a port can be traced to a specific
+pre-relicensing MIT contribution, the MIT terms as reproduced in Graphify's
+`LICENSE-MIT` continue to apply to that contribution.
+
+Affected locations
+------------------
+
+The lineage exists in two places, and is described generically here so that
+this notice stays accurate as the code is moved:
+
+  * the graph subsystems under `apps/desktop/src-tauri/src/memory/graph/` and
+    `crates/vanta-index/`
+
+`apps/desktop/src-tauri/src/memory/graph/` holds the first-generation ports
+(`ids.rs`, `minhash.rs`, `dedup.rs`, `cluster.rs`, `build.rs`, `extract.rs`,
+and the `scc` / `bounded` additions). `crates/vanta-index/` holds the
+successor implementation whose `cluster`, `scc`, `dedup`, and `analysis`
+modules were ported from the graphify subsystem this engine replaces, with a
+documented correction in each case. The Apache-2.0 obligation therefore
+survives the removal of either location.
+
+
+================================================================================
+2. mermaid-rs-renderer (mmdr)
+================================================================================
+
+Bundled as a full vendored checkout at `crates/mermaid-rs-renderer`,
+which is both a Cargo workspace member and a path dependency of the `haru`
+crate. **Its code is compiled into the HARU binary.** The MIT License requires
+that the copyright notice and permission notice be included in all copies or
+substantial portions of the software, so the full text is reproduced here and
+must ship with any distributed installer or archive.
+
+Upstream: https://github.com/1jehuang/mermaid-rs-renderer
+
+--------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 mermaid-rs-renderer contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------

@@ -1,0 +1,106 @@
+/* Searchable theme menu. DropdownMenu owns dismissal, positioning and keys. */
+
+.haru-theme-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.haru-theme-picker__trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease-out, border-color 0.13s ease-out;
+}
+
+.haru-theme-picker__trigger:hover,
+.haru-theme-picker__trigger[data-state='open'] {
+  background: var(--overlay-hover);
+  border-color: color-mix(in srgb, var(--text-main) 16%, var(--border-subtle));
+}
+
+.haru-theme-picker__trigger:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-theme-picker__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-theme-picker__chevron {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  transition: transform 0.15s ease;
+}
+
+.haru-theme-picker__trigger[data-state='open'] .haru-theme-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.haru-theme-picker__menu {
+  width: min(340px, calc(100vw - 32px));
+  padding: 0;
+}
+
+.haru-theme-picker__search {
+  padding: 7px 9px;
+  color: var(--text-dim);
+}
+
+.haru-theme-picker__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 270px;
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-theme-picker__option {
+  min-height: 32px;
+  font-size: var(--font-xs);
+}
+
+.haru-theme-picker__option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-theme-picker__mode {
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.haru-theme-picker__check {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.haru-theme-picker__empty {
+  padding: 10px 8px;
+  color: var(--text-dim);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}

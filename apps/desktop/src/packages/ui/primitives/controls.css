@@ -1,0 +1,296 @@
+/* ── @haru/ui control surface ───────────────────────────────────────────────
+   Token-only styles for the primitives that need real pseudo-classes
+   (`:focus-visible`, `:disabled`, `[aria-pressed]`). Components never put a
+   colour literal here; everything resolves through the theme ladder. */
+.haru-control {
+  display: flex;
+  align-items: center;
+  gap: var(--density-control-gap, 6px);
+  min-height: var(--density-control-h, 30px);
+  padding: 0 var(--density-control-pad-x, 10px);
+  background: var(--bg-base);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.haru-control:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+.haru-control:focus-visible,
+.haru-control:focus-within {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--border-accent);
+}
+.haru-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.haru-control[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.haru-control-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+}
+
+.haru-textarea {
+  width: 100%;
+  min-height: calc(var(--density-control-h, 30px) * 2.4);
+  padding: 6px var(--density-control-pad-x, 10px);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.haru-check {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.haru-check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.haru-check:checked::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.haru-check:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-radio {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-base);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.haru-radio:checked {
+  border-color: var(--accent);
+}
+.haru-radio:checked::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+.haru-radio:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.haru-switch[aria-checked='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.haru-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--text-main);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.haru-switch[aria-checked='true'] .haru-switch-knob {
+  transform: translateX(14px);
+  background: var(--accent-fg);
+}
+.haru-switch:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  background: transparent;
+}
+
+.haru-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  user-select: none;
+}
+.haru-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.haru-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-hover) 0%,
+    var(--bg-active) 50%,
+    var(--bg-hover) 100%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: haru-skeleton 1.4s ease-in-out infinite;
+}
+@keyframes haru-skeleton {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haru-skeleton { animation: none; }
+}
+
+.haru-menu {
+  min-width: 180px;
+  padding: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
+}
+.haru-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.haru-menu-item:hover,
+.haru-menu-item:focus-visible {
+  background: var(--overlay-hover);
+  outline: none;
+}
+.haru-menu-item[data-danger='true'] {
+  color: var(--error);
+}
+
+.haru-accordion-item + .haru-accordion-item {
+  border-top: 1px solid var(--border-subtle);
+}
+.haru-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 2px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.haru-accordion-trigger:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.haru-accordion-panel {
+  padding: 0 2px 10px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.55;
+}
+
+.haru-combobox {
+  position: relative;
+}
+.haru-combobox-list {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  z-index: var(--z-popover);
+  max-height: 240px;
+  overflow: auto;
+  padding: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
+}
+.haru-combobox-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+.haru-combobox-option[aria-selected='true'],
+.haru-combobox-option:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: color-mix(in srgb, var(--bg-deep) 68%, transparent);
+}
+.haru-drawer {
+  position: fixed;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  box-shadow: var(--elevation-modal);
+}

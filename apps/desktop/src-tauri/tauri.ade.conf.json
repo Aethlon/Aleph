@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": {
+      "cwd": "..",
+      "script": "npm run build:ade"
+    },
+    "frontendDist": "../dist-ade"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "agent",
+        "title": "Aleph",
+        "url": "agent.html",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 620,
+        "decorations": false,
+        "transparent": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --enable-features=ParallelDownloading --process-per-site --disk-cache-size=33554432"
+      },
+      {
+        "label": "crew",
+        "create": false,
+        "title": "Aleph Crew",
+        "url": "crew.html",
+        "width": 1180,
+        "height": 800,
+        "minWidth": 860,
+        "minHeight": 560,
+        "decorations": false,
+        "transparent": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --enable-features=ParallelDownloading --process-per-site --disk-cache-size=33554432"
+      }
+    ]
+  },
+  "bundle": {
+    "createUpdaterArtifacts": false
+  }
+}

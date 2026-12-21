@@ -1,0 +1,24 @@
+[package]
+name = "vanta-index"
+version = "0.3.4"
+edition = "2021"
+description = "VANTA sparse influence matrices, direct indexes, bloom prefilter, sharding seam, SQLite store"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+vanta-core = { path = "../vanta-core" }
+vanta-incremental = { path = "../vanta-incremental" }
+roaring = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# `bundled-full`, not `bundled`: it enables rusqlite's `extra_check`, which is
+# also what the `haru` crate requests. Cargo unifies features across the build
+# graph, so the application always builds this crate with `extra_check` on - and
+# asking for less here means this crate's own tests run against a *different*
+# rusqlite than the one that ships. `extra_check` is what turns a statement
+# returning rows into an error, so the difference is not cosmetic: a store open
+# that passes these tests can fail in the app.
+rusqlite = { version = "0.31.0", features = ["bundled-full"] }
+rkyv = { version = "0.8", default-features = false, features = ["std", "alloc", "little_endian", "bytecheck"] }
+memmap2 = "0.9"
+blake3 = "1"

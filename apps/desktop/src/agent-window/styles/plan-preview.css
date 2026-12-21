@@ -1,0 +1,308 @@
+/* Plan preview inside the thread: the steps are visible before approving,
+   not only in the editor modal. */
+.haw-conv-plan {
+  flex-wrap: wrap;
+}
+
+.haw-conv-plan-steps {
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 8px 2px 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border-subtle));
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.haw-conv-plan-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.45;
+}
+
+.haw-conv-plan-steps li > span:first-child {
+  width: 16px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  text-align: right;
+}
+
+.haw-conv-plan-steps li > span:last-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.haw-conv-plan-steps .haw-conv-plan-more {
+  color: var(--text-faint);
+  font-size: var(--haw-fs-2xs);
+  padding-left: 24px;
+}
+
+/* ── Sleek Plan Approval Card (docked above composer) ────────────────────── */
+.haw-plan-gate {
+  /* First-class surface: always the full width of the composer dock, never a
+     shrink-to-fit card floating beside the input. */
+  width: 100%;
+  margin-bottom: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg-panel) 96%, var(--accent) 4%);
+  box-shadow: var(--dock-shadow);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.haw-plan-gate-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem 0.75rem;
+}
+
+.haw-plan-gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.haw-plan-gate-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.haw-plan-gate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.haw-plan-gate-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: haw-live-pulse 2s ease-in-out infinite;
+}
+
+.haw-plan-gate-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.haw-plan-gate-count:hover {
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.haw-plan-gate-count:focus-visible,
+.haw-plan-gate-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 1px;
+}
+
+.haw-plan-gate-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.haw-plan-gate-goal {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  font-weight: 500;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.haw-plan-gate-sub {
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.35;
+}
+
+/* Action row pinned to the bottom of the card, after the steps: the card
+   itself is docked above the composer and never scrolls away, so Revise and
+   Approve stay attached to the gate's foot instead of competing with the
+   header. Reject sits at the far end, quiet and icon-only. */
+.haw-plan-gate-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem 0.8rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border-subtle));
+  background: color-mix(in srgb, var(--bg-panel) 96%, var(--accent) 4%);
+}
+
+.haw-plan-gate-actions .haw-plan-gate-reject {
+  margin-right: auto;
+}
+
+.haw-plan-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  height: 28px;
+  padding: 0 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-input);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.haw-plan-gate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.haw-plan-gate-ghost {
+  background: var(--bg-surface);
+  color: var(--text-dim);
+  border-color: var(--border-subtle);
+}
+
+.haw-plan-gate-ghost:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.haw-plan-gate-approve {
+  background: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--bg-panel);
+  padding: 0 0.85rem;
+}
+
+.haw-plan-gate-approve:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.haw-plan-gate-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 1rem 0.8rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border-subtle));
+  background: color-mix(in srgb, var(--bg-surface) 75%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  /* Long plans scroll inside the card; the action row below never does. */
+  max-height: min(34vh, 320px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.haw-plan-gate-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.haw-plan-gate-idx {
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: var(--bg-panel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  color: var(--accent);
+}
+
+.haw-plan-gate-step-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Step text wraps in full: at the docked width a one-line ellipsis hid the
+   actual requirement the user is being asked to approve. */
+.haw-plan-gate-step-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.haw-plan-gate-step-req {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.haw-plan-gate-step-deps {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  line-height: 1.55;
+  color: var(--text-faint);
+}
+
+.haw-plan-gate-more {
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  color: var(--text-faint);
+  padding-left: 1.7rem;
+}
+

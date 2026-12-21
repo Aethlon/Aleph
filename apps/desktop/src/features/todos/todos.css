@@ -1,0 +1,191 @@
+/* TODO / FIXME explorer. Colours come from the shell tokens only. */
+.haru-todo-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-todo-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-todo-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.haru-todo-meta {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.haru-todo-spacer { flex: 1; }
+
+.haru-todo-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  min-width: 170px;
+}
+
+.haru-todo-filter input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+}
+
+.haru-todo-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.haru-todo-refresh:hover:not(:disabled) { background: var(--overlay-hover); color: var(--text-main); }
+.haru-todo-refresh:disabled { cursor: progress; opacity: 0.6; }
+
+.haru-todo-summary {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+}
+
+.haru-todo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.haru-todo-chip b { color: var(--text-main); font-weight: 600; }
+
+.haru-todo-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px 14px;
+}
+
+.haru-todo-file { margin-bottom: 6px; }
+
+.haru-todo-file-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-base);
+}
+
+.haru-todo-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-2xs);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.haru-todo-file-count {
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+.haru-todo-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+}
+.haru-todo-row:hover { background: var(--overlay-hover); color: var(--text-main); }
+
+.haru-todo-marker {
+  flex-shrink: 0;
+  width: 44px;
+  font-size: var(--font-3xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.haru-todo-line {
+  flex-shrink: 0;
+  width: 44px;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.haru-todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-todo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+}
+
+.haru-todo-error {
+  margin: 0 14px 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+  font-size: var(--font-2xs);
+}

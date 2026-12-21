@@ -1,0 +1,41 @@
+/* Auth screen fixed palette (theme-independent split gate). */
+:root {
+  --auth-color-1: #111110;
+  --auth-color-2: #f0ede8;
+  --auth-color-3: rgba(255, 255, 255, 0.1);
+  --auth-color-4: rgba(17, 17, 16, 0.55);
+  --auth-color-5: #d6d2cb;
+  --auth-color-6: rgba(240, 237, 232, 0.1);
+  --auth-color-7: #ffffff;
+  --auth-color-8: rgba(240, 237, 232, 0.16);
+  --auth-color-9: #e5484d;
+  --auth-color-10: rgba(240, 237, 232, 0.45);
+  --auth-color-11: #8a8880;
+  --auth-color-12: #b5b0a8;
+  --auth-color-13: #2a2a28;
+  --auth-color-14: rgba(255, 255, 255, 0.018);
+  --auth-color-15: #6f6c66;
+  --auth-color-16: #3a3a37;
+  --auth-color-17: #55554f;
+  --auth-color-18: rgba(255, 255, 255, 0.03);
+  --auth-color-19: rgba(240, 237, 232, 0.08);
+  --auth-color-20: #141413;
+  --auth-color-21: rgba(240, 237, 232, 0.06);
+  --auth-color-22: rgba(255, 255, 255, 0.025);
+  --auth-color-23: #f0958a;
+  --auth-color-24: rgba(240, 237, 232, 0.03);
+  --auth-color-25: #2e2e2c;
+  --auth-color-26: #1b1b1a;
+  --auth-color-27: rgba(255, 255, 255, 0.04);
+  --auth-color-28: #242423;
+  --auth-color-29: #2a2a29;
+  --auth-color-30: #444440;
+  --auth-color-31: #171716;
+  --auth-color-32: #262624;
+  --auth-color-33: rgba(240, 237, 232, 0.14);
+  --auth-color-34: #1b1a18;
+  --auth-color-35: rgba(0, 0, 0, 0.8);
+  --auth-color-36: rgba(0, 0, 0, 0.45);
+  --auth-color-37: #8fd3a4;
+  --auth-color-38: rgba(240, 237, 232, 0.12);
+}

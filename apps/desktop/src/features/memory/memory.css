@@ -1,0 +1,599 @@
+/* ═══════════════════════════════════════════════════════════════
+   MEMORY PANEL — density and spacing
+
+   This file adds no rhythm of its own. Every height, gap, inset and
+   font size below is one of the tokens the sidebar pass already
+   declared (`--row-h`, `--row-gap`, `--row-pad-x`, `--section-h`,
+   `--section-gap`, `--badge-h`, `--row-radius`, `--panel-pad`, …) or
+   one of the memory-specific tokens added alongside it, so a memory
+   row is the same row as a file-tree row and the four panels stacked
+   beside the rail read as one application.
+
+   What IS here is everything the memory panel needs that is not a
+   list: the two horizontal control strips (its own header and the
+   graph toolbar), the navigation rail that collapses to icons, the
+   search field, the card grids the record-shaped views are built
+   from, and the transitions that were missing entirely.
+
+   No colour literal appears below. Every value is a `var(--*)` token
+   or one of the three overlays, which is what keeps all 16 themes in
+   step (docs/UI_STYLE_GUIDE.md §2).
+   ═══════════════════════════════════════════════════════════════ */
+
+/* The panel root. Its *geometry* stays inline in `MemoryPanel.tsx`, not here:
+   the panel takes its cross size from its host and must never declare one, and
+   `memoryPanelPromote.test.tsx` asserts that against the root element's own
+   style rather than against a stylesheet it cannot resolve in jsdom. What this
+   rule owns is the surface — the deep background the panel floats on. */
+.haru-memory {
+  background: var(--bg-deep);
+}
+
+/* ── Control strips ─────────────────────────────────────────────────────────
+   `--memory-bar-h` rather than a per-strip height: the panel header and the
+   graph toolbar are the same job (a row of controls above content), and giving
+   them one height means switching to Graph View does not change how much of
+   the panel is chrome. */
+.haru-memory-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  min-height: var(--memory-bar-h);
+  padding: 0 var(--row-pad-x) 0 var(--panel-pad);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.haru-graph-root > .haru-memory-bar {
+  background: color-mix(in srgb, var(--bg-panel) 84%, var(--bg-deep));
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.haru-memory-bar-title {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.01em;
+}
+.haru-memory-bar-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.haru-memory-bar-accent { display: flex; flex-shrink: 0; color: var(--accent); }
+.haru-memory-bar-spacer { margin-left: auto; flex-shrink: 0; min-width: 0; }
+
+/* The indexing chip. `--badge-h` is the shell's one chip height, so this is the
+   same pill as a folder count; only the leading dot treatment differs. */
+.haru-memory-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--row-gap);
+  height: var(--badge-h);
+  padding: 0 var(--badge-px);
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.78);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.haru-memory-chip[data-tone='error'] { background: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); }
+.haru-memory-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 10rem;
+}
+
+/* Icon button: the promote / restore control, the graph toolbar's tools, the
+   expand / collapse affordance in the node list. One shape, one hover wash, one
+   focus ring, rather than the hand-rolled per-site version each of those had. */
+.haru-memory-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--badge-h);
+  height: var(--badge-h);
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--row-radius);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out), opacity 0.12s var(--ease-out);
+}
+.haru-memory-icon-btn:hover:not(:disabled) { background: var(--overlay-hover); color: var(--text-main); }
+.haru-memory-icon-btn:active:not(:disabled) { background: var(--overlay-active); }
+.haru-memory-icon-btn:disabled { opacity: 0.35; cursor: default; }
+.haru-memory-icon-btn[data-active='true'] { background: var(--overlay-active); color: var(--text-main); }
+.haru-memory-icon-btn[data-tone='accent'] { color: var(--accent); }
+.haru-memory-icon-btn[data-tone='error'] { color: var(--error); }
+.haru-memory-icon-btn[data-tone='warning'] { color: var(--warning); }
+
+/* A toolbar button that carries a count beside its glyph (the node-list toggle,
+   the cycle filter). Same metrics as `.haru-memory-icon-btn`, one step wider. */
+.haru-memory-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--row-gap);
+  height: var(--badge-h);
+  min-width: var(--badge-h);
+  padding: 0 var(--badge-px);
+  border: none;
+  border-radius: var(--row-radius);
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.78);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+}
+.haru-memory-tool-btn:hover { background: var(--overlay-active); color: var(--text-main); }
+.haru-memory-tool-btn[data-active='true'] { color: var(--text-main); }
+.haru-memory-tool-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* The two `select`s in the graph toolbar. `--badge-h` puts them on the same
+   line as the tool buttons they sit beside; before this they were 4px-tall
+   pills of their own, and the toolbar read as two rows of unrelated controls. */
+.haru-memory-select {
+  height: var(--badge-h);
+  padding: 0 var(--badge-px);
+  border: none;
+  border-radius: var(--row-radius);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+}
+.haru-memory-select:hover { background: var(--overlay-active); }
+
+.haru-memory-accent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--row-gap);
+  min-height: var(--row-h);
+  padding: 0 var(--row-pad-x);
+  border: none;
+  border-radius: var(--row-radius);
+  background: var(--accent-soft);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+}
+.haru-memory-accent-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.haru-memory-accent-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Search field ───────────────────────────────────────────────────────────
+   `--row-h` is the row height the whole sidebar uses, so the field is exactly
+   one row tall and its contents are one row's contents. It is a dock card
+   (`--dock-ring`, no border) like every other field in the shell. */
+.haru-memory-search {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  min-height: var(--row-h);
+  padding: 0 var(--row-pad-x);
+  border-radius: var(--row-radius);
+  background: var(--bg-card);
+  box-shadow: var(--dock-ring);
+  flex-shrink: 0;
+  transition: box-shadow 0.14s var(--ease-out), background 0.14s var(--ease-out);
+}
+/* Focus is a ring on the card, not a border and not a colour change: the field
+   keeps the surface it had and gains an accent edge. */
+.haru-memory-search:focus-within { box-shadow: var(--dock-ring), 0 0 0 2px var(--accent-soft); }
+.haru-memory-search-icon { display: flex; flex-shrink: 0; color: var(--text-dim); }
+.haru-memory-search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+.haru-memory-search-input::placeholder { color: var(--text-faint); }
+
+/* ── Navigation rail ────────────────────────────────────────────────────────
+   The panel's own left nav. Its rows ARE `.haru-row` — the icon, the label and
+   the count badge are the shared ones — so this block only owns the rail's
+   frame, its scroll padding and the section rhythm between groups. */
+.haru-memory-nav {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  overflow: hidden;
+  outline: none;
+  /* The collapse is a width change on a measured threshold, so it animates on
+     the same curve the rest of the shell uses rather than snapping. */
+  transition: width 0.18s var(--ease-out);
+}
+.haru-memory-nav-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  /* `--section-gap` between groups is the file tree's section rhythm, so
+     `DATA` reads as the parent of the three rows under it. */
+  gap: var(--section-gap);
+  padding: var(--section-gap) var(--row-pad-x);
+}
+/* Collapsed to icons, the group labels have nothing to label. */
+.haru-memory-nav[data-expanded='false'] .haru-section { display: none; }
+/* The rows inside one group touch: `--row-gap` is the gap *between* items in a
+   row, and a stack of rows is a list, not a set of items. */
+.haru-memory-nav-group { display: flex; flex-direction: column; }
+.haru-memory-nav-foot {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  /* A top highlight, not a border: §1 keeps the shell borderless and this is
+     the rail's only divider. Same construction as the dock cards' second
+     shadow layer, so it inverts with the theme. */
+  box-shadow: 0 -0.5px 0 color-mix(in srgb, var(--text-main) 7%, transparent);
+  padding: var(--row-gap) var(--row-pad-x);
+}
+.haru-memory-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--row-gap);
+  min-height: var(--row-h);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.haru-memory-stat-value { color: var(--text-main); letter-spacing: 0; text-transform: none; }
+
+/* The nav row icon carries the accent when the row is selected, matching the
+   selection bar `.haru-row.selected::before` already draws. */
+.haru-memory-nav-row[aria-current='page'] .haru-row-icon { color: var(--accent); }
+
+/* ── Panel body ────────────────────────────────────────────────────────────
+   The container every sub-view renders into. It is measured, not assumed:
+   `min-width: 0` lets a long row scroll instead of stretching the pane, and
+   `max-width: 100%` keeps a child that sizes itself from inside the box. */
+.haru-memory-body {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  /* The gutter between the panel's chrome and the content it is chrome for.
+     This is the value the memory views used to spell three different ways
+     (0.625rem, 1.5rem, and none at all). */
+  padding: var(--panel-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--memory-card-gap);
+  /* The memory content is a rounded work surface, not a square grid. */
+  border-radius: var(--radius-container);
+}
+/* The graph is the one sub-view that paints its own surface edge to edge; a
+   gutter around a canvas is a letterbox, and it is what made the canvas read as
+   a small panel floating in a large one. */
+.haru-memory-body[data-bleed='true'] { padding: 0; gap: 0; }
+/* The row that holds the nav and the content. It is not a scrolling body of
+   its own; its two children are. */
+.haru-memory-split { padding: 0; gap: 0; overflow: hidden; }
+.haru-memory-page-title {
+  margin: 0 0 1rem 0.875rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-2xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+.haru-memory-nav[data-expanded='false'] .haru-memory-page-title { display: none; }
+
+/* ── Section header + list, for the record-shaped views ─────────────────────
+   `.haru-section` is the shared uppercase micro-label; the rows below it are
+   `.haru-row`. What a memory list adds is the count on the right and the fact
+   that its rows are *not* buttons. */
+.haru-memory-section { display: flex; flex-direction: column; min-width: 0; }
+.haru-memory-list {
+  display: flex;
+  flex-direction: column;
+  /* One step under `--section-gap`: these are records in a list, not sections. */
+  gap: var(--memory-card-gap);
+}
+.haru-memory-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memory-card-gap);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────────
+   The record-shaped views (facts, plans, sessions, constraints, decisions,
+   patterns) are all "a title, a body, a couple of chips". One card, one
+   padding, one radius, one hover wash — so the twelve sub-views stop being
+   twelve opinions about what a memory record looks like. */
+.haru-memory-card {
+  padding: var(--memory-card-pad);
+  border-radius: var(--row-radius);
+  background: var(--bg-card);
+  box-shadow: var(--dock-ring);
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+  min-width: 0;
+  transition: background 0.15s var(--ease-out);
+}
+.haru-memory-card[data-interactive='true'] { cursor: pointer; }
+.haru-memory-card[data-interactive='true']:hover { background: var(--bg-surface); }
+.haru-memory-card[data-selected='true'] { background: var(--bg-surface); }
+.haru-memory-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--row-gap);
+  min-width: 0;
+}
+.haru-memory-card-title {
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  color: var(--text-main);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.haru-memory-card-body {
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.haru-memory-card-meta {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.haru-memory-chips { display: flex; align-items: center; gap: var(--row-gap); flex-wrap: wrap; min-width: 0; }
+/* The card grid: the record views at panel width and the same views across the
+   workbench stage. `auto-fill` + `minmax` is the one rule that gives both the
+   single column a 420px rail needs and the four a stage can hold. */
+.haru-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--memory-card-gap);
+  min-width: 0;
+}
+
+/* A titled block: the header line a card-shaped view opens with (an icon, a
+   name, a sentence). `--section-h` because it occupies the same band as a
+   `.haru-section` label elsewhere in the shell. */
+.haru-memory-heading { display: flex; align-items: flex-start; gap: var(--row-gap); min-width: 0; }
+.haru-memory-heading-icon { display: flex; flex-shrink: 0; color: var(--accent); }
+.haru-memory-heading-text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.haru-memory-heading-title {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  font-family: var(--font-sans);
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+.haru-memory-heading-note {
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Graph canvas furniture ──────────────────────────────────────────────────
+   The node list's header (search + counts), the inspector's chips and the
+   legend. All three were hand-sized; all three now sit on the row tokens. */
+.haru-memory-graph-pane {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 0;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+.haru-memory-graph-pane-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+  padding: var(--row-gap) var(--row-pad-x);
+  flex-shrink: 0;
+}
+.haru-memory-graph-counts {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+  min-width: 0;
+}
+.haru-memory-graph-counts > span { white-space: nowrap; }
+.haru-memory-graph-counts > span[data-tone='note'] { color: var(--text-dim); }
+
+/* The legend swatches. Each one is also the isolate control, so it is a real
+   button with a pressed state, styled as an Obsidian floating pill. */
+.haru-memory-legend { display: flex; flex-wrap: wrap; gap: 5px; max-width: calc(100% - 168px); pointer-events: auto; }
+.haru-memory-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-panel) 84%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-main) 8%, transparent);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+}
+.haru-memory-legend-btn:hover { color: var(--text-main); background: color-mix(in srgb, var(--bg-panel) 96%, transparent); }
+.haru-memory-legend-btn[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text-main);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.haru-memory-legend-swatch { display: flex; flex-shrink: 0; }
+
+.haru-memory-facts { display: flex; flex-wrap: wrap; gap: var(--row-gap); min-width: 0; }
+.haru-memory-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--row-gap);
+  max-width: 100%;
+  padding: 0 var(--badge-px);
+  min-height: var(--badge-h);
+  border-radius: var(--row-radius);
+  background: var(--overlay-hover);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.78);
+  color: var(--text-faint);
+  min-width: 0;
+}
+.haru-memory-fact > span:last-child {
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* A single relationship line in the inspector. It is a row, so it is a row:
+   `--row-h` with the shared hover wash and a pointer, which it previously had
+   as a 5px-radius box with its own padding. */
+.haru-memory-conn {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  min-height: var(--row-h);
+  padding: 0 var(--row-pad-x);
+  border: none;
+  border-radius: var(--row-radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-align: left;
+  min-width: 0;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+}
+.haru-memory-conn[data-clickable='true'] { cursor: pointer; }
+.haru-memory-conn[data-clickable='true']:hover { background: var(--overlay-hover); color: var(--text-main); }
+.haru-memory-conn[data-clickable='false'] { cursor: default; color: var(--text-dim); }
+.haru-memory-conn > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.haru-memory-conn > span:first-child { flex-shrink: 0; color: var(--text-faint); }
+
+/* The inspector's own frame: a dock card on the canvas edge, so it separates by
+   surface rather than by a grid line. */
+.haru-memory-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memory-card-gap);
+  padding: var(--panel-pad);
+  background: color-mix(in srgb, var(--bg-panel) 90%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 1px 0 0 color-mix(in srgb, var(--text-main) 7%, transparent),
+    var(--dock-shadow);
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* The matched run inside a search result. `2px` of horizontal room and a 2px
+   radius, and that is the one place in this file a bare number is correct: this
+   is a text decoration, not spacing between things, so it has no row rhythm to
+   join. The colour is derived from `--info` so it inverts with the theme. */
+.haru-memory-hit {
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 600;
+  color: var(--accent-2, var(--info));
+  background: color-mix(in srgb, var(--info) 15%, transparent);
+}
+
+/* ── Empty states ───────────────────────────────────────────────────────────
+   `.haru-empty` is the shell's icon + sentence + hint block. A memory view
+   only has to say *which* sentence, and the geometry is already defined. */
+.haru-memory-empty-lede { color: var(--text-main); font-family: var(--font-sans); font-size: var(--font-sm); font-weight: 600; }
+.haru-memory-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--row-gap);
+  padding: var(--panel-pad);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  flex-shrink: 0;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────────
+   Everything above transitions at or under 240ms on `--ease-out` (§5), and all
+   of it stops under `prefers-reduced-motion`. The transitions that were missing
+   before this pass were the panel's, which is why the sub-tab change and the
+   nav collapse read as abrupt next to the rest of the shell. */
+@media (prefers-reduced-motion: reduce) {
+  .haru-memory-bar,
+  .haru-memory-icon-btn,
+  .haru-memory-tool-btn,
+  .haru-memory-select,
+  .haru-memory-accent-btn,
+  .haru-memory-search,
+  .haru-memory-nav,
+  .haru-memory-card,
+  .haru-memory-legend-btn,
+  .haru-memory-conn,
+  .haru-memory-chip { transition: none; }
+}
+
+.haru-graph-lazy-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.haru-graph-lazy-bar .haru-memory-tool-btn {
+  flex: 1;
+  justify-content: center;
+  font-size: var(--font-3xs);
+}

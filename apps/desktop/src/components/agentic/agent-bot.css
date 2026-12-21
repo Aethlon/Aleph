@@ -1,0 +1,104 @@
+.haru-agent-bot {
+  --haru-bot-size: 1.375rem;
+  --haru-bot-tone: var(--text-main);
+  display: inline-block;
+  flex: 0 0 var(--haru-bot-size);
+  width: var(--haru-bot-size);
+  height: var(--haru-bot-size);
+  color: var(--haru-bot-tone);
+}
+
+.haru-agent-bot[data-size='sm'] { --haru-bot-size: 1.75rem; }
+.haru-agent-bot[data-bot='pip'] { --haru-bot-tone: var(--avatar-2); }
+.haru-agent-bot[data-bot='byte'] { --haru-bot-tone: var(--avatar-7); }
+.haru-agent-bot[data-bot='mochi'] { --haru-bot-tone: var(--avatar-8); }
+.haru-agent-bot[data-bot='patch'] { --haru-bot-tone: var(--avatar-5); }
+.haru-agent-bot[data-bot='sentry'] { --haru-bot-tone: var(--avatar-6); }
+.haru-agent-bot[data-bot='orbit'] { --haru-bot-tone: var(--avatar-4); }
+.haru-agent-bot[data-bot='rune'] { --haru-bot-tone: var(--text-muted); }
+.haru-agent-bot[data-bot='echo'] { --haru-bot-tone: var(--warning); }
+.haru-agent-bot[data-bot='tick'] { --haru-bot-tone: var(--success); }
+.haru-agent-bot[data-bot='flux'] { --haru-bot-tone: var(--avatar-1); }
+.haru-agent-bot[data-bot='dock'] { --haru-bot-tone: var(--avatar-3); }
+
+.haru-agent-bot-body,
+.haru-agent-bot-shell {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.haru-agent-bot-shell {
+  background: currentColor;
+  clip-path: polygon(22% 20%, 78% 20%, 78% 29%, 87% 29%, 87% 44%, 100% 44%, 100% 65%, 87% 65%, 87% 78%, 78% 78%, 78% 87%, 22% 87%, 22% 78%, 13% 78%, 13% 65%, 0 65%, 0 44%, 13% 44%, 13% 29%, 22% 29%);
+}
+
+.haru-agent-bot:is([data-bot='pip'], [data-bot='sentry'], [data-bot='tick']) .haru-agent-bot-shell {
+  clip-path: polygon(22% 12%, 36% 12%, 36% 29%, 64% 29%, 64% 12%, 78% 12%, 78% 29%, 87% 29%, 87% 44%, 100% 44%, 100% 65%, 87% 65%, 87% 84%, 13% 84%, 13% 65%, 0 65%, 0 44%, 13% 44%, 13% 29%, 22% 29%);
+}
+
+.haru-agent-bot-visor {
+  position: absolute;
+  inset: 36% 25% 24%;
+  background: var(--bg-deep);
+}
+
+.haru-agent-bot-eyes {
+  position: absolute;
+  inset: 26% 20%;
+  border-inline: 0.13rem solid currentColor;
+}
+
+.haru-agent-bot[data-state='success'] .haru-agent-bot-eyes { border-block-start: 0.1rem solid currentColor; }
+.haru-agent-bot:is([data-state='blocked'], [data-state='failed']) .haru-agent-bot-eyes { rotate: -12deg; }
+.haru-agent-bot[data-state='idle'] .haru-agent-bot-eyes { inset-block: 44% 40%; }
+
+.haru-agent-bot-visor::after {
+  content: '';
+  position: absolute;
+  inset: auto 42% 14%;
+  height: 10%;
+  background: currentColor;
+}
+
+.haru-agent-bot[data-state='thinking'] .haru-agent-bot-visor::after {
+  inset-inline: 60% 26%;
+}
+
+.haru-agent-bot[data-state='working'] .haru-agent-bot-eyes {
+  inset-block: 23% 45%;
+}
+
+.haru-agent-bot[data-state='success'] .haru-agent-bot-visor::after {
+  inset-inline: 34%;
+  height: 20%;
+  clip-path: polygon(0 0, 25% 0, 25% 50%, 75% 50%, 75% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.haru-agent-bot[data-state='blocked'] .haru-agent-bot-visor::after {
+  inset-inline: 43%;
+  height: 22%;
+  border-radius: var(--radius-circle);
+}
+
+.haru-agent-bot[data-state='failed'] .haru-agent-bot-visor::after {
+  inset-inline: 34%;
+  height: 20%;
+  clip-path: polygon(0 50%, 25% 50%, 25% 0, 75% 0, 75% 50%, 100% 50%, 100% 100%, 75% 100%, 75% 50%, 25% 50%, 25% 100%, 0 100%);
+}
+
+.haru-agent-bot-mark {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  width: 24%;
+  height: 24%;
+  color: var(--accent);
+  background: currentColor;
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
+}
+
+.haru-agent-bot:not([data-bot='vanta']):not([data-state='blocked']):not([data-state='failed']) .haru-agent-bot-mark { display: none; }
+.haru-agent-bot[data-state='blocked'] .haru-agent-bot-mark { color: var(--warning); }
+.haru-agent-bot[data-state='failed'] .haru-agent-bot-mark { color: var(--error); }

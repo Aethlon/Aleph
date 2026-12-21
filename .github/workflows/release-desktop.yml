@@ -1,0 +1,183 @@
+# Aleph / HARU desktop installers — continuous delivery.
+#
+# Builds the Tauri app on every desktop platform and attaches the installers to
+# a GitHub Release. The default flavor is **ADE-only**: the Agent Desktop
+# (agent.html + crew.html) without the IDE entry, Monaco editor or VANTA
+# viewer, via `src-tauri/tauri.ade.conf.json` -> `npm run build:ade` ->
+# `dist-ade/`. Run the workflow manually with "Include the IDE" to build the
+# full app (`index.html` + VANTA viewer) instead.
+#
+#   windows-x64  -> NSIS setup .exe (+ .msi)
+#   macos-arm64  -> .dmg (Apple Silicon)
+#   macos-x64    -> .dmg (Intel)
+#   linux-x64    -> .deb, .rpm, .AppImage
+#
+# Triggers:
+#   * push a tag like v0.1.0   -> build + create the GitHub Release with all
+#                                 installers and SHA256SUMS.txt (ADE-only)
+#   * workflow_dispatch        -> build + upload workflow artifacts (no release)
+#
+# Installers are unsigned unless signing secrets are configured. See
+# docs/INSTALLERS.md for how users can run unsigned builds and how to add
+# Authenticode / Developer ID signing later.
+name: Release desktop installers
+
+"on":
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      include_ide:
+        description: Include the IDE (build the full app instead of ADE-only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUSTUP_TOOLCHAIN: 1.95.0
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x64
+            os: windows-latest
+            rustTarget: ''
+          - platform: macos-arm64
+            os: macos-latest
+            rustTarget: aarch64-apple-darwin
+          - platform: macos-x64
+            os: macos-15-intel
+            rustTarget: x86_64-apple-darwin
+          - platform: linux-x64
+            os: ubuntu-latest
+            rustTarget: ''
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95.0
+
+      - name: Add Rust target (cross builds)
+        if: matrix.rustTarget != ''
+        run: rustup target add ${{ matrix.rustTarget }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: desktop-${{ matrix.platform }}
+          workspaces: '. -> target'
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev patchelf libssl-dev pkg-config build-essential \
+            curl wget file rpm
+
+      - name: Install desktop dependencies
+        working-directory: apps/desktop
+        run: npm ci --no-audit --no-fund
+
+      - name: Build Tauri installers
+        working-directory: apps/desktop
+        shell: bash
+        env:
+          # Optional signing: when these repository secrets exist Tauri signs the
+          # Windows NSIS/MSI and macOS .app with the configured certificates.
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          # ADE-only by default (tags always); `include_ide` opts into the full app.
+          flavor="src-tauri/tauri.ade.conf.json"
+          if [ "${{ inputs.include_ide }}" = "true" ]; then
+            flavor=""
+          fi
+          # Updater artifacts require a minisign private key; without the secret
+          # the bundler cannot sign them, so CI builds disable them. This second
+          # --config is merged on top of the flavor config by the Tauri CLI.
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo '{"bundle":{"createUpdaterArtifacts":true}}' > src-tauri/tauri.ci.conf.json
+          else
+            echo '{"bundle":{"createUpdaterArtifacts":false}}' > src-tauri/tauri.ci.conf.json
+          fi
+          args="--config src-tauri/tauri.ci.conf.json"
+          if [ -n "$flavor" ]; then
+            args="--config $flavor $args"
+          fi
+          if [ -n "${{ matrix.rustTarget }}" ]; then
+            npm run tauri build -- $args --target ${{ matrix.rustTarget }}
+          else
+            npm run tauri build -- $args
+          fi
+
+      - name: Collect installers and checksums
+        run: node scripts/collect-release-artifacts.mjs . ${{ matrix.platform }}
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: aleph-desktop-${{ matrix.platform }}
+          path: release-assets/${{ matrix.platform }}/
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: aleph-desktop-*
+          merge-multiple: true
+
+      - name: Generate combined checksums
+        run: |
+          cd release-assets
+          find . -type f ! -name 'SHA256SUMS.txt' | sort | xargs sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attach installers to GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/**/*
+          fail_on_unmatched_files: true
+          generate_release_notes: true

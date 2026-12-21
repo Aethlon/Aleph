@@ -1,0 +1,95 @@
+/* HARU skin for the shadcn Sonner toaster. Neutral warm-black surfaces, no
+   accent outline, quiet hairline border. */
+.haru-sonner-toaster {
+  --width: min(360px, calc(100vw - 24px));
+  font-family: var(--font-sans);
+  z-index: 1400;
+}
+
+.haru-sonner-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong, var(--border)) !important;
+  border-radius: 12px !important;
+  background: var(--bg-panel, var(--bg-card)) !important;
+  color: var(--text-main) !important;
+  box-shadow:
+    0 18px 40px -20px color-mix(in srgb, var(--bg-deep) 65%, transparent),
+    0 2px 8px color-mix(in srgb, var(--bg-deep) 25%, transparent) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+}
+
+.haru-sonner-title {
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.haru-sonner-description {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haru-sonner-icon {
+  color: var(--text-dim);
+  margin-top: 1px;
+}
+
+.haru-sonner-toast[data-type='success'] .haru-sonner-icon {
+  color: var(--success, var(--text-main));
+}
+
+.haru-sonner-toast[data-type='error'] .haru-sonner-icon {
+  color: var(--error, var(--text-main));
+}
+
+.haru-sonner-toast[data-type='warning'] .haru-sonner-icon {
+  color: var(--warning, var(--text-main));
+}
+
+.haru-sonner-action {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 8px;
+  background: var(--overlay-hover);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.haru-sonner-action:hover {
+  background: var(--overlay-active);
+}
+
+.haru-sonner-cancel {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.haru-sonner-close {
+  border: 1px solid var(--border-subtle, var(--border)) !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel, var(--bg-card)) !important;
+  color: var(--text-muted) !important;
+}
+
+.haru-sonner-close:hover {
+  background: var(--overlay-hover) !important;
+  color: var(--text-main) !important;
+}

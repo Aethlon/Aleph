@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Aleph Remote",
+    "slug": "haru-remote",
+    "scheme": [
+      "haru-remote",
+      "aleph"
+    ],
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#090B0E",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "xyz.aethlon.haru.remote",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan Aleph linking QR codes from Aleph Desktop to link your machine to your account.",
+        "NSMicrophoneUsageDescription": "Record voice prompts and send them to your paired Aleph Desktop.",
+        "NSPhotoLibraryUsageDescription": "Attach screenshots and images to Aleph sessions."
+      }
+    },
+    "android": {
+      "package": "xyz.aethlon.haru.remote",
+      "adaptiveIcon": {
+        "backgroundColor": "#090B0E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-audio",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Aleph Remote to scan Aleph linking QR codes from Aleph Desktop."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Aleph Remote to attach images to prompts."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

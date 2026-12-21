@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Repo shim for Linux/macOS: ./haru
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exe="$root/target/release/haru-cli"
+if [ ! -x "$exe" ]; then
+  exe="$root/target/debug/haru-cli"
+fi
+if [ ! -x "$exe" ]; then
+  (cd "$root" && cargo build -p haru-cli --bin haru-cli)
+  exe="$root/target/debug/haru-cli"
+fi
+exec "$exe" "$@"

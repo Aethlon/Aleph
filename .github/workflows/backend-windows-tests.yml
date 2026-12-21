@@ -1,0 +1,105 @@
+name: Backend Windows tests
+
+# The Windows test executable used to die at startup with
+# STATUS_ENTRYPOINT_NOT_FOUND because it imported TaskDialogIndirect from
+# comctl32.dll without a Common Controls v6 manifest. apps/desktop/src-tauri/build.rs now
+# embeds one (apps/desktop/src-tauri/haru.rc). This workflow proves it on the pinned GNU
+# toolchain, which is the toolchain verified on the HARU dev machine.
+
+"on":
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-windows-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-tests:
+    name: cargo fmt, clippy, check, test (Windows GNU)
+    runs-on: windows-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # rustc's windows-gnu target links with gcc; install the MinGW-w64
+      # toolchain through MSYS2 (windows-latest no longer ships it on PATH).
+      - name: Install MinGW linker (windows-gnu)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc
+
+      - name: Add MinGW to PATH (windows-gnu)
+        shell: pwsh
+        run: |
+          $mingw = Join-Path '${{ steps.msys2.outputs.msys2-location }}' 'mingw64\bin'
+          if (-not (Test-Path (Join-Path $mingw 'gcc.exe'))) {
+            throw "MinGW gcc.exe not found at $mingw"
+          }
+          $mingw | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Write-Host "using $mingw"
+
+      # rust-toolchain.toml pins 1.95.0-x86_64-pc-windows-gnu. Installing the
+      # exact toolchain here also keeps the file honest if it changes.
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95.0-x86_64-pc-windows-gnu
+          components: clippy, rustfmt
+
+      - name: Confirm toolchain
+        shell: pwsh
+        run: |
+          $info = (rustc -vV) -join "`n"
+          if ($info -notmatch 'host: x86_64-pc-windows-gnu') {
+            throw 'expected the x86_64-pc-windows-gnu host toolchain'
+          }
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      # tauri-build embeds apps/desktop/dist, so it must exist before any cargo
+      # command that builds the app crate.
+      - name: Build frontend dist
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check Rust formatting (changed files)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/ci-rustfmt-changed.mjs
+
+      - name: Clippy
+        run: cargo clippy -p haru --lib --no-deps
+
+      - name: Check
+        run: cargo check -p haru --lib
+
+      # --test-threads=1: several suites share process-wide registries
+      # (vanta, event_bus, the world).
+      - name: Test
+        run: cargo test -p haru --lib --no-fail-fast -- --test-threads=1

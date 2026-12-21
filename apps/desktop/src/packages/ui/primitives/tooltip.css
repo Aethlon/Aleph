@@ -1,0 +1,36 @@
+/* ── @haru/ui tooltip ────────────────────────────────────────────────────────
+   Token-only. A tooltip is a transient hint, so it takes the raised surface
+   and the small radius; it never draws a full card around the trigger. */
+
+.haru-tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.haru-tooltip {
+  position: absolute;
+  left: 50%;
+  z-index: var(--z-tooltip);
+  max-width: 280px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--elevation-raised);
+  transform: translateX(-50%);
+}
+
+.haru-tooltip[data-side='top'] {
+  bottom: calc(100% + 6px);
+}
+
+.haru-tooltip[data-side='bottom'] {
+  top: calc(100% + 6px);
+}

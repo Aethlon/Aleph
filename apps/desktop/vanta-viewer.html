@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted @font-face rules live in src/index.css — see index.html for
+         why the two normal-latin faces are preloaded rather than fetched remote. -->
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <title>VANTA</title>
+    <style>
+      html { margin: 0; }
+      body { margin: 0; overflow: hidden; }
+      /* base.css sizes `body, #root`; this entry point mounts into #vanta-root
+         (the same rule agent-window.css carries for #agent-root). */
+      #vanta-root { width: 100%; height: 100%; overflow: hidden; }
+    </style>
+    <!-- No CSP meta here, deliberately: agent.html has none either, because
+         Tauri injects the policy from backend/tauri.conf.json as a meta tag at
+         response time and a hand-written one would be a second, stricter policy
+         (its connect-src would refuse the dev server's HMR socket). The
+         posture that matters is copied instead: theme-boot.js is an external
+         classic script, never an inline block, and nothing here runs inline. -->
+    <script src="/theme-boot.js"></script>
+  </head>
+
+  <body>
+    <div id="vanta-root"></div>
+    <script type="module" src="/src/vanta-viewer/boot.tsx"></script>
+  </body>
+</html>

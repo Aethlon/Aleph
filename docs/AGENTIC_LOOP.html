@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Aleph · The agentic loop, in depth</title>
+<style>
+  :root{
+    --bg:#0E1114;
+    --bg-deep:#0A0C0E;
+    --surface:#16191D;
+    --surface-2:#1C2025;
+    --panel:#20252B;
+    --border:#262B31;
+    --border-strong:#343B43;
+    --text:#EEF1F3;
+    --muted:#9AA3AD;
+    --dim:#6B737C;
+    --accent:#7C93FF;
+    --accent-fill:#3D5AF1;
+    --accent-soft:rgba(124,147,255,.13);
+    --warn:#E5B567;
+    --ok:#8FD4A8;
+    --err:#F08A8A;
+    --mono:'JetBrains Mono','Cascadia Code','SF Mono',Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
+    --radius:16px;
+    --max:940px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:
+      radial-gradient(1100px 520px at 85% -120px, rgba(61,90,241,.16), transparent 60%),
+      radial-gradient(900px 420px at -10% 0%, rgba(124,147,255,.08), transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:var(--sans);line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,kbd{font-family:var(--mono);font-size:.86em}
+  code{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:.1em .38em;color:#DCE3F2}
+  kbd{background:var(--surface-2);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;padding:.05em .45em;color:var(--text)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg) 93%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:.02em}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .topbar .where{color:var(--dim);font-size:13px;font-family:var(--mono)}
+  .topbar .spacer{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--muted);
+    border-radius:999px;padding:3px 11px;font-size:12px;font-family:var(--mono);white-space:nowrap}
+  .chip.accent{color:var(--accent);border-color:rgba(124,147,255,.35);background:var(--accent-soft)}
+
+  /* ---------- layout ---------- */
+  .shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:40px 24px 120px}
+  @media (max-width:1000px){.shell{grid-template-columns:1fr;padding:24px 18px 90px}}
+
+  nav.toc{position:sticky;top:84px;align-self:start;font-size:13.5px}
+  @media (max-width:1000px){nav.toc{display:none}}
+  .toc-title{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 12px 10px}
+  .toc a{display:flex;gap:10px;align-items:baseline;color:var(--muted);padding:5px 10px;border-radius:8px;border-left:2px solid transparent}
+  .toc a .n{font-family:var(--mono);font-size:11px;color:var(--dim);min-width:20px}
+  .toc a:hover{background:var(--surface);color:var(--text);text-decoration:none}
+  .toc a.active{color:var(--text);background:var(--surface);border-left-color:var(--accent)}
+  .toc a.active .n{color:var(--accent)}
+
+  main{min-width:0}
+
+  /* ---------- hero ---------- */
+  .hero{padding:8px 0 44px;border-bottom:1px solid var(--border);margin-bottom:44px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent)}
+  h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:18px 0 16px;letter-spacing:-.025em;font-weight:640}
+  h1 .thin{color:var(--muted);font-weight:420}
+  .lede{font-size:18px;color:var(--muted);max-width:64ch;margin:0}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+
+  /* ---------- sections ---------- */
+  section.chapter{padding:10px 0 42px;margin-bottom:14px;border-bottom:1px solid var(--border);scroll-margin-top:80px}
+  section.chapter:last-of-type{border-bottom:0}
+  .chapter-head{display:flex;align-items:baseline;gap:14px;margin:0 0 8px}
+  .chapter-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
+  h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.015em;margin:0;font-weight:620}
+  .chapter-sub{color:var(--muted);margin:0 0 20px;max-width:72ch}
+  h3{font-size:17px;margin:30px 0 10px;letter-spacing:-.01em;font-weight:620}
+  h4{font-size:14px;margin:22px 0 8px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:520}
+  p{margin:0 0 14px;max-width:74ch}
+  ul,ol{margin:0 0 16px;padding-left:22px;max-width:74ch}
+  li{margin:5px 0}
+  li::marker{color:var(--dim)}
+  strong{font-weight:620}
+
+  /* ---------- cards & grids ---------- */
+  .card{background:linear-gradient(180deg,var(--surface),var(--surface) 60%,var(--surface-2));border:1px solid var(--border);border-radius:var(--radius);padding:22px 22px 18px;margin:18px 0}
+  .card.tight{padding:16px 16px 12px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr}}
+  .mini{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .mini h5{margin:0 0 6px;font-size:13.5px;font-weight:620;display:flex;align-items:center;gap:8px}
+  .mini p{margin:0;font-size:13.5px;color:var(--muted);max-width:none}
+  .mini .mono{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+
+  /* ---------- diagram primitives ---------- */
+  .flow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0;padding:18px;background:var(--bg-deep);border:1px solid var(--border);border-radius:14px}
+  .node{background:var(--surface-2);border:1px solid var(--border-strong);border-radius:10px;padding:9px 15px;font-size:13.5px;color:var(--text);white-space:nowrap;line-height:1.35;text-align:center}
+  .node small{display:block;font-size:11px;color:var(--dim);font-family:var(--mono)}
+  .node.accent{border-color:rgba(124,147,255,.5);background:var(--accent-soft);color:#DCE3FF}
+  .node.dashed{border-style:dashed}
+  .arrow{color:var(--dim);font-size:16px;line-height:1;user-select:none}
+  .arrow::after{content:'→'}
+  .arrow.down::after{content:'↓'}
+  .arrow.dashed{color:var(--accent)}
+  .flow.col{flex-direction:column;align-items:stretch}
+  .flow.col .node{width:100%;text-align:left}
+  .flow.col .arrow{align-self:center}
+  .caption{font-size:12.5px;color:var(--dim);margin:8px 0 0;text-align:center}
+
+  /* ---------- SVG diagrams ---------- */
+  .dg{width:100%;height:auto;display:block;font-family:var(--sans)}
+  .dg .box{fill:#1A1E23;stroke:#3A4048;stroke-width:1}
+  .dg .box-accent{fill:rgba(124,147,255,.07);stroke:rgba(124,147,255,.55)}
+  .dg .edge{stroke:#4A525C;stroke-width:1.2;fill:none}
+  .dg .edge-accent{stroke:var(--accent);stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+  .dg .t{fill:var(--text);font-size:14px;font-weight:600}
+  .dg .st{fill:var(--muted);font-size:12px}
+  .dg .cap{fill:var(--dim);font-size:12.5px}
+  .dg .lbl{fill:var(--accent);font-size:11.5px;font-family:var(--mono)}
+  .dg .group{fill:rgba(124,147,255,.035);stroke:rgba(124,147,255,.18);stroke-width:1}
+  .dg .group-hot{fill:rgba(124,147,255,.07);stroke:rgba(124,147,255,.42)}
+  .dg .gt{fill:var(--dim);font-size:11px;font-family:var(--mono);letter-spacing:.12em}
+  .dg .t2{fill:var(--text);font-size:13px;font-weight:600}
+  .dg .t3{fill:var(--text);font-size:11.5px;font-weight:600}
+  .dg .sm{fill:var(--dim);font-size:10.5px}
+  .dg-divider{height:1px;background:var(--border);margin:28px 0 20px}
+  /* The map is dense: on a phone, keep it legible by scrolling it sideways
+     instead of shrinking the labels to nothing. */
+  @media (max-width:760px){
+    .diagram-card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram-card .dg{min-width:760px}
+  }
+
+  /* ---------- stage walkthrough ---------- */
+  .stages{margin:18px 0 6px}
+  .stage{background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--border);border-radius:14px;padding:16px 18px 12px;margin:0}
+  .stage-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .stage-num{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid rgba(124,147,255,.35);background:var(--accent-soft);border-radius:6px;padding:1px 7px}
+  .stage-title{font-weight:620;font-size:15px}
+  .stage-where{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .stage-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:8px}
+  .stage-row:last-of-type{margin-bottom:0}
+  .sbox{flex:1 1 150px;min-width:0;background:var(--bg-deep);border:1px solid var(--border-strong);border-radius:9px;padding:8px 11px;font-size:12.5px;line-height:1.45}
+  .sbox small{display:block;color:var(--dim);font-size:11px;line-height:1.45}
+  .sbox.accent{border-color:rgba(124,147,255,.5);background:var(--accent-soft)}
+  .sarrow{flex:0 0 auto;align-self:center;color:var(--dim);font-size:13px}
+  .sarrow::after{content:'→'}
+  .sarrow-down{color:var(--dim);font-size:13px;text-align:center;padding:3px 0}
+  .sarrow-down::after{content:'↓'}
+  .stage-note{color:var(--muted);font-size:13px;margin:10px 0 2px;max-width:74ch}
+  .stage-note.accent-note{color:var(--accent);font-family:var(--mono);font-size:12px}
+  .stage-link{display:flex;justify-content:center;color:var(--dim);font-size:16px;padding:4px 0}
+  .merge{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1.15fr);gap:10px;align-items:center}
+  .merge .sources{display:grid;gap:6px}
+  .merge-mid{display:flex;justify-content:center;align-items:center;color:var(--dim);font-size:14px}
+  .merge-target{display:grid;gap:2px}
+  @media (max-width:720px){
+    .merge{grid-template-columns:1fr}
+    .merge-mid .sarrow::after{content:'↓'}
+    .stage-where{margin-left:0;width:100%}
+  }
+  @media (max-width:640px){
+    .topbar .where,.topbar .chip{display:none}
+    .topbar-in{padding:10px 16px}
+  }
+
+  /* ---------- badges ---------- */
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:1px 9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--border-strong);color:var(--muted);vertical-align:middle}
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.live{color:var(--ok);border-color:rgba(143,212,168,.3)}
+  .badge.plan{color:var(--warn);border-color:rgba(229,181,103,.32)}
+  .badge.core{color:var(--accent);border-color:rgba(124,147,255,.35)}
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:16px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:520;
+    padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg-deep);white-space:nowrap}
+  td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{color:var(--text)}
+  td code{white-space:nowrap}
+
+  /* ---------- callouts ---------- */
+  .callout{border-left:2px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  .callout.warn{border-left-color:var(--warn);background:rgba(229,181,103,.08)}
+  .callout strong{color:var(--text)}
+  .callout p:last-child{margin-bottom:0}
+
+  /* ---------- code block ---------- */
+  .code{background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow-x:auto;margin:14px 0;
+    font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#C9D1E0;white-space:pre}
+  .code .c{color:var(--dim)}
+  .code .k{color:var(--accent)}
+  .code .s{color:var(--ok)}
+  .code .n{color:var(--warn)}
+
+  /* ---------- side-by-side comparison ---------- */
+  .versus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+  @media (max-width:860px){.versus{grid-template-columns:1fr}}
+  .versus .card{margin:0}
+  .versus h4{margin-top:0}
+
+  footer{max-width:var(--max);margin:0 auto;padding:0 24px 80px;color:var(--dim);font-size:13px}
+  footer .rule{height:1px;background:var(--border);margin:0 0 22px}
+
+  ::selection{background:rgba(124,147,255,.32)}
+  @media print{
+    body{background:#fff;color:#111}
+    .topbar,nav.toc{display:none}
+    .shell{display:block;padding:0}
+    .card,.mini,.flow,.code,.table-wrap{border-color:#ccc;background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="dot"></span>Aleph</div>
+    <span class="where">runtime explainer</span>
+    <div class="spacer"></div>
+    <span class="chip">v0.1.0</span>
+    <span class="chip accent">Rust harness</span>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-title">Contents</p>
+    <a href="#s1"><span class="n">01</span>The big picture</a>
+    <a href="#s2"><span class="n">02</span>Anatomy of a run</a>
+    <a href="#s3"><span class="n">03</span>One turn, step by step</a>
+    <a href="#s4"><span class="n">04</span>Guardrails</a>
+    <a href="#s5"><span class="n">05</span>Context &amp; compaction</a>
+    <a href="#s6"><span class="n">06</span>Budgets &amp; goals</a>
+    <a href="#s7"><span class="n">07</span>Memory &amp; learning</a>
+    <a href="#s8"><span class="n">08</span>Code Mode</a>
+    <a href="#s9"><span class="n">09</span>Permissions &amp; checkpoints</a>
+    <a href="#s10"><span class="n">10</span>Sub-agents &amp; orchestration</a>
+    <a href="#s11"><span class="n">11</span>Persistence &amp; replay</a>
+    <a href="#s12"><span class="n">12</span>ARK, the kernel</a>
+    <a href="#map"><span class="n">§</span>Code map</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">ADE · harness · deep dive</div>
+      <h1>The HARU agentic loop,<br /><span class="thin">in depth.</span></h1>
+      <p class="lede">What actually happens when you send a message: the loop, the memory it
+        carries, and Code Mode - simply first, then in detail.</p>
+      <div class="meta-row">
+        <span class="chip">ADE</span>
+        <span class="chip">IDE</span>
+        <span class="chip">CLI</span>
+        <span class="chip">Remote console</span>
+        <span class="chip">Headless server</span>
+        <span class="chip accent">one loop, many run instances</span>
+      </div>
+    </header>
+
+    <!-- ================= 01 ================= -->
+    <section class="chapter" id="s1">
+      <div class="chapter-head"><span class="chapter-num">01</span><h2>The whole process</h2></div>
+      <p class="chapter-sub">One message in, one checked answer out - in plain words. Every other chapter is just detail on this.</p>
+
+      <div class="card diagram-card">
+        <svg class="dg" viewBox="0 0 1160 1840" role="img" aria-label="One map of the HARU agent loop: your message becomes a run, the run is prepared, context is assembled, the model is called, tools run, a correction layer guards the loop, the answer is checked and verified, and the run is persisted and learned from.">
+          <defs>
+            <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#4A525C" />
+            </marker>
+            <marker id="map-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#7C93FF" />
+            </marker>
+          </defs>
+
+          <!-- ============ 01 · ENTRY ============ -->
+          <rect class="group" x="40" y="20" width="1000" height="140" rx="14" />
+          <text class="gt" x="56" y="42">01 · ENTRY - YOUR MESSAGE</text>
+          <rect class="box" x="70" y="56" width="290" height="70" rx="10" />
+          <text class="t" x="215" y="84" text-anchor="middle" dominant-baseline="central">You send a message</text>
+          <text class="st" x="215" y="106" text-anchor="middle" dominant-baseline="central">ADE · IDE · CLI · phone · headless</text>
+          <line class="edge" x1="362" y1="91" x2="382" y2="91" marker-end="url(#map-arrow)" />
+          <rect class="box" x="385" y="56" width="290" height="70" rx="10" />
+          <text class="t" x="530" y="84" text-anchor="middle" dominant-baseline="central">Thread → Run</text>
+          <text class="st" x="530" y="106" text-anchor="middle" dominant-baseline="central">one primary session per project</text>
+          <line class="edge" x1="677" y1="91" x2="697" y2="91" marker-end="url(#map-arrow)" />
+          <rect class="box" x="700" y="56" width="290" height="70" rx="10" />
+          <text class="t" x="845" y="84" text-anchor="middle" dominant-baseline="central">Queue or steer</text>
+          <text class="st" x="845" y="106" text-anchor="middle" dominant-baseline="central">busy? steer · else start · max 5</text>
+          <line class="edge" x1="540" y1="160" x2="540" y2="176" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 02 · PREPARE ============ -->
+          <rect class="group" x="40" y="180" width="1000" height="150" rx="14" />
+          <text class="gt" x="56" y="202">02 · PREPARE</text>
+          <rect class="box" x="70" y="214" width="455" height="44" rx="8" />
+          <text class="t2" x="86" y="231">Resolve model + directory</text>
+          <text class="sm" x="86" y="246">provider · endpoint · key · thinking · project root or worktree</text>
+          <rect class="box" x="575" y="214" width="455" height="44" rx="8" />
+          <text class="t2" x="591" y="231">Claim the turn</text>
+          <text class="sm" x="591" y="246">durable write-ahead record - survives a crash</text>
+          <rect class="box" x="70" y="272" width="455" height="44" rx="8" />
+          <text class="t2" x="86" y="289">Guess the intent</text>
+          <text class="sm" x="86" y="304">heuristic: plan mode · large task · explicit "make a plan"</text>
+          <rect class="box" x="575" y="272" width="455" height="44" rx="8" />
+          <text class="t2" x="591" y="289">Draft a plan?</text>
+          <text class="sm" x="591" y="304">≤7 steps, one cheap call · plan gate: approve or reject, 10-min TTL</text>
+          <line class="edge" x1="540" y1="330" x2="540" y2="346" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 03 · CONTEXT ============ -->
+          <rect class="group" x="40" y="350" width="1000" height="270" rx="14" />
+          <text class="gt" x="56" y="372">03 · CONTEXT ASSEMBLY</text>
+          <rect class="box" x="70" y="384" width="420" height="44" rx="8" />
+          <text class="t3" x="84" y="400">Recent turns</text>
+          <text class="sm" x="84" y="416">+ a digest of older history</text>
+          <rect class="box" x="70" y="431" width="420" height="44" rx="8" />
+          <text class="t3" x="84" y="447">Vanta code bundle</text>
+          <text class="sm" x="84" y="463">repo snapshot · project instructions · graph excerpt</text>
+          <rect class="box" x="70" y="478" width="420" height="44" rx="8" />
+          <text class="t3" x="84" y="494">Layered memory</text>
+          <text class="sm" x="84" y="510">L1 working · L2 persistent · L3 repository</text>
+          <rect class="box" x="70" y="525" width="420" height="44" rx="8" />
+          <text class="t3" x="84" y="541">Preferences · shared memory</text>
+          <text class="sm" x="84" y="557">≤12 preference lines · 3 shared entries</text>
+          <rect class="box" x="70" y="572" width="420" height="44" rx="8" />
+          <text class="t3" x="84" y="588">Rules &amp; instructions</text>
+          <text class="sm" x="84" y="604">AGENTS.md · ~/.haru/AGENTS.md · .haru/rules</text>
+          <line class="edge" x1="492" y1="435" x2="514" y2="435" marker-end="url(#map-arrow)" />
+          <rect class="box box-accent" x="520" y="395" width="230" height="80" rx="10" />
+          <text class="t2" x="635" y="418" text-anchor="middle" dominant-baseline="central">Context compiler</text>
+          <text class="sm" x="635" y="435" text-anchor="middle" dominant-baseline="central">dedupe by hash · required first</text>
+          <text class="sm" x="635" y="450" text-anchor="middle" dominant-baseline="central">6,000-token section budget</text>
+          <line class="edge" x1="635" y1="475" x2="635" y2="486" marker-end="url(#map-arrow)" />
+          <rect class="box" x="520" y="490" width="230" height="44" rx="8" />
+          <text class="t2" x="635" y="505" text-anchor="middle" dominant-baseline="central">Context snapshot</text>
+          <text class="sm" x="635" y="522" text-anchor="middle" dominant-baseline="central">what was actually sent, per turn</text>
+          <line class="edge" x1="635" y1="534" x2="635" y2="545" marker-end="url(#map-arrow)" />
+          <rect class="box" x="520" y="549" width="230" height="64" rx="8" />
+          <text class="t2" x="635" y="566" text-anchor="middle" dominant-baseline="central">Prompt</text>
+          <text class="sm" x="635" y="583" text-anchor="middle" dominant-baseline="central">prefix: identity · rules · tools</text>
+          <text class="sm" x="635" y="598" text-anchor="middle" dominant-baseline="central">tail: guidance · notices</text>
+          <line class="edge" x1="540" y1="620" x2="540" y2="636" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 04 · MODEL CALL ============ -->
+          <rect class="group group-hot" x="40" y="640" width="1000" height="170" rx="14" />
+          <text class="gt" x="56" y="662">04 · THE MODEL CALL</text>
+          <rect class="box" x="70" y="674" width="290" height="56" rx="10" />
+          <text class="t2" x="215" y="695" text-anchor="middle" dominant-baseline="central">Build request</text>
+          <text class="st" x="215" y="712" text-anchor="middle" dominant-baseline="central">system · history · tools by mode · images</text>
+          <line class="edge" x1="362" y1="702" x2="382" y2="702" marker-end="url(#map-arrow)" />
+          <rect class="box box-accent" x="385" y="674" width="290" height="56" rx="10" />
+          <text class="t2" x="530" y="695" text-anchor="middle" dominant-baseline="central">Stream</text>
+          <text class="st" x="530" y="712" text-anchor="middle" dominant-baseline="central">text · reasoning · tool deltas</text>
+          <line class="edge" x1="677" y1="702" x2="697" y2="702" marker-end="url(#map-arrow)" />
+          <rect class="box" x="700" y="674" width="290" height="56" rx="10" />
+          <text class="t2" x="845" y="695" text-anchor="middle" dominant-baseline="central">Steer window</text>
+          <text class="st" x="845" y="712" text-anchor="middle" dominant-baseline="central">stop or steer drops the request</text>
+          <rect class="box" x="70" y="744" width="222" height="40" rx="8" />
+          <text class="sm" x="181" y="764" text-anchor="middle" dominant-baseline="central">Retry 2 / 4 / 8 s (retry-after ≤10 min)</text>
+          <rect class="box" x="309" y="744" width="222" height="40" rx="8" />
+          <text class="sm" x="420" y="764" text-anchor="middle" dominant-baseline="central">Overflow: compact once, then retry</text>
+          <rect class="box" x="548" y="744" width="222" height="40" rx="8" />
+          <text class="sm" x="659" y="764" text-anchor="middle" dominant-baseline="central">Empty reply: nudge, up to 3</text>
+          <rect class="box" x="787" y="744" width="223" height="40" rx="8" />
+          <text class="sm" x="898" y="764" text-anchor="middle" dominant-baseline="central">Auth error: no retry, fail</text>
+          <line class="edge" x1="540" y1="810" x2="540" y2="826" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 05 · TOOLS ============ -->
+          <rect class="group" x="40" y="830" width="1000" height="240" rx="14" />
+          <text class="gt" x="56" y="852">05 · TOOLS</text>
+          <rect class="box" x="70" y="864" width="290" height="56" rx="10" />
+          <text class="t2" x="215" y="885" text-anchor="middle" dominant-baseline="central">Reads - parallel</text>
+          <text class="st" x="215" y="902" text-anchor="middle" dominant-baseline="central">allowlist · pool of 4 · 300 s each</text>
+          <rect class="box" x="385" y="864" width="290" height="56" rx="10" />
+          <text class="t2" x="530" y="885" text-anchor="middle" dominant-baseline="central">Writes - serial</text>
+          <text class="st" x="530" y="902" text-anchor="middle" dominant-baseline="central">declared paths · no same-file races</text>
+          <rect class="box" x="700" y="864" width="290" height="56" rx="10" />
+          <text class="t2" x="845" y="885" text-anchor="middle" dominant-baseline="central">Everything else - barrier</text>
+          <text class="st" x="845" y="902" text-anchor="middle" dominant-baseline="central">commands · browser · code mode</text>
+          <rect class="box" x="70" y="944" width="290" height="56" rx="10" />
+          <text class="t2" x="215" y="965" text-anchor="middle" dominant-baseline="central">Approval gate</text>
+          <text class="st" x="215" y="982" text-anchor="middle" dominant-baseline="central">rules → sandbox → risk → ask (120 s)</text>
+          <rect class="box" x="385" y="944" width="290" height="56" rx="10" />
+          <text class="t2" x="530" y="965" text-anchor="middle" dominant-baseline="central">Cancel</text>
+          <text class="st" x="530" y="982" text-anchor="middle" dominant-baseline="central">100 ms poll · 2 s grace · tree killed</text>
+          <rect class="box" x="700" y="944" width="290" height="56" rx="10" />
+          <text class="t2" x="845" y="965" text-anchor="middle" dominant-baseline="central">Apply by call index</text>
+          <text class="st" x="845" y="982" text-anchor="middle" dominant-baseline="central">finishing fast never reorders</text>
+          <text class="sm" x="70" y="1028">early reads: leading calls start while the model still streams (≤4, until the first barrier) · plan mode is read-only</text>
+          <line class="edge" x1="540" y1="1070" x2="540" y2="1086" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 06 · CORRECTION ============ -->
+          <rect class="group" x="40" y="1090" width="1000" height="180" rx="14" />
+          <text class="gt" x="56" y="1112">06 · CORRECTION - BEFORE THE NEXT CALL</text>
+          <rect class="box" x="70" y="1124" width="290" height="60" rx="10" />
+          <text class="t2" x="215" y="1146" text-anchor="middle" dominant-baseline="central">No-progress counter</text>
+          <text class="st" x="215" y="1164" text-anchor="middle" dominant-baseline="central">≥0.9 similar args: nudge at 2, stop at 3</text>
+          <rect class="box" x="385" y="1124" width="290" height="60" rx="10" />
+          <text class="t2" x="530" y="1146" text-anchor="middle" dominant-baseline="central">Action tracker</text>
+          <text class="st" x="530" y="1164" text-anchor="middle" dominant-baseline="central">identical calls, outputs, errors blocked</text>
+          <rect class="box" x="700" y="1124" width="290" height="60" rx="10" />
+          <text class="t2" x="845" y="1146" text-anchor="middle" dominant-baseline="central">Semantic hint</text>
+          <text class="st" x="845" y="1164" text-anchor="middle" dominant-baseline="central">cosine ≥ 0.55 · advisory only</text>
+          <rect class="box" x="70" y="1204" width="455" height="44" rx="8" />
+          <text class="t2" x="86" y="1221">Constraint refresh</text>
+          <text class="sm" x="86" y="1236">every 3 turns · only unseen rules</text>
+          <rect class="box" x="575" y="1204" width="455" height="44" rx="8" />
+          <text class="t2" x="591" y="1221">Compaction</text>
+          <text class="sm" x="591" y="1236">4 triggers · progressive stages · 16k reserve / 20k recent</text>
+          <path class="edge-accent" d="M 1040 1154 H 1072 Q 1082 1154 1082 1144 V 712 Q 1082 702 1072 702 H 1042" marker-end="url(#map-arrow-accent)" />
+          <text class="lbl" transform="translate(1100 940) rotate(-90)" text-anchor="middle">the loop</text>
+          <line class="edge" x1="540" y1="1270" x2="540" y2="1286" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 07 · DONE & VERIFY ============ -->
+          <rect class="group" x="40" y="1290" width="1000" height="220" rx="14" />
+          <text class="gt" x="56" y="1312">07 · DONE IS CHECKED</text>
+          <rect class="box" x="70" y="1324" width="220" height="52" rx="10" />
+          <text class="t2" x="180" y="1344" text-anchor="middle" dominant-baseline="central">Model finished</text>
+          <text class="st" x="180" y="1361" text-anchor="middle" dominant-baseline="central">a claim, not a fact</text>
+          <line class="edge" x1="292" y1="1350" x2="306" y2="1350" marker-end="url(#map-arrow)" />
+          <rect class="box" x="310" y="1324" width="220" height="52" rx="10" />
+          <text class="t2" x="420" y="1344" text-anchor="middle" dominant-baseline="central">Goal check</text>
+          <text class="st" x="420" y="1361" text-anchor="middle" dominant-baseline="central">every item marked · 1 retry</text>
+          <line class="edge" x1="532" y1="1350" x2="546" y2="1350" marker-end="url(#map-arrow)" />
+          <rect class="box" x="550" y="1324" width="220" height="52" rx="10" />
+          <text class="t2" x="660" y="1344" text-anchor="middle" dominant-baseline="central">Verification</text>
+          <text class="st" x="660" y="1361" text-anchor="middle" dominant-baseline="central">cargo check · tsc · node --check</text>
+          <line class="edge" x1="772" y1="1350" x2="786" y2="1350" marker-end="url(#map-arrow)" />
+          <rect class="box box-accent" x="790" y="1324" width="220" height="52" rx="10" />
+          <text class="t2" x="900" y="1344" text-anchor="middle" dominant-baseline="central">Outcome</text>
+          <text class="st" x="900" y="1361" text-anchor="middle" dominant-baseline="central">done · incomplete · failed · stopped</text>
+          <path class="edge-accent" d="M 660 1376 V 1392 Q 660 1398 666 1398 H 754 Q 760 1398 760 1392 V 1382" marker-end="url(#map-arrow-accent)" />
+          <text class="sm" x="710" y="1416" text-anchor="middle">repair turn (≤3): errors injected</text>
+          <text class="sm" x="70" y="1470">no file changes, no compile check - the answer carries the reason · a failed check can never settle as success</text>
+          <line class="edge" x1="540" y1="1510" x2="540" y2="1526" marker-end="url(#map-arrow)" />
+
+          <!-- ============ 08 · PERSIST & LEARN ============ -->
+          <rect class="group" x="40" y="1530" width="1000" height="200" rx="14" />
+          <text class="gt" x="56" y="1552">08 · PERSIST &amp; LEARN</text>
+          <rect class="box" x="70" y="1564" width="290" height="56" rx="10" />
+          <text class="t2" x="215" y="1585" text-anchor="middle" dominant-baseline="central">Turn claim</text>
+          <text class="st" x="215" y="1602" text-anchor="middle" dominant-baseline="central">provider → tools → settled</text>
+          <rect class="box" x="385" y="1564" width="290" height="56" rx="10" />
+          <text class="t2" x="530" y="1585" text-anchor="middle" dominant-baseline="central">Chat + timeline</text>
+          <text class="st" x="530" y="1602" text-anchor="middle" dominant-baseline="central">turns · tool results · markers</text>
+          <rect class="box" x="700" y="1564" width="290" height="56" rx="10" />
+          <text class="t2" x="845" y="1585" text-anchor="middle" dominant-baseline="central">Runs projection</text>
+          <text class="st" x="845" y="1602" text-anchor="middle" dominant-baseline="central">harness_runs · harness_turn_items</text>
+          <rect class="box" x="70" y="1634" width="290" height="56" rx="10" />
+          <text class="t2" x="215" y="1655" text-anchor="middle" dominant-baseline="central">Episode + summary</text>
+          <text class="st" x="215" y="1672" text-anchor="middle" dominant-baseline="central">what happened, in short</text>
+          <rect class="box" x="385" y="1634" width="290" height="56" rx="10" />
+          <text class="t2" x="530" y="1655" text-anchor="middle" dominant-baseline="central">Plan library</text>
+          <text class="st" x="530" y="1672" text-anchor="middle" dominant-baseline="central">outcome of the closest stored plan</text>
+          <rect class="box" x="700" y="1634" width="290" height="56" rx="10" />
+          <text class="t2" x="845" y="1655" text-anchor="middle" dominant-baseline="central">Memory commit</text>
+          <text class="st" x="845" y="1672" text-anchor="middle" dominant-baseline="central">facts · decisions · reflection record</text>
+          <text class="sm" x="70" y="1716">on restart the claims are read back and an interrupted turn is resumed - the next run starts from what happened, not from what the UI last painted</text>
+          <line class="edge" x1="540" y1="1730" x2="540" y2="1746" marker-end="url(#map-arrow)" />
+
+          <!-- ============ FINAL ============ -->
+          <rect class="box box-accent" x="70" y="1750" width="940" height="48" rx="10" />
+          <text class="t" x="540" y="1774" text-anchor="middle" dominant-baseline="central">Answer saved to the thread</text>
+        </svg>
+      </div>
+
+
+      <h3>The same thing, in depth</h3>
+      <p>Eight stages, each showing what really happens inside it. The solid line is the forward
+        path; the accent path is the loop going back for another model call.</p>
+
+      <div class="stages">
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">01</span><span class="stage-title">Your message becomes a run</span><span class="stage-where">ADE · IDE · CLI · phone · headless</span></header>
+          <div class="stage-row">
+            <div class="sbox">Composer<small>prompt + attachments</small></div>
+            <span class="sarrow"></span>
+            <div class="sbox">Thread<small>the conversation</small></div>
+            <span class="sarrow"></span>
+            <div class="sbox accent">Run<small>one task</small></div>
+            <span class="sarrow"></span>
+            <div class="sbox">Queue or steer<small>up to 5 queued per project</small></div>
+          </div>
+          <p class="stage-note">One project runs one primary session at a time. If something is already
+            running there, your message becomes a <strong>steer</strong> - the running agent reads it at
+            the next safe boundary instead of a second agent starting.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">02</span><span class="stage-title">Before the first model call</span><span class="stage-where">run_loop · harness</span></header>
+          <div class="stage-row">
+            <div class="sbox">Resolve model<small>provider · endpoint · key · thinking</small></div>
+            <div class="sbox">Pick the directory<small>project root or this thread's worktree</small></div>
+            <div class="sbox">Claim the turn<small>write-ahead record, survives a crash</small></div>
+            <div class="sbox">Guess the intent<small>heuristic: plan mode · large task · "make a plan"</small></div>
+            <div class="sbox">Draft a plan?<small>≤7 steps, one cheap call, generic titles rejected</small></div>
+          </div>
+          <p class="stage-note">The model-backed intent classifier only runs when explicitly enabled -
+            the default is deterministic. A drafted plan goes through the <strong>plan gate</strong>:
+            you approve or reject it (10-minute TTL) before edits start.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">03</span><span class="stage-title">Context assembly</span><span class="stage-where">the model's desk</span></header>
+          <div class="merge">
+            <div class="sources">
+              <div class="sbox">Recent turns<small>+ a digest of older history</small></div>
+              <div class="sbox">Vanta code bundle<small>repo snapshot · project instructions · graph excerpt</small></div>
+              <div class="sbox">Layered memory<small>L1 working · L2 persistent · L3 repository</small></div>
+              <div class="sbox">Preferences · shared memory<small>≤12 preference lines · 3 shared entries</small></div>
+              <div class="sbox">Rules &amp; instructions<small>AGENTS.md · ~/.haru/AGENTS.md · .haru/rules</small></div>
+            </div>
+            <div class="merge-mid"><span class="sarrow">→</span></div>
+            <div class="merge-target">
+              <div class="sbox accent">Context compiler<small>dedupe by hash · 6,000-token section budget · required first · relevance-weighted</small></div>
+              <div class="sarrow-down">↓</div>
+              <div class="sbox">Context snapshot<small>what was actually sent, stored per turn</small></div>
+              <div class="sarrow-down">↓</div>
+              <div class="sbox">Prompt<small>stable prefix (identity · rules · tools · contracts) + volatile tail (guidance · notices)</small></div>
+            </div>
+          </div>
+          <p class="stage-note">Instructions are compiled in nine authority layers and content-addressed,
+            so an unchanged prompt keeps its cache and a changed one gets a new revision - recorded as a
+            thread marker.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">04</span><span class="stage-title">The model call</span><span class="stage-where">one attempt, streamed</span></header>
+          <div class="stage-row">
+            <div class="sbox">Build request<small>system · history · tools filtered by mode · images</small></div>
+            <span class="sarrow"></span>
+            <div class="sbox accent">Stream<small>text · reasoning · tool deltas → kernel observations</small></div>
+            <span class="sarrow"></span>
+            <div class="sbox">Steer window<small>before the first real event: stop or steer drops the request</small></div>
+          </div>
+          <p class="stage-note">Reasoning tokens are part of this call and count against the wall clock:
+            a turn that reasons for minutes is one long provider duration, not a stuck process. The
+            session event log records each turn's reasoning duration, so it can be measured afterwards.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">05</span><span class="stage-title">Tools</span><span class="stage-where">classified, gated, ordered</span></header>
+          <div class="stage-row">
+            <div class="sbox">Reads - parallel<small>allowlist · pool of 4 · 300 s each</small></div>
+            <div class="sbox">Writes - serial<small>declared paths · same-file edits cannot race</small></div>
+            <div class="sbox">Everything else - barrier<small>commands · browser · delegation · code mode</small></div>
+          </div>
+          <div class="stage-row">
+            <div class="sbox">Approval gate<small>saved rules → sandbox scope → command risk → modal (120 s, 32 pending)</small></div>
+            <div class="sbox">Cancel<small>checked every 100 ms · 2 s grace · process tree killed</small></div>
+            <div class="sbox">Apply results<small>by call index - finishing fast never reorders the transcript</small></div>
+          </div>
+          <p class="stage-note">While the model is still streaming, leading read calls can already
+            start (bounded to four, stopping at the first barrier). Plan mode is read-only: a write is
+            refused even if it reaches the gate.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">06</span><span class="stage-title">Correction layer</span><span class="stage-where">before the next call</span></header>
+          <div class="stage-row">
+            <div class="sbox">No-progress counter<small>same call ≥0.9 similar args: nudge at 2, stop at 3</small></div>
+            <div class="sbox">Action tracker<small>3rd identical call · byte-identical outputs · 4 consecutive errors - clears after a real edit</small></div>
+            <div class="sbox">Semantic hint<small>cosine ≥ 0.55, ≥3 alike in 20 - advisory only</small></div>
+          </div>
+          <div class="stage-row">
+            <div class="sbox">Constraint refresh<small>every 3 turns, only unseen rules</small></div>
+            <div class="sbox">Compaction<small>4 triggers · progressive 75-100% stages · chained summarizer · 16k reserve / 20k recent</small></div>
+          </div>
+          <p class="stage-note accent-note">↺ back to stage 04 for another model call - this is the loop.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">07</span><span class="stage-title">Done is checked</span><span class="stage-where">goal · verification</span></header>
+          <div class="stage-row">
+            <div class="sbox">Goal check<small>every definition-of-done item marked · 1 retry · then reported incomplete</small></div>
+            <div class="sbox">Verification<small>cargo check / tsc / node --check when files changed · up to 3 repair turns</small></div>
+            <div class="sbox">Outcome<small>completed · incomplete · failed · stopped</small></div>
+          </div>
+          <p class="stage-note">No file changes, no compile check - and the final answer carries the
+            reason. A failed check can never settle as success.</p>
+        </section>
+        <div class="stage-link">↓</div>
+
+        <section class="stage">
+          <header class="stage-head"><span class="stage-num">08</span><span class="stage-title">Persist &amp; learn</span><span class="stage-where">after the run</span></header>
+          <div class="stage-row">
+            <div class="sbox">Turn claim<small>provider → tools → settled</small></div>
+            <div class="sbox">Chat + timeline<small>turns, tool results, markers</small></div>
+            <div class="sbox">Runs projection<small>harness_runs · harness_turn_items</small></div>
+            <div class="sbox">Episode + summary<small>what happened, in short</small></div>
+            <div class="sbox">Plan library<small>outcome of the closest stored plan</small></div>
+            <div class="sbox">Memory commit<small>facts · decisions · reflection record</small></div>
+          </div>
+          <p class="stage-note">On restart the claims are read back and an interrupted turn is resumed -
+            the next run starts from what actually happened, not from what the UI last painted.</p>
+        </section>
+      </div>
+
+      <h3>When something goes wrong</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>HARU's response</th></tr></thead>
+          <tbody>
+            <tr><td>Provider error (5xx, rate limit, network)</td><td>Retry with 2 → 4 → 8 s backoff, honouring <code>retry-after</code> up to 10 minutes. Stop interrupts the wait.</td></tr>
+            <tr><td>Auth error</td><td>No retry - it cannot fix itself. The run fails with the reason.</td></tr>
+            <tr><td>Context overflow</td><td>Compact once for this turn and retry; a second overflow is a hard failure.</td></tr>
+            <tr><td>Empty reply</td><td>Nudge the model, up to 3 times, then fail.</td></tr>
+            <tr><td>Repeating itself</td><td>Nudge at 2 repeats, stop at 3; the action tracker blocks earlier when outputs are identical or a tool keeps erroring.</td></tr>
+            <tr><td>Verification fails</td><td>Up to 3 repair turns with the errors injected, then the run settles as failed.</td></tr>
+            <tr><td>You press stop</td><td>Open tool calls settle as not-run or interrupted, and the transcript stays truthful.</td></tr>
+            <tr><td>30 minutes pass</td><td>Wall-clock watchdog: the run fails cleanly instead of running forever.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Reading a slow or confused run:</strong> <code>harness_runs</code> has the run
+        total, turns and status; <code>agent_events</code> (<code>chat.turn</code>, <code>session.state</code>)
+        has each turn's reasoning duration and summary; <code>execution_records</code> has each tool's
+        duration and error. If a run is mostly reasoning with no file changes, the model is re-deriving
+        the task instead of continuing it - which is a model-quality problem visible in those three
+        places, not something the loop can guess.</div>
+
+      <div class="callout"><strong>The whole loop in one line:</strong> decide → call → act → account → repeat,
+        with every error having a named outcome (retry, compact, nudge, block, repair, stop) and nothing
+        marked "done" without evidence.</div>
+
+      <h3>Where it runs</h3>
+      <p>HARU is a native desktop app: a React front end in WebView2 windows and a <strong>Rust backend</strong> that owns the loop, the database, tools, permissions, memory and git. The ADE, the IDE, the terminal CLI, the phone console and the headless server are all just surfaces over the same loop.</p>
+
+      <div class="flow col" aria-label="Runtime layers">
+        <div class="node">Surfaces <small>ADE · IDE · CLI · /remote · haru-server</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Event bus + session store <small>agent-stream:* · session.* · swarm.dag.* · world.*</small></div>
+        <div class="arrow down"></div>
+        <div class="node accent">Harness <small>lifecycle, runs, worktrees, recovery</small></div>
+        <div class="arrow down"></div>
+        <div class="node accent">Agent loop <small>assemble → step → settle</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Capabilities <small>providers · tools · memory · permissions · git</small></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini"><h5>Desktop app</h5><p>Two windows, each its own webview: the ADE opens at startup, the IDE on demand. Same Rust process, same database.</p></div>
+        <div class="mini"><h5>Daemon</h5><p>The full harness on loopback (<code>/api/v1/*</code>) with pairing tokens. The <code>haru</code> CLI and the phone console drive it.</p></div>
+        <div class="mini"><h5>Headless</h5><p><code>haru-server</code> runs without Tauri or a WebView behind the same <code>haru-host</code> boundary, for PR and bug agents.</p></div>
+      </div>
+
+      <div class="callout"><strong>The invariant:</strong> the harness (Rust) owns lifecycle. Agents are observers, not managers - a run sees its own project's world through read-only tools, and the frontend only mirrors what the runtime already published.</div>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section class="chapter" id="s2">
+      <div class="chapter-head"><span class="chapter-num">02</span><h2>Anatomy of a run</h2></div>
+      <p class="chapter-sub">The transcript is the product. Everything the loop does is a durable part, not a live callback the UI has to remember.</p>
+
+      <div class="flow" aria-label="Thread run turn part">
+        <div class="node">Thread <small>one conversation</small></div>
+        <div class="arrow"></div>
+        <div class="node">Run <small>one user task</small></div>
+        <div class="arrow"></div>
+        <div class="node">Turn <small>one model call</small></div>
+        <div class="arrow"></div>
+        <div class="node accent">Part <small>text · tool · diff…</small></div>
+      </div>
+
+      <h3>What a turn holds</h3>
+      <div class="grid-2">
+        <div class="mini"><h5>Content parts</h5><p><code>Text</code>, <code>Reasoning</code>, <code>ToolCall { id, name, args }</code>, <code>ToolResult { call_id, ok, output, artifact }</code>, <code>FileChange</code>, <code>PlanStep</code>, <code>Source</code>, <code>Usage</code>.</p></div>
+        <div class="mini"><h5>Timeline markers</h5><p><code>profile</code>, <code>compaction</code>, <code>artifact</code>, <code>workspace</code>, <code>plan</code> - plus <code>Checkpoint</code>, which is a real git tree.</p></div>
+      </div>
+
+      <h3>The rules that make it replayable</h3>
+      <ul>
+        <li>Parts are <strong>append-only</strong> except for state transitions; <code>seq</code> is the ordering contract.</li>
+        <li>A tool call and its result are two parts linked by <code>call_id</code>.</li>
+        <li>Assistant prose and reasoning are stored <strong>once</strong> - never copied onto every tool call.</li>
+        <li>Tool output is truncated at ingestion; the full text lives in <code>.haru/artifacts/tool-output/&lt;id&gt;.log</code>.</li>
+        <li>Writes are transactional per message + parts batch, and events are emitted <strong>after</strong> the write succeeds.</li>
+        <li><code>chat.turn</code> is a projection; <code>harness_turn_items</code> is the durable item log.</li>
+      </ul>
+
+      <p>Because the turn is provider-native, one assistant turn can hold all of its tool calls:
+        OpenAI <code>tool_calls</code>/<code>tool</code>, Anthropic <code>tool_use</code>/<code>tool_result</code>,
+        Gemini <code>functionCall</code>/<code>functionResponse</code> are adapters over the same parts.</p>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section class="chapter" id="s3">
+      <div class="chapter-head"><span class="chapter-num">03</span><h2>One turn, step by step</h2></div>
+      <p class="chapter-sub">The kernel is an orchestrator: it processes signals, decides at a boundary, resolves one action, dispatches it, commits the result and settles.</p>
+
+      <div class="flow" aria-label="Kernel cycle">
+        <div class="node">process signals</div>
+        <div class="arrow"></div>
+        <div class="node">boundary</div>
+        <div class="arrow"></div>
+        <div class="node accent">resolve action</div>
+        <div class="arrow"></div>
+        <div class="node">dispatch</div>
+        <div class="arrow"></div>
+        <div class="node">commit</div>
+        <div class="arrow"></div>
+        <div class="node">settlement</div>
+      </div>
+
+      <h3>The turn lifecycle</h3>
+      <div class="flow" aria-label="Turn phases">
+        <div class="node">Provider <small>one attempt, streamed</small></div>
+        <div class="arrow"></div>
+        <div class="node">Tools <small>reads parallel · barriers serial</small></div>
+        <div class="arrow"></div>
+        <div class="node">Verifying <small>goal check + repo checks</small></div>
+        <div class="arrow"></div>
+        <div class="node accent">Settled <small>completed · stopped · failed</small></div>
+      </div>
+      <p>At the top of each turn the kernel decides one action with a fixed precedence:
+        <strong>abort → timeout → budget exhausted → budget grace → pending plan → provider</strong>.
+        A grace turn runs with tools disabled and asks for a final answer. The kernel is the
+        only place these decisions are made: the run loop feeds it observations (provider
+        events, tool batches, goal checks, verification) and executes what it returns.</p>
+
+      <h3>Inside one step</h3>
+      <ol>
+        <li><strong>Assemble</strong> - load the thread's context, build the prompt (stable prefix + working set + episodic state), and check whether compaction is needed before calling anyone.</li>
+        <li><strong>Call the model</strong> - stream one provider attempt; text and reasoning become parts as they arrive.</li>
+        <li><strong>Batch the tools</strong> - tool calls from that turn are collected, authorized, and executed (reads can run in parallel; writes stay ordered).</li>
+        <li><strong>Gate every call</strong> - registry lookup, permission service, and for risky calls a real approval inbox entry that blocks until a human answers.</li>
+        <li><strong>Checkpoint before writes</strong> - the first edit of a run captures a git checkpoint through the host boundary.</li>
+        <li><strong>Settle</strong> - normalize and truncate results, append parts, emit events, and decide: continue, retry, compact, recover, or finish.</li>
+      </ol>
+
+      <div class="callout"><strong>Steering:</strong> a message sent while a tool is running does not wait for the turn. A foreground command runs as a tracked shell job; when a steer arrives it is promoted to the background, the tool returns its job id and log path immediately, and the loop drains the new message at the next safe boundary.</div>
+
+      <p><strong>Retries and limits:</strong> a provider error backs off 2 → 4 → 8 s (three retries, honouring <code>retry-after</code> up to 10 minutes, interruptible by Stop). A context-overflow error gets one compact-and-retry per turn, an empty turn gets up to three nudges, the wall clock defaults to 30 minutes, and the turn budget runs one grace turn with tools disabled.</p>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section class="chapter" id="s4">
+      <div class="chapter-head"><span class="chapter-num">04</span><h2>Guardrails</h2></div>
+      <p class="chapter-sub">No spend cap that kills work, and no fake completion. The loop is bounded by the context window and a no-progress watchdog - not by a turn counter.</p>
+
+      <div class="grid-2">
+        <div class="card tight">
+          <h4>Progress watchdog</h4>
+          <p>If nothing new arrives - no file, test, plan step, error or information - for N turns or T minutes, the loop redirects once with a strategy review. If that produces nothing either, the run is marked <strong>blocked with evidence</strong>, never completed.</p>
+        </div>
+        <div class="card tight">
+          <h4>Loop guard</h4>
+          <p>One score over repeated arguments, alternating calls, semantic overlap and file progress. A normal <code>edit → read → edit</code> rhythm must not trip it, so it compares non-adjacent turns and normalized arguments, and resets after a successful mutation.</p>
+        </div>
+      </div>
+
+      <h3>The completion gates</h3>
+      <p><code>done</code> is a claim, not a fact. Before a run can complete:</p>
+      <ol>
+        <li><strong>Goal check</strong> - when the thread has a goal with a definition of done, the final answer must carry a <code>## Goal check</code> section marking every item. A missing item buys one retry, then the answer is accepted as <em>incomplete</em> and said so - never silently passed.</li>
+        <li><strong>Verification gate</strong> - after a <code>done</code> with changed files, the harness runs the repo's checks (<code>cargo check</code> when <code>Cargo.toml</code> exists, <code>tsc</code> when <code>tsconfig.json</code> does, <code>node --check</code> for changed JS). Failures buy up to three repair turns; exhaustion settles a failure.</li>
+        <li><strong>No-progress stop</strong> - the same normalized call with near-identical arguments (≥0.9 similarity) gets one corrective nudge, then a hard stop. The <code>ActionTracker</code> separately blocks a third identical call, a call whose last two outputs are byte-identical, and a fourth consecutive error of one tool - and clears after a successful mutation.</li>
+      </ol>
+      <p class="caption">Planned, not wired: an independent completion critic (a second model call with no tools and strict JSON output) - tracked in <code>docs/HARNESS_V2_PLAN.md</code>.</p>
+      <div class="callout warn"><strong>Rejected claims:</strong> "tests pass" without a test call, "file changed" without a diff, <code>done</code> with pending plan steps, a preamble or raw JSON instead of an answer - and "recovered to green" after verification stopped running.</div>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section class="chapter" id="s5">
+      <div class="chapter-head"><span class="chapter-num">05</span><h2>Context &amp; compaction</h2></div>
+      <p class="chapter-sub">The context window is a budget, not a dump. What survives compaction is chosen by role, not by recency alone.</p>
+
+      <div class="grid-3">
+        <div class="mini"><h5>Stable prefix</h5><p>System prompt, tool schemas, goal, plan and constraints - identical between turns so provider caching keeps working.</p></div>
+        <div class="mini"><h5>Working set</h5><p>The last two complete turns plus the current turn's tool results.</p></div>
+        <div class="mini"><h5>Episodic state</h5><p>Files, commands, tests, decisions, errors, open questions, next steps and artifact references.</p></div>
+      </div>
+
+      <ul>
+        <li><strong>Four triggers:</strong> at run start (older turns collapse into a <code>&lt;thread-history&gt;</code> digest), before every provider request (window clamp), on a provider overflow error (once per turn), and after tools once the context has grown another 20,000 tokens since the last compaction.</li>
+        <li><strong>Progressive projection first:</strong> five deterministic stages at 75/85/90/95/100% of the budget - dedupe, replace large tool outputs with references (keeping the newest two), evict stale context, summarize at safe tool-pair boundaries, rebase instructions. Only if that still does not fit does the LLM summarizer run.</li>
+        <li><strong>The summarizer is chained:</strong> it keeps the previous checkpoint digest verbatim and summarizes only newer messages, ending with the last four entries. The full transcript is never deleted from storage - the summary is a marker on top of it.</li>
+        <li><strong>Budgets:</strong> 16,384 tokens held back for the answer and 20,000 tokens kept recent; pressure is measured as a token estimate against the model's real input budget (window minus <code>max(max_output, 15%)</code>).</li>
+        <li>Compaction is cancellable: an abort or a steer leaves history untouched.</li>
+        <li>Large pastes (≥4,000 chars or ≥60 lines) become <code>.txt</code> attachments instead of walls of text in the composer.</li>
+      </ul>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section class="chapter" id="s6">
+      <div class="chapter-head"><span class="chapter-num">06</span><h2>Budgets &amp; goals</h2></div>
+      <p class="chapter-sub">Turn count is a poor proxy for task size. HARU estimates the task, gives it a class, and lets goal mode run without a ceiling while progress is measurable.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Class</th><th>Shape</th><th>Ceiling</th></tr></thead>
+          <tbody>
+            <tr><td>Quick</td><td>small edit, one file, known tests</td><td>soft budget</td></tr>
+            <tr><td>Standard</td><td>a few files, one subsystem, one verification loop</td><td>soft budget</td></tr>
+            <tr><td>Deep</td><td>multi-file refactor, unknown code, migrations</td><td>soft budget</td></tr>
+            <tr><td>Goal</td><td>an objective, not a diff</td><td>no turn/time ceiling</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The runtime's real ceiling is a turn budget with one grace turn plus a 30-minute wall clock. Plan-based budget classes and evidence-backed extension requests ("3 files changed, tests failing on 2; one more cycle") are the target design, not the shipped ceiling; hard safety rails - provider quota and cost rate - stay separate from task budgets.</p>
+
+      <h3>Goal mode</h3>
+      <div class="flow" aria-label="Goal states">
+        <div class="node">planning</div><div class="arrow"></div>
+        <div class="node">executing</div><div class="arrow"></div>
+        <div class="node">verifying</div><div class="arrow"></div>
+        <div class="node accent">achieved</div>
+        <div class="arrow"></div>
+        <div class="node dashed">blocked · cancelled</div>
+      </div>
+      <ul>
+        <li><strong>Goal check at completion:</strong> the final answer must mark every definition-of-done item. A miss buys one retry, then the answer is accepted as <em>incomplete</em> and reported as such. A periodic goal reviewer that audits every N turns and demands a new strategy is target design.</li>
+        <li><strong>Blocked</strong> needs evidence: a missing credential, a contradictory spec, an external dependency down, repeated no-progress across strategies, or a human decision.</li>
+        <li>Goal text and definition of done are durable (global DB, <code>harness_thread_goals</code>) and re-rendered into every turn, so a run resumes with the same goal after a restart.</li>
+      </ul>
+    </section>
+
+    <!-- ================= 07 ================= -->
+    <section class="chapter" id="s7">
+      <div class="chapter-head"><span class="chapter-num">07</span><h2>Memory &amp; learning</h2></div>
+      <p class="chapter-sub">Memory is a project brain that outlives a chat - layered, scoped, bounded and encrypted - not a transcript that grows forever.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>What it keeps</th><th>Storage</th></tr></thead>
+          <tbody>
+            <tr><td>Working (L1)</td><td>the run's hot set - never the authority; 32 entries / 4,000 tokens, oldest evicted first, duplicates corroborated instead of re-added</td><td>RAM only</td></tr>
+            <tr><td>Persistent (L2)</td><td>durable local knowledge with provenance, scope, confidence, corroboration and validity; retracted, never deleted</td><td><code>ark_memory_records</code>, project DB</td></tr>
+            <tr><td>Repository (L3)</td><td>Vanta's code-aware facts, linked to files and symbols</td><td><code>vanta_memories</code></td></tr>
+            <tr><td>Episodic</td><td>tool-run episodes: name, duration, success, error, input summary</td><td><code>execution_records</code></td></tr>
+            <tr><td>Patterns</td><td>reusable code patterns (the writer command is currently unregistered)</td><td><code>patterns</code></td></tr>
+            <tr><td>Constraints</td><td>hard and advisory rules; at most 12 activated per turn</td><td><code>constraints</code></td></tr>
+            <tr><td>Decisions</td><td>choice, reason, alternatives, outcome, confidence</td><td><code>decisions</code></td></tr>
+            <tr><td>Plans</td><td>goal → steps with success/failure counters, shared across runs</td><td><code>plans</code></td></tr>
+            <tr><td>Continuity</td><td>prior-task context for a fresh session: episodes, Vanta digest, summaries (1 s budget)</td><td>derived, no storage</td></tr>
+            <tr><td>Preferences</td><td>typed records (<code>font · design_tokens · tech_stack · style · workflow · other</code>) per kind and scope; project overrides user; 12 in the prompt</td><td><code>knowledge_facts</code> under <code>preference:</code> keys</td></tr>
+            <tr><td>Shared</td><td>user-approved cross-project knowledge - the only intentionally global store</td><td><code>shared_memories</code>, global DB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Write path → read path</h3>
+      <div class="flow col" aria-label="Memory pipeline">
+        <div class="node">Runs and notes <small>transcripts, tool output, files, .vanta/notes</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Extraction <small>at milestones only: ≥3 turns and ≥8 tool calls apart, ≤4 candidates of ≤500 chars</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Workers + scheduler <small>reflection 120 s · graph 300 s · cache 600 s · ranking 900 s</small></div>
+        <div class="arrow down"></div>
+        <div class="node accent">Stores <small>SQLite per project · Vanta DB · markdown notes</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Retrieval <small>lexical query analysis → ranking → token caps</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Prompt injection <small>6,000-token section budget · recall limit 6 · 3 shared · 12 preferences</small></div>
+      </div>
+
+      <h3>Hygiene that is easy to get wrong</h3>
+      <ul>
+        <li><strong>File boundary:</strong> every project has its own <code>haru.db</code> keyed by a hash of its path; user-global data (shared memory, permission rules) lives in <code>global/haru.db</code>. A worktree never changes the key.</li>
+        <li><strong>Scopes are hard filters:</strong> <code>session · workspace · repo · user</code>. Prompt recall deliberately excludes <code>session</code> so a new run cannot inherit another session's scratch memory, and a project-scoped record is rejected when its <code>project_id</code> differs.</li>
+        <li><strong>Encryption:</strong> values are AES-256-GCM sealed with a key from <code>HARU_ENCRYPTION_KEY</code> or <code>~/.haru/encryption_key</code>. Keys, hashes and metadata stay plaintext, and notes, summaries, decisions and plans are plaintext by design - memory is not a secret vault.</li>
+        <li><strong>Bounded reads everywhere:</strong> candidate windows of 400-500 rows (Vanta 500, semantic 2,000), 8,000 chars per record, and SQLite pools evicted after 300 s idle or on project switch.</li>
+        <li><strong>Retraction over deletion:</strong> L2 and Vanta memories are marked <code>retracted</code>, <code>superseded</code> or <code>expired</code> so provenance stays auditable; only the simple KV path hard-deletes.</li>
+        <li><strong>Preferences:</strong> upserted per kind and scope, 500-char values, 256-row scan - and credential-shaped values are excluded from the prompt.</li>
+      </ul>
+
+      <div class="callout"><strong>Three memory stacks, deliberately not merged.</strong> ARK layered memory (L1 RAM → L2 SQLite → L3 Vanta) is the agent's recall; the simple key/value store (<code>save_memory_item</code> / <code>memory_search</code>) is flat remembered facts; Vanta knowledge plus notes (<code>vanta_memory</code>, <code>vanta_note</code>) is code-linked, revision-aware project intelligence. They answer different questions and keep separate tools.</div>
+
+      <div class="callout warn"><strong>Honest status:</strong> wired into the loop are L1/L2/L3 recall at context build, milestone extraction, preferences, shared memory, continuity, constraints and the background workers. Dormant today: <code>LayeredMemory::consolidate</code> (tests only), the <code>PlanSettled</code>/<code>Idle</code> extraction milestones, the domain engine's write path, and several unregistered v2 commands.</div>
+
+      <p class="caption">Measured on this repo: ARK L2 recall of 6,000 rows ≈ 18 ms · knowledge search over 2,000 facts ≈ 4.6 ms · Vanta recall of 1,000 rows ≈ 47.8 ms.</p>
+    </section>
+
+    <!-- ================= 08 ================= -->
+    <section class="chapter" id="s8">
+      <div class="chapter-head"><span class="chapter-num">08</span><h2>Code Mode</h2></div>
+      <p class="chapter-sub">One program instead of five round trips. The model writes code that calls tools, and the intermediate files, logs and loops stay in the runtime instead of the transcript.</p>
+
+      <div class="versus">
+        <div class="card tight">
+          <h4>Structured tool calls</h4>
+          <div class="flow col" style="margin:10px 0 0;padding:12px">
+            <div class="node">read file A</div><div class="arrow down"></div>
+            <div class="node">grep for symbol</div><div class="arrow down"></div>
+            <div class="node">read file B</div><div class="arrow down"></div>
+            <div class="node">edit</div><div class="arrow down"></div>
+            <div class="node">run tests</div>
+          </div>
+          <p class="caption">Five model round trips, every result in context.</p>
+        </div>
+        <div class="card tight">
+          <h4>Code Mode</h4>
+          <div class="code" style="margin:10px 0 0"><span class="k">for</span> (<span class="k">const</span> f <span class="k">of</span> suspects) {
+  <span class="k">const</span> src = <span class="k">await</span> haru.read(f);
+  <span class="k">if</span> (!src.includes(<span class="s">'target'</span>)) <span class="k">continue</span>;
+  <span class="k">await</span> haru.edit(f, patch(src));
+}
+<span class="k">return await</span> haru.run({ command: <span class="s">'npm test'</span> });</div>
+          <p class="caption">One round trip: only the return value comes back.</p>
+        </div>
+      </div>
+
+      <h3>How HARU keeps it honest</h3>
+      <ul>
+        <li><strong>The tool is <code>code_mode</code></strong>: the model sends <code>{ language, code, timeout_secs? }</code> and the script gets a <code>haru</code> object (<code>haru.read</code>, <code>haru.search</code>, <code>haru.edit</code>, <code>haru.run</code>, <code>haru.git</code>, <code>haru.vanta</code>, …) plus direct access to a curated <strong>41-tool catalog</strong>. The catalog is an explicit allowlist: adding a tool to the router does not add it here.</li>
+        <li><strong>Runtime:</strong> a one-shot Node subprocess per call (no persistent REPL), ESM so top-level <code>await</code> works, <code>--max-old-space-size=512</code>, and Node's permission model on Node ≥ 22.5 so model-written code can only read the project and the run directory - no writes, sockets or child processes except through <code>haru.*</code>. The environment is scrubbed: provider keys and session tokens are never handed to the script.</li>
+        <li><strong>Transport:</strong> JSON lines over stdin/stdout, every runner line prefixed with a per-run random token, so a script's own <code>console.log</code> cannot forge protocol messages. Calls are validated against the catalog (unknown tool, unknown argument, wrong type) before anything runs, and executed <strong>serially on the host</strong> in arrival order - <code>Promise.all</code> interleaves the script, but it never observes out-of-order results.</li>
+        <li><strong>Approval is once, on the outer call</strong>: <code>code_mode</code> is <code>Confirm</code> risk and the user sees a preview of the script while it streams. Inside the approved script, each call still re-checks saved deny rules, the sandbox scope of every path, and the blocked-command classifier - but does not prompt again. A pre-edit checkpoint is taken before the first mutating inner call, so write-then-throw is undoable.</li>
+        <li><strong>It is a barrier</strong>: it runs alone and in order relative to other tool calls in the turn, and plan mode / read-only hosts filter it out entirely.</li>
+        <li><strong>Bounds:</strong> 2 MiB script, 1-300 s timeout (default 60), 200 KiB captured output per stream, 12,000-byte tool result. A cancel kills the whole process tree (<code>taskkill /T</code> on Windows, process-group kill on Unix) and <code>kill_on_drop</code> backs it up.</li>
+      </ul>
+      <div class="callout"><strong>When it wins:</strong> bulk reads and searches, log triage, mechanical multi-file refactors, generated fixtures and repeated verification loops. <strong>When it loses:</strong> a one-line edit or anything needing review of each action.</div>
+    </section>
+
+    <!-- ================= 09 ================= -->
+    <section class="chapter" id="s9">
+      <div class="chapter-head"><span class="chapter-num">09</span><h2>Permissions &amp; checkpoints</h2></div>
+      <p class="chapter-sub">Two independent gates - permission and undo - both behind one host boundary.</p>
+
+      <div class="grid-2">
+        <div class="card tight">
+          <h4>Permission gate</h4>
+          <p>Every tool resolves through the registry and the permission service. A risky call creates an approval entry and blocks (120 s timeout, at most 32 pending, preview capped at 4,000 characters); the answer is allow, reject or a plan decision. The permission store remembers per-project rules, and the agent can never grant itself anything.</p>
+        </div>
+        <div class="card tight">
+          <h4>Checkpoint gate</h4>
+          <p>The first write of a run captures a git tree built through a throwaway index, pinned at <code>refs/haru/checkpoints/&lt;id&gt;</code>. HEAD, the branch and your index are never touched. Restore first saves a "Before restoring" checkpoint, so even undo is undoable.</p>
+        </div>
+      </div>
+
+      <p>The <strong>host boundary</strong> (<code>haru-host</code>) is the single place that owns the workspace, data dir, read/write access, events, git checkpoint, cancellation, optional Vanta context, the approval gate and the file primitives. The desktop implements it as <code>TauriHost</code>; the headless server implements it as <code>LocalHost</code>. A read-only PR task is denied a write by the same trait method that allows an edit on the desktop.</p>
+    </section>
+
+    <!-- ================= 10 ================= -->
+    <section class="chapter" id="s10">
+      <div class="chapter-head"><span class="chapter-num">10</span><h2>Sub-agents &amp; orchestration</h2></div>
+      <p class="chapter-sub">Delegate focused work with clean contexts, not the whole task.</p>
+
+      <div class="grid-3">
+        <div class="mini"><h5><code>delegate</code></h5><p>Synchronous sub-agent: the parent waits and receives a typed result. For a bounded question with a clear answer.</p></div>
+        <div class="mini"><h5><code>delegate_task</code></h5><p>Supervised: creates a task and a background dispatch. The parent keeps working; gates and messages flow through the Supervision board.</p></div>
+        <div class="mini"><h5>DAG</h5><p><code>swarm_dag_define / execute</code> - a pipeline of workers with dependencies, run as one orchestrated graph.</p></div>
+      </div>
+
+      <p>Each child has its own context, tool allowlist and budget, and returns an artifact - never its raw transcript. In the world model, every run (session or sub-agent) is tracked as a Vanta task and settled on every exit path, so the board shows what each run is actually doing, and a crashed run cannot leave a task claimed forever.</p>
+    </section>
+
+    <!-- ================= 11 ================= -->
+    <section class="chapter" id="s11">
+      <div class="chapter-head"><span class="chapter-num">11</span><h2>Persistence &amp; replay</h2></div>
+      <p class="chapter-sub">If it is not in the store, it did not happen. The UI reconstructs from durable state, not from live callbacks.</p>
+
+      <ul>
+        <li>Sessions are keyed globally; queues are per project, so two projects run concurrently while one project's fresh tasks stay in order.</li>
+        <li>SQLite runs in WAL mode with <code>synchronous=NORMAL</code>, foreign keys on, a 10 s busy timeout, a 64 MiB page cache and a bounded WAL - tuned for the desktop where the database is also the transcript.</li>
+        <li>Durable markers and checkpoints live in the global DB; project history stays project-scoped.</li>
+        <li>On restart the harness recovers turns and resumes interrupted work from the durable record before the UI renders anything as running.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Namespace</th><th>Carries</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent-stream:*</code> · <code>session.*</code></td><td>harness turn engine events, re-broadcast by the event bus</td></tr>
+            <tr><td><code>swarm.dag.*</code> · <code>session.subagent.*</code></td><td>sub-agent and DAG progress</td></tr>
+            <tr><td><code>world.session.*</code> · <code>world.dag.*</code></td><td>Vanta world state deltas</td></tr>
+            <tr><td><code>lsp-*</code> · <code>indexing-*</code> · <code>diagnostics-updated</code> · <code>sys-metrics</code></td><td>infrastructure</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Event names are a contract: the frontend depends on them, so they are added to, never renamed.</p>
+    </section>
+
+    <!-- ================= 12 ================= -->
+    <section class="chapter" id="s12">
+      <div class="chapter-head"><span class="chapter-num">12</span><h2>ARK, the kernel</h2></div>
+      <p class="chapter-sub">Adaptive Rust Kernel - the architecture that owns execution, and the memory layers that carry knowledge between runs. One kernel, many agents, one execution authority.</p>
+
+      <div class="grid-3">
+        <div class="mini"><h5>The kernel</h5><p>The decision engine of one loop: <code>agent/kernel/</code>. It turns observations into actions - call the model, run a tool batch, verify, settle.</p><p class="mono">apps/desktop/src-tauri/src/agent/kernel/</p></div>
+        <div class="mini"><h5>The memory layers</h5><p>ARK layered memory: L1 working in RAM, L2 persistent in SQLite, L3 repository intelligence from Vanta. The same name, a different subsystem.</p><p class="mono">memory/layers.rs</p></div>
+        <div class="mini"><h5>The target architecture</h5><p>The design record for the runtime: five planes, durable journal, typed events, crate ownership.</p><p class="mono">docs/ARK_ARCHITECTURE.md</p></div>
+      </div>
+
+      <h3>The five planes</h3>
+      <p>They are responsibility boundaries, not five processes:</p>
+      <div class="grid-2">
+        <div class="mini"><h5>Control</h5><p>Sessions, scheduling, mailboxes, leases.</p></div>
+        <div class="mini"><h5>Intelligence</h5><p>Instructions, skills, context, Vanta, memory.</p></div>
+        <div class="mini"><h5>Execution</h5><p>Inference, tools, Code Mode, permissions.</p></div>
+        <div class="mini"><h5>Durability</h5><p>History, checkpoints, storage, recovery.</p></div>
+        <div class="mini"><h5>Presentation</h5><p>IDE, ADE, CLI, remote - the surfaces.</p></div>
+      </div>
+
+      <h3>The architecture, as one picture</h3>
+      <div class="flow col" aria-label="ARK architecture">
+        <div class="node">User · IDE · ADE · CLI <small>objective · steering · commands</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Session authority <small>run admission · durable inbox · ownership</small></div>
+        <div class="arrow down"></div>
+        <div class="node accent">Adaptive execution intelligence <small>adaptive goal · execution ledger · environment state · context compiler</small></div>
+        <div class="arrow down"></div>
+        <div class="node accent">ARK kernel <small>observe · transition · dispatch - one execution authority</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Execution plane <small>model inference · direct tools · Code Mode</small><small>host authorization · validation · checkpoints</small></div>
+        <div class="arrow down"></div>
+        <div class="node">Evidence + progress evaluation <small>continue · replan · recover · verify</small></div>
+        <div class="arrow down"></div>
+        <div class="node accent">Verified settlement <small>latest objective · durable result</small></div>
+      </div>
+      <p class="caption">Feedback: progress and settlement revise the goal, the plan and the context before the next call. Psychoscript remains deferred.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Today</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Session authority</td><td><code>harness.rs</code> owns admission, the session registry, steering and ownership.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>Adaptive goal</td><td>Goal text and definition of done are durable in <code>harness_thread_goals</code> with a monotonic requirement revision; edits bump it atomically and settlement is refused against a stale revision.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>Execution ledger</td><td><code>agent/kernel/ledger.rs</code>: one stable task per authorized criterion, real tool-call evidence, verification state. Snapshots persist in the project journal; ADE, CLI and remote read a bounded projection.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>Environment state</td><td>Vanta graph, file revisions, worktree state.</td><td><span class="badge plan">partial</span></td></tr>
+            <tr><td>Context compiler</td><td>Nine-layer instruction compiler, 6,000-token context budget, per-turn snapshot.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>ARK kernel</td><td>Typed transitions decide turn start, retries, tool batches, goal check, verification and settlement - all inside <code>run_loop.rs</code>.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>Execution plane</td><td>Provider gateway, direct tools, Code Mode (Node), the host boundary and checkpoints.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>Evidence + progress</td><td>Typed tool outcomes feed the ledger; repeated ineffective calls are detected across progress resets; verification verdicts bound repairs and invalidate stale proof.</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td>Verified settlement</td><td>Acceptance requires cited, current, kind-appropriate evidence per criterion, a non-failed verification and the current requirement revision. Compilation alone never proves a functional criterion.</td><td><span class="badge live">wired</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The kernel cycle</h3>
+      <div class="flow" aria-label="Kernel cycle">
+        <div class="node">process signals</div><div class="arrow"></div>
+        <div class="node">boundary</div><div class="arrow"></div>
+        <div class="node accent">resolve action</div><div class="arrow"></div>
+        <div class="node">dispatch</div><div class="arrow"></div>
+        <div class="node">commit</div><div class="arrow"></div>
+        <div class="node">settlement</div>
+      </div>
+      <p>A turn feeds the kernel observations - provider events, a finished tool batch, a goal check, a verification result - and the kernel answers with one action. The run loop executes it and reports back.</p>
+
+      <h3>What each module owns</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td><code>engine.rs</code></td><td>The orchestrator: turn start, provider request and turn, tool batch, goal check, verification, settlement.</td></tr>
+            <tr><td><code>state.rs</code></td><td><code>KernelState</code>: phase, pending action, terminal outcome, budget, signals, plan, goal, verification, provider counters, profile.</td></tr>
+            <tr><td><code>transition.rs</code></td><td>Pure decision functions - <code>decide_turn_start</code>, <code>decide_provider_error</code>, <code>decide_provider_turn</code>, <code>decide_plan_proposal</code>, <code>decide_goal_check</code>, <code>decide_verification</code>.</td></tr>
+            <tr><td><code>signals.rs</code></td><td>What can arrive from outside: steer, cancel, approval, child result, resume.</td></tr>
+            <tr><td><code>tools.rs</code></td><td>Batch classification: parallel reads, serial writes with resource keys, barriers.</td></tr>
+            <tr><td><code>dispatch.rs</code> · <code>profile.rs</code></td><td>Hand one action to the executor; per-instance profile (capabilities, permissions, write scope).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The execution model</h3>
+      <ul>
+        <li><strong>One loop implementation, many run instances.</strong> Primary, child and delegated runs differ in capabilities, context scope, permissions and budget - not in execution semantics.</li>
+        <li><strong>Each agent is a logical actor with a mailbox.</strong> The scheduler wakes only agents with executable work; a suspended agent releases its worker lease but keeps logical ownership of its thread, so a follow-up cannot start a second primary run.</li>
+        <li><strong>Hibernation is a resource condition, not an outcome.</strong> A run can sleep and wake without losing ownership.</li>
+      </ul>
+      <div class="stage-row" style="margin:6px 0 14px">
+        <div class="sbox">queued</div><div class="sbox">running</div><div class="sbox">suspended</div><div class="sbox">recovering</div><div class="sbox">verifying</div><div class="sbox">completed</div><div class="sbox">cancelling</div><div class="sbox">aborted</div><div class="sbox">failed</div><div class="sbox">exhausted</div>
+      </div>
+
+      <h3>Durable state</h3>
+      <ul>
+        <li>A durable journal plus incremental snapshots and content-addressed blobs.</li>
+        <li>Canonical records are stored once and projected into views; chat history survives compaction.</li>
+        <li>Lifecycle transitions, mailbox admission, operation records and their journal events share one transactional boundary.</li>
+        <li>Operation intents are persisted first, so an interrupted effect can be reconciled on restart instead of guessed at.</li>
+      </ul>
+      <p>Typed runtime events are namespaced (<code>ark.*</code>, <code>core.*</code>, <code>tool.*</code>, <code>context.*</code>, <code>memory.*</code>, <code>checkpoint.*</code>, <code>recovery.*</code>…), and existing events are normalized into them rather than duplicated.</p>
+
+      <h3>What is wired today</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Piece</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Kernel decisions (turn start, provider error/turn, tool batch, plan, goal, verification, settlement)</td><td><span class="badge live">wired</span></td></tr>
+            <tr><td><code>Phase</code> and <code>PendingAction</code></td><td><span class="badge plan">bookkeeping</span> - updated by the engine, never branched on by the run loop</td></tr>
+            <tr><td><code>decide_recovery</code> / <code>Observation::Recovery</code></td><td><span class="badge plan">no production caller</span> - overflow recovery runs through provider-error handling</td></tr>
+            <tr><td><code>KernelProfile</code> objective / mailbox fields</td><td><span class="badge plan">data only</span> - permissions and write scope are read</td></tr>
+            <tr><td>Model-backed intent classifier</td><td><span class="badge plan">opt-in</span> - only with <code>HARU_INTENT_MODEL=1</code></td></tr>
+            <tr><td>Durable steering</td><td><span class="badge live">wired</span> - mailbox admission before receipt, FIFO order, delivery acked with the claim-history transaction, pending steers re-appended on recovery</td></tr>
+            <tr><td>Native reasoning replay</td><td><span class="badge plan">partial</span> - Chat Completions <code>reasoning_details</code> are kept exactly, in memory per run, and replayed only under the same model and credential; never persisted</td></tr>
+            <tr><td>Provider discovery</td><td><span class="badge live">wired</span> - official OpenCode catalogue endpoints, per-credential cache, explicit zero-price <code>free</code>, manual refresh. Authenticated entitlement is per account and verified in-app</td></tr>
+            <tr><td>Benchmarks</td><td><span class="badge plan">planned</span> - not shipped in this repository</td></tr>
+            <tr><td>Crate extraction (<code>haru-agent</code>, <code>haru-runtime</code>, <code>haru-session</code>…)</td><td><span class="badge plan">planned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Why this matters for “the agent doesn't know what it's doing”:</strong> the kernel's whole point is to make the run's state explicit - named, typed, inspectable. Every decision the model has to re-derive because the runtime did not state it is reasoning tokens spent on guessing. The more of the loop that becomes named transitions over a typed state, the less the agent has to think to find out where it is, and the less a slow run looks like confusion.</div>
+    </section>
+
+    <!-- ================= MAP ================= -->
+    <section class="chapter" id="map">
+      <div class="chapter-head"><span class="chapter-num">§</span><h2>Code map</h2></div>
+      <p class="chapter-sub">Where to read next. Paths are relative to the repo root.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Entry point</th></tr></thead>
+          <tbody>
+            <tr><td>Main loop</td><td><code>apps/desktop/src-tauri/src/agent/run_loop.rs</code></td></tr>
+            <tr><td>Kernel</td><td><code>apps/desktop/src-tauri/src/agent/kernel/</code></td></tr>
+            <tr><td>Sessions &amp; harness</td><td><code>apps/desktop/src-tauri/src/agent/harness.rs</code></td></tr>
+            <tr><td>Compaction</td><td><code>apps/desktop/src-tauri/src/agent/compaction.rs</code></td></tr>
+            <tr><td>Permissions</td><td><code>apps/desktop/src-tauri/src/agent/permissions.rs</code> · <code>permission_store.rs</code></td></tr>
+            <tr><td>Memory</td><td><code>apps/desktop/src-tauri/src/memory/</code> · <code>src/vanta/</code> · <code>crates/vanta-*</code></td></tr>
+            <tr><td>Turn durability</td><td><code>agent/turn_claims.rs</code> · <code>agent/runs.rs</code></td></tr>
+            <tr><td>Code Mode</td><td><code>apps/desktop/src-tauri/src/agent_tools/code_mode.rs</code></td></tr>
+            <tr><td>Host boundary</td><td><code>crates/haru-host/</code> · <code>apps/desktop/src-tauri/src/host.rs</code></td></tr>
+            <tr><td>Remote / daemon</td><td><code>apps/desktop/src-tauri/src/network/daemon.rs</code></td></tr>
+            <tr><td>Design docs</td><td><code>docs/AGENT_RUNTIME_PLAN.md</code> · <code>docs/HARNESS_V2_PLAN.md</code> · <code>docs/HARNESS_DEEP_DESIGN.md</code> · <code>docs/ARK_ARCHITECTURE.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="rule"></div>
+  Aleph · agentic loop explainer · December 2026.
+</footer>
+
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section.chapter'));
+    if (!('IntersectionObserver' in window) || !sections.length) return;
+    var visible = new Set();
+    function refresh() {
+      links.forEach(function (a) { a.classList.remove('active'); });
+      var first = sections.filter(function (s) { return visible.has(s.id); })[0];
+      if (first && byId[first.id]) byId[first.id].classList.add('active');
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) visible.add(e.target.id); else visible.delete(e.target.id);
+      });
+      refresh();
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    sections.forEach(function (s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>

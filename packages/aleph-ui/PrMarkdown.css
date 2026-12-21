@@ -1,0 +1,359 @@
+/* Shared Aleph PR Markdown — compact GitHub body renderer.
+   Mirrored byte-identically between HARU packages/aleph-ui and the Aleph
+   dashboard. Colours resolve from host theme tokens (HARU background and text or
+   dashboard shadcn --foreground/--card/--primary) with safe fallbacks so both
+   light and dark themes stay in sync. */
+
+.aleph-pr-md {
+  /* Shared compact typography tokens. HARU scales with --font-size-base;
+     the dashboard uses the 14px fallback for the same compact rhythm. */
+  --pm-font-sans: var(--font-geist-sans, var(--font-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif));
+  --pm-font-mono: var(--font-geist-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
+  --pm-fs-body: calc(var(--font-size-base, 14px) * 0.9);
+  --pm-fs-small: calc(var(--font-size-base, 14px) * 0.82);
+  --pm-fs-tiny: calc(var(--font-size-base, 14px) * 0.75);
+  --pm-fs-h1: calc(var(--font-size-base, 14px) * 1.14);
+  --pm-fs-h2: calc(var(--font-size-base, 14px) * 1.04);
+  --pm-fs-h3: calc(var(--font-size-base, 14px) * 0.96);
+  --pm-leading: 1.55;
+  --pm-leading-tight: 1.3;
+  --pm-gap: 8px;
+  --pm-radius: 6px;
+
+  /* Theme-aware surface + ink tokens (HARU first, dashboard fallbacks). */
+  --pm-text: var(--text-main, var(--foreground, #1f2328));
+  --pm-muted: var(--text-muted, var(--muted-foreground, #59636e));
+  --pm-dim: var(--text-dim, var(--muted-foreground, #6e7781));
+  --pm-surface: var(--bg-surface, var(--muted, #f6f8fa));
+  --pm-panel: var(--bg-panel, var(--card, #ffffff));
+  --pm-border: var(--border-subtle, var(--border, rgba(31, 35, 40, 0.12)));
+  --pm-border-strong: var(--border-strong, var(--border, rgba(31, 35, 40, 0.24)));
+  --pm-accent: var(--primary, var(--accent, #0969da));
+  --pm-accent-soft: color-mix(in srgb, var(--pm-accent) 12%, transparent);
+  --pm-code-bg: var(--bg-surface, var(--muted, #f6f8fa));
+
+  min-width: 0;
+  color: var(--pm-text);
+  font-family: var(--pm-font-sans);
+  font-size: var(--pm-fs-body);
+  line-height: var(--pm-leading);
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aleph-pr-md *,
+.aleph-pr-md *::before,
+.aleph-pr-md *::after {
+  box-sizing: border-box;
+}
+
+.aleph-pr-md > :first-child {
+  margin-top: 0;
+}
+
+.aleph-pr-md > :last-child {
+  margin-bottom: 0;
+}
+
+.aleph-pr-md p {
+  margin: 0 0 var(--pm-gap);
+}
+
+.aleph-pr-md p:last-child {
+  margin-bottom: 0;
+}
+
+.aleph-pr-md h1,
+.aleph-pr-md h2,
+.aleph-pr-md h3,
+.aleph-pr-md h4,
+.aleph-pr-md h5,
+.aleph-pr-md h6 {
+  margin: 14px 0 6px;
+  color: var(--pm-text);
+  font-weight: 600;
+  line-height: var(--pm-leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.aleph-pr-md h1 {
+  font-size: var(--pm-fs-h1);
+}
+
+.aleph-pr-md h2 {
+  font-size: var(--pm-fs-h2);
+}
+
+.aleph-pr-md h3 {
+  font-size: var(--pm-fs-h3);
+}
+
+.aleph-pr-md h4,
+.aleph-pr-md h5,
+.aleph-pr-md h6 {
+  margin: 11px 0 5px;
+  font-size: var(--pm-fs-body);
+}
+
+.aleph-pr-md h5,
+.aleph-pr-md h6 {
+  color: var(--pm-muted);
+}
+
+.aleph-pr-md ul,
+.aleph-pr-md ol {
+  margin: 0 0 var(--pm-gap);
+  padding-left: 20px;
+}
+
+.aleph-pr-md ul { list-style-type: disc; }
+.aleph-pr-md ol { list-style-type: decimal; }
+
+.aleph-pr-md li {
+  margin: 2px 0;
+}
+
+.aleph-pr-md li > p {
+  margin: 0 0 4px;
+}
+
+.aleph-pr-md li > p:last-child {
+  margin-bottom: 0;
+}
+
+.aleph-pr-md li > ul,
+.aleph-pr-md li > ol {
+  margin: 2px 0 0;
+}
+
+.aleph-pr-md ul.contains-task-list,
+.aleph-pr-md ol.contains-task-list {
+  padding-left: 2px;
+  list-style: none;
+}
+
+.aleph-pr-md li.task-list-item {
+  list-style: none;
+}
+
+.aleph-pr-md .aleph-pr-md-checkbox {
+  width: 13px;
+  height: 13px;
+  margin: 0 6px 0 0;
+  vertical-align: -1px;
+  accent-color: var(--pm-accent);
+  cursor: default;
+}
+
+.aleph-pr-md blockquote {
+  margin: 0 0 var(--pm-gap);
+  padding: 1px 0 1px 10px;
+  border-left: 3px solid var(--pm-border-strong);
+  color: var(--pm-muted);
+}
+
+.aleph-pr-md blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.aleph-pr-md code {
+  font-family: var(--pm-font-mono);
+  font-size: 0.9em;
+}
+
+.aleph-pr-md :not(pre) > code {
+  padding: 1px 4px;
+  border: 1px solid var(--pm-border);
+  border-radius: 4px;
+  background: var(--pm-code-bg);
+  overflow-wrap: anywhere;
+}
+
+.aleph-pr-md pre {
+  margin: 0 0 var(--pm-gap);
+  padding: 9px 11px;
+  border: 1px solid var(--pm-border);
+  border-radius: var(--pm-radius);
+  background: var(--pm-code-bg);
+  color: var(--pm-text);
+  overflow-x: auto;
+  font-family: var(--pm-font-mono);
+  font-size: var(--pm-fs-small);
+  line-height: 1.5;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+.aleph-pr-md pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.aleph-pr-md kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--pm-border-strong);
+  border-radius: 4px;
+  background: var(--pm-surface);
+  font-family: var(--pm-font-mono);
+  font-size: 0.86em;
+  box-shadow: inset 0 -1px 0 var(--pm-border);
+}
+
+.aleph-pr-md a.aleph-pr-md-link {
+  color: var(--pm-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pm-accent) 42%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.aleph-pr-md a.aleph-pr-md-link:hover {
+  text-decoration-color: var(--pm-accent);
+}
+
+.aleph-pr-md a.aleph-pr-md-link:focus-visible,
+.aleph-pr-md a.aleph-pr-md-img-fallback:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--pm-accent) 55%, transparent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.aleph-pr-md .aleph-pr-md-link-blocked {
+  color: inherit;
+  text-decoration: none;
+}
+
+.aleph-pr-md img.aleph-pr-md-img {
+  display: inline;
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+.aleph-pr-md p > img.aleph-pr-md-img:only-child {
+  display: block;
+  margin: 2px 0;
+}
+
+.aleph-pr-md .aleph-pr-md-img-fallback {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  padding: 1px 7px;
+  border: 1px solid var(--pm-border);
+  border-radius: 999px;
+  background: var(--pm-surface);
+  color: var(--pm-accent);
+  font-size: var(--pm-fs-small);
+  line-height: 1.45;
+  text-decoration: none;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+
+.aleph-pr-md a.aleph-pr-md-img-fallback:hover {
+  background: var(--pm-accent-soft);
+  border-color: color-mix(in srgb, var(--pm-accent) 35%, var(--pm-border));
+}
+
+.aleph-pr-md .aleph-pr-md-img-fallback.is-blocked {
+  color: var(--pm-muted);
+  border-style: dashed;
+}
+
+.aleph-pr-md .aleph-pr-md-img-fallback-label {
+  font-weight: 550;
+}
+
+.aleph-pr-md .aleph-pr-md-img-fallback-host {
+  color: var(--pm-dim);
+  font-size: var(--pm-fs-tiny);
+}
+
+.aleph-pr-md table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 var(--pm-gap);
+  border-collapse: collapse;
+  border-spacing: 0;
+  overflow-x: auto;
+  font-size: var(--pm-fs-small);
+  line-height: 1.45;
+}
+
+.aleph-pr-md th,
+.aleph-pr-md td {
+  padding: 5px 8px;
+  border: 1px solid var(--pm-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.aleph-pr-md th {
+  background: color-mix(in srgb, var(--pm-surface) 72%, var(--pm-panel));
+  color: var(--pm-text);
+  font-weight: 600;
+}
+
+.aleph-pr-md tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--pm-surface) 45%, transparent);
+}
+
+.aleph-pr-md th[align="center"],
+.aleph-pr-md td[align="center"] {
+  text-align: center;
+}
+
+.aleph-pr-md th[align="right"],
+.aleph-pr-md td[align="right"] {
+  text-align: right;
+}
+
+.aleph-pr-md p[align="center"],
+.aleph-pr-md div[align="center"] {
+  text-align: center;
+}
+
+.aleph-pr-md p[align="right"],
+.aleph-pr-md div[align="right"] {
+  text-align: right;
+}
+
+.aleph-pr-md hr {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--pm-border);
+}
+
+.aleph-pr-md details {
+  margin: 0 0 var(--pm-gap);
+}
+
+.aleph-pr-md summary {
+  color: var(--pm-text);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.aleph-pr-md details[open] > summary {
+  margin-bottom: 5px;
+}
+
+.aleph-pr-md del,
+.aleph-pr-md s {
+  color: var(--pm-muted);
+}
+
+.aleph-pr-md sub,
+.aleph-pr-md sup {
+  font-size: 0.75em;
+  line-height: 0;
+}

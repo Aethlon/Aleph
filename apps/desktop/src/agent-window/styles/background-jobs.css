@@ -1,0 +1,227 @@
+/* Guarded background shell jobs: id, timeout, approval, real cancel. */
+.haw-terminal-jobs {
+  flex-shrink: 0;
+  max-height: 32%;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.haw-terminal-jobs .haw-terminal-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haw-terminal-jobs .haw-terminal-log-head > span {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.haw-terminal-job {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 60%, transparent);
+}
+
+.haw-terminal-job:first-of-type {
+  border-top: none;
+}
+
+.haw-terminal-job-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-faint);
+}
+
+.haw-terminal-job[data-status='running'] .haw-terminal-job-dot {
+  background: var(--accent);
+  animation: haw-tool-pulse 1.3s ease-in-out infinite;
+}
+
+.haw-terminal-job[data-status='completed'] .haw-terminal-job-dot {
+  background: var(--success);
+}
+
+.haw-terminal-job[data-status='failed'] .haw-terminal-job-dot,
+.haw-terminal-job[data-status='timed_out'] .haw-terminal-job-dot {
+  background: var(--error);
+}
+
+.haw-terminal-job[data-status='cancelled'] .haw-terminal-job-dot {
+  background: var(--warning);
+}
+
+.haw-terminal-job-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.haw-terminal-job-copy code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+}
+
+.haw-terminal-job-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.haw-terminal-job-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--error) 28%, var(--border-subtle));
+  border-radius: 5px;
+  background: transparent;
+  color: var(--error);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.haw-terminal-job-cancel:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 9%, transparent);
+}
+
+.haw-terminal-job-cancel:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.haw-terminal-job-state {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: lowercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-terminal-job[data-status='running'] .haw-terminal-job-dot {
+    animation: none;
+  }
+}
+
+.haw-terminal-jobs-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--border-subtle) 60%, transparent);
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.haw-terminal-jobs-toggle:hover {
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+}
+
+/* The command log is a drawer: one header line until asked for. */
+.haw-terminal-log-head {
+  width: 100%;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-terminal-log-head:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-terminal-log-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.haw-terminal-log-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--overlay-hover);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.haw-composer-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  padding-block: 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--haw-fs-2xs);
+}
+
+.haw-composer-shortcuts kbd {
+  font: inherit;
+  padding: 0.07rem 0.23rem;
+  border-radius: 3px;
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-composer-textarea::placeholder { color: var(--text-muted); }
+
+.haw-right-tabs { border-bottom: 1px solid var(--border-subtle); }
+.haw-right-tab-main:focus-visible,
+.haw-right-tab-close:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.haw-conv-actions .haw-workspace-toggle {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+}
+
+.haw-workspace-toggle[aria-expanded='true'] {
+  background: var(--overlay-active);
+  color: var(--accent);
+}
+
+.haw-workspace-toggle:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+

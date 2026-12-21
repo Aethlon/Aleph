@@ -1,0 +1,7 @@
+/* Settings entry: core page chrome (../settings.css) followed by the
+   independent table and responsive sections in the original source order. */
+
+@import '../settings.css';
+@import './table.css';
+@import './responsive.css';
+@import '../settings-polish.css';

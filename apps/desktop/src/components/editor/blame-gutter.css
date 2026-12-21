@@ -1,0 +1,82 @@
+/* Git-blame glyph gutter + hover HUD.
+   Colors come exclusively from var(--*) theme tokens (16 themes) with
+   color-mix() for the age-bucket opacity ramp — no hardcoded palette. */
+
+/* ── Glyph-margin dots ──────────────────────────────────────────────────── */
+
+.haru-blame-glyph {
+  cursor: default;
+}
+
+.haru-blame-glyph::before {
+  content: '';
+  position: absolute; /* margin overlay lines are positioned by monaco */
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, -50%);
+}
+
+.haru-blame-age-fresh::before {
+  background: color-mix(in oklab, var(--accent, var(--info)) 90%, transparent);
+  box-shadow: 0 0 5px color-mix(in oklab, var(--accent, var(--info)) 55%, transparent);
+}
+
+.haru-blame-age-recent::before {
+  background: color-mix(in oklab, var(--accent, var(--info)) 55%, transparent);
+}
+
+.haru-blame-age-month::before {
+  background: color-mix(in oklab, var(--accent-2, var(--info)) 45%, transparent);
+}
+
+.haru-blame-age-year::before {
+  background: color-mix(in oklab, var(--warning) 45%, transparent);
+}
+
+.haru-blame-age-old::before {
+  background: color-mix(in oklab, var(--text-faint, var(--text-dim)) 45%, transparent);
+}
+
+/* ── Sticky cursor-line HUD ─────────────────────────────────────────────── */
+
+/* The age dot is shared by the gutter glyph and the chrome-row blame chip, so
+   the colour scale below stays the single definition of "how old is this".
+   The card that used to live here (`.haru-blame-hud` and its summary/meta) is
+   gone: it was an overlay inside the monaco host, so every position it could
+   take covered code. The chip lives in the editor's chrome row instead. */
+
+.haru-blame-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.haru-blame-hud-dot[data-age='fresh'] {
+  background: color-mix(in oklab, var(--accent, var(--info)) 90%, transparent);
+}
+.haru-blame-hud-dot[data-age='recent'] {
+  background: color-mix(in oklab, var(--accent, var(--info)) 55%, transparent);
+}
+.haru-blame-hud-dot[data-age='month'] {
+  background: color-mix(in oklab, var(--accent-2, var(--info)) 45%, transparent);
+}
+.haru-blame-hud-dot[data-age='year'] {
+  background: color-mix(in oklab, var(--warning) 45%, transparent);
+}
+.haru-blame-hud-dot[data-age='old'] {
+  background: color-mix(in oklab, var(--text-faint, var(--text-dim)) 45%, transparent);
+}
+
+/* ── Inline end-of-line active-line blame ─────────────────────────────────── */
+
+.haru-inline-blame-text {
+  color: color-mix(in oklab, var(--text-dim) 68%, transparent);
+  font-style: italic;
+  font-size: 0.92em;
+  padding-left: 16px;
+  user-select: none;
+}

@@ -1,0 +1,568 @@
+/* Editor-owned overlays: the right-click menu, the agent-write banner and the
+   conflict prompt. Kept out of workspace.css so the editor surface stays
+   self-contained; every colour is a var(--*) token so all 16 themes follow. */
+
+.haru-editor-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 236px;
+  max-width: 320px;
+  padding: 5px;
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--elevation-modal), var(--dock-ring);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.haru-editor-menu__header {
+  padding: 5px 12px 6px;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-editor-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 12px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.08s ease;
+}
+
+.haru-editor-menu__item:hover:not([aria-disabled='true']) {
+  background: var(--overlay-hover);
+}
+
+.haru-editor-menu__item:focus-visible {
+  outline: none;
+  background: var(--overlay-active);
+  color: var(--accent);
+}
+
+.haru-editor-menu__item[data-danger='true'] {
+  color: var(--error);
+}
+
+.haru-editor-menu__item[data-danger='true']:hover:not([aria-disabled='true']),
+.haru-editor-menu__item[data-danger='true']:focus-visible {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+}
+
+.haru-editor-menu__item[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.haru-editor-menu__item-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.haru-editor-menu__item:hover .haru-editor-menu__item-icon,
+.haru-editor-menu__item:focus-visible .haru-editor-menu__item-icon {
+  color: currentColor;
+}
+
+.haru-editor-menu__item-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-editor-menu__divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--border-subtle);
+}
+
+/* ── Agent-write banner (an in-flight harness write owns the buffer) ── */
+
+.haru-agent-write-banner {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  pointer-events: none;
+}
+
+/* ── Conflict prompt: an agent write landed on a dirty buffer ── */
+
+.haru-editor-conflict {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  z-index: 7;
+  width: min(460px, calc(100% - 32px));
+  padding: 12px 14px;
+  border-radius: var(--dock-radius);
+  background: var(--bg-panel);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border));
+  box-shadow: var(--elevation-modal), var(--dock-ring);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-editor-conflict__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--warning);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.haru-editor-conflict__body {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+.haru-editor-conflict__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.haru-editor-conflict__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.haru-editor-conflict__btn:hover {
+  background: var(--overlay-hover);
+  border-color: var(--border-strong);
+}
+
+.haru-editor-conflict__btn--primary {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+
+.haru-editor-conflict__btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* ── Toolbar action buttons ──
+   The class was already emitted by the editor header and the tab strip but
+   nothing ever defined it, so every button rendered unstyled. */
+.editor-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.editor-action-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.editor-action-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EDITOR SURFACE — caret, selection, guides, minimap, sticky, scrollbar
+
+   Monaco paints all of this from `registerThemingParticipant` rules that it
+   injects — together with every `--vscode-*` variable — into a
+   `<style class="monaco-colors">` appended to <head> at RUNTIME, i.e. after
+   this sheet. An equal-specificity rule here would therefore lose on order,
+   so the property overrides carry !important. The `--vscode-*` block is
+   declared on `.monaco-editor` itself, so a same-specificity declaration in
+   this sheet also loses and needs !important.
+
+   Every colour is a `color-mix()` of theme tokens, never a literal: that is
+   what keeps all 16 themes (plus both custom flavors) in range. The shares
+   below were solved per theme — the comment over each rule quotes the
+   measured contrast against `--bg-base`.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --haru-editor-line:           color-mix(in srgb, var(--text-main) 6%, var(--bg-base));
+  /* Selection rungs alias the foundation highlight ladder (20% accent wash /
+     9% text wash) — the same shares monacoSetup.ts bakes into the Monaco
+     theme, so the editor, its minimap and DOM ::selection cannot drift. */
+  --haru-editor-selection:      var(--editor-selection);
+  --haru-editor-selection-idle: var(--editor-selection-idle);
+  --haru-editor-selection-edge: var(--editor-selection-edge);
+  --haru-editor-guide:          color-mix(in srgb, var(--text-main) 20%, var(--bg-base));
+  --haru-editor-guide-active:   color-mix(in srgb, var(--accent) 56%, var(--bg-base));
+  --haru-editor-inlay-fg:       color-mix(in srgb, var(--text-muted) 78%, var(--bg-base));
+  --haru-editor-inlay-bg:       color-mix(in srgb, var(--text-main) 6%, var(--bg-base));
+  --haru-editor-minimap-edge:   color-mix(in srgb, var(--text-main) 12%, var(--bg-base));
+  --haru-editor-minimap-slider: color-mix(in srgb, var(--text-main) 26%, var(--bg-base));
+  --haru-editor-minimap-slider-hover:  color-mix(in srgb, var(--text-main) 44%, var(--bg-base));
+  --haru-editor-minimap-slider-active: color-mix(in srgb, var(--text-main) 58%, var(--bg-base));
+  --haru-editor-scrollbar:      color-mix(in srgb, var(--text-main) 25%, var(--bg-base));
+  --haru-editor-scrollbar-hover:  color-mix(in srgb, var(--text-main) 46%, var(--bg-base));
+  --haru-editor-scrollbar-active: color-mix(in srgb, var(--text-main) 64%, var(--bg-base));
+  --haru-editor-sticky-bg:      var(--bg-surface);
+  --haru-editor-sticky-edge:    color-mix(in srgb, var(--text-main) 12%, transparent);
+  --haru-editor-sticky-shadow:  color-mix(in srgb, var(--bg-deep) 70%, transparent);
+  --haru-editor-caret-halo:     color-mix(in srgb, var(--bg-deep) 85%, transparent);
+  --haru-editor-caret-glow:     color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Light flavors need their own shares. Mixing toward `--bg-base` climbs the
+   lightness ladder far more slowly on a light background, so the dark-theme
+   share lands at 1.3:1 there; and a mid-tone accent (the muted greens of
+   `light` / `rose-pine-dawn`) can never reach 3:1 against a light canvas on
+   its own, so the active guide has to mix toward the text pole instead.
+   Same group, same order, as the one in tokens.css and base.css. */
+:root:is(
+  .theme-light,
+  .theme-sand,
+  .theme-opencode-light,
+  .theme-nord-light,
+  .theme-solarized-light,
+  .theme-github-light,
+  .theme-catppuccin-latte,
+  .theme-tokyo-day,
+  .theme-rose-pine-dawn,
+  .theme-gruvbox-light,
+  .theme-custom-light
+) {
+  --haru-editor-guide:          color-mix(in srgb, var(--text-main) 24%, var(--bg-base));
+  --haru-editor-guide-active:   color-mix(in srgb, var(--accent) 70%, var(--text-main));
+  --haru-editor-inlay-fg:       color-mix(in srgb, var(--text-muted) 92%, var(--bg-base));
+}
+
+/* ── Caret ──
+   The theme paints it in the brand accent, which merges with the
+   accent-colored tokens it stands between: 2.31:1 on `light`, 3.16:1 on
+   `rose-pine-dawn`, 5.31:1 even on `obsidian`. The text pole (VS Code's own
+   default) measures 12.4:1+ on every dark flavor and 4.39:1 worst case on
+   the light ones. The 0.5px `--bg-deep` halo separates the 2px bar from the
+   glyph beside it; the accent glow keeps it on-brand without touching the
+   bar's own contrast. */
+.monaco-editor .cursors-layer .cursor,
+.monaco-editor .cursors-layer .cursor-primary,
+.monaco-editor .cursors-layer .cursor-secondary {
+  background-color: var(--text-main) !important;
+  border-color: var(--text-main) !important;
+  color: var(--bg-deep) !important;
+  box-shadow:
+    0 0 0 0.5px var(--haru-editor-caret-halo),
+    0 0 4px 0.5px var(--haru-editor-caret-glow);
+}
+
+/* Nothing in the app's own cascade sets `caret-color` (base.css does not), but
+   the monaco textarea that owns the DOM focus must never inherit one from a
+   surrounding surface, or the native caret vanishes with the custom one. */
+.monaco-editor,
+.monaco-editor .inputarea {
+  caret-color: var(--text-main);
+}
+
+/* ── Selection ──
+   The ladder's active rung: a 20% accent wash over the canvas plus a solid
+   1px edge, so the selection reads clearly without becoming a saturated
+   slab — the previous 46% accent fill was the orange block that swallowed
+   whole lines (and, at 42% in the theme, the minimap copy of it). Visibility
+   against --bg-base measures 1.29–1.57:1 across all 20 themes while
+   --text-main on the fill stays at 5.35:1 or better; the edge carries the
+   rest of the definition. The unfocused tint is a 9% TEXT wash, not accent,
+   so an idle selection recedes instead of competing with the caret.
+   Edge is vertical-only insets: monaco draws each selection as stacked
+   per-line segments, so a full inset ring would expose the segment joins as
+   ruled lines through the block, while the side insets join into one
+   continuous edge. (Monaco standalone registers no editor.selectionBorder
+   key; the theme sets it anyway as the ladder's edge colour.) */
+.monaco-editor .selected-text {
+  background-color: var(--haru-editor-selection-idle) !important;
+}
+
+.monaco-editor.focused .selected-text {
+  background-color: var(--haru-editor-selection) !important;
+  box-shadow:
+    inset 1px 0 0 0 var(--haru-editor-selection-edge),
+    inset -1px 0 0 0 var(--haru-editor-selection-edge);
+}
+
+/* ── Whole-line paint behind a fully covered line ──
+   The `.selected-text` pieces above are sized to the selected glyph extents,
+   so a selection covering a whole line stopped at its last character. For
+   lines covered completely, MonacoEditor adds an `isWholeLine` decoration
+   (`.haru-selected-line`): Monaco renders it as a `left:0;width:100%` piece
+   per VIEW line, so every wrapped segment paints the full row width and a
+   horizontally scrolled long line paints its visible portion — no viewport
+   math here, and nothing in this rule clips it. The fill reuses the exact
+   ladder rungs of `.selected-text` (focused accent wash, unfocused text
+   wash), so the row extensions match the glyph selection seamlessly and
+   active/inactive stay distinct. No edge insets: the 1px edges already ride
+   the `.selected-text` segments, and a full-width inset would rule the
+   viewport edges on wrapped/scrolled lines. `z-index` keeps the opaque
+   selection fill above the translucent changed-line wash (`.cdr` siblings
+   stack in DOM order, which decoration collections do not guarantee). */
+.monaco-editor .haru-selected-line {
+  background-color: var(--haru-editor-selection-idle) !important;
+  z-index: 1;
+}
+
+.monaco-editor.focused .haru-selected-line {
+  background-color: var(--haru-editor-selection) !important;
+}
+
+/* ── Current line ──
+   `alpha(surface, 0.6, bg)` measured 1.01–1.12:1, i.e. barely separable from
+   the canvas. A 6% text wash reaches 1.07–1.15:1 — present, and still 4.10:1
+   between the line fill and the text on it, so it never competes with code.
+   `.current-line-exact` is left alone: monaco gives it a 2px border of its
+   own for the inline-edit diff. */
+.monaco-editor .view-overlays .current-line,
+.monaco-editor .margin-view-overlays .current-line-margin {
+  background-color: var(--haru-editor-line) !important;
+}
+
+/* ── Indent + bracket guides ──
+   The theme sets `editorIndentGuide.background1` to `--border-subtle`
+   (6% of --text-main over --bg-deep = 1.05:1 on `nord`) and sets no
+   `editorBracketPairGuide.*` at all, so monaco emitted NO bracket-guide rule
+   and the bracket guides rendered unpainted. Both now come from tokens:
+   quiet guides at 1.34–1.77:1 (structure, not text), the active pair at
+   2.27–6.77:1. Indent guides are painted by monaco from its own
+   `--indent-color`, so only the property is overridden; bracket guides get the
+   paint added. The two share the `vertical` class, so the bracket rules are
+   scoped with :not() to keep the two off each other's selector. */
+.monaco-editor .lines-content .core-guide-indent {
+  --indent-color: var(--haru-editor-guide) !important;
+  --indent-color-active: var(--haru-editor-guide-active) !important;
+}
+
+.monaco-editor .core-guide.vertical:not(.core-guide-indent) {
+  --guide-color: var(--haru-editor-guide);
+  box-shadow: 1px 0 0 0 var(--guide-color) inset;
+}
+
+/* monaco's active-bracket rule is emitted only when the theme defines
+   `editorBracketPairGuide.background1`, which this theme does not — so the
+   pair under the caret would be indistinguishable without this. */
+.monaco-editor .core-guide.vertical.indent-active:not(.core-guide-indent) {
+  --guide-color: var(--haru-editor-guide-active);
+}
+
+.monaco-editor .core-guide.horizontal-top:not(.core-guide-indent) {
+  --guide-color: var(--haru-editor-guide);
+  border-top: 1px solid var(--guide-color);
+}
+
+.monaco-editor .core-guide.horizontal-bottom:not(.core-guide-indent) {
+  --guide-color: var(--haru-editor-guide);
+  border-bottom: 1px solid var(--guide-color);
+}
+
+/* ── Inlay hints ──
+   The theme maps them to `--text-muted`, i.e. 3.2:1 on `tokyo-night` but
+   9.0:1 on `dark` — as loud as the code next to it. Quietened to
+   2.39–5.81:1 (dark) / 2.36–5.68:1 (light), which brackets VS Code's own
+   4.9:1 / 2.6:1 default. Monaco emits these as `var(--vscode-…)` inside a
+   generated class, so overriding the variables is the only seam. */
+.monaco-editor {
+  --vscode-editorInlayHint-foreground: var(--haru-editor-inlay-fg) !important;
+  --vscode-editorInlayHint-background: var(--haru-editor-inlay-bg) !important;
+  --vscode-editorInlayHint-typeForeground: var(--haru-editor-inlay-fg) !important;
+  --vscode-editorInlayHint-typeBackground: var(--haru-editor-inlay-bg) !important;
+  --vscode-editorInlayHint-parameterForeground: var(--haru-editor-inlay-fg) !important;
+  --vscode-editorInlayHint-parameterBackground: var(--haru-editor-inlay-bg) !important;
+}
+
+/* ── Minimap ──
+   Width is deliberately NOT touched: monaco derives it from `maxColumn` /
+   `scale` / `pixelRatio` (editorOptions.js:1092, 1174-1184 — `maxColumn: 90`
+   with `scale: 2` caps it at 120-180px, i.e. 11-16% of the canvas, which is
+   already the VS Code proportion) and then computes the `.view-lines` width
+   from the same number, while `.minimap` itself is positioned by an inline
+   `left` + `width`. A CSS width would either clip the canvas or strand the
+   text column, and it would desync the two. What CSS does own is painted here:
+   the theme's slider was `alpha(fg, 0.12, bg)` = 1.16-1.37:1, i.e. invisible
+   until you happened to grab it. 1.38-2.19:1 at rest, 1.77-4.15 on hover,
+   2.17-6.48:1 while dragging, plus a 1.16-1.37:1 hairline so the minimap no
+   longer bleeds into the last text column. */
+.monaco-editor .minimap {
+  box-shadow: inset 1px 0 0 0 var(--haru-editor-minimap-edge);
+}
+
+.monaco-editor .minimap-slider-horizontal {
+  background-color: var(--haru-editor-minimap-slider) !important;
+  border-radius: 2px;
+}
+
+.monaco-editor .minimap-slider:hover .minimap-slider-horizontal {
+  background-color: var(--haru-editor-minimap-slider-hover) !important;
+}
+
+.monaco-editor .minimap-slider.active .minimap-slider-horizontal {
+  background-color: var(--haru-editor-minimap-slider-active) !important;
+}
+
+/* ── Sticky scroll ──
+   `editorStickyScroll.background` defaults to `editor.background`, which the
+   theme points at `--bg-base` — the widget was painted in exactly the canvas
+   colour, which is why it read as more code. It now sits on `--bg-surface`
+   with a hairline edge and a drop shadow, the same treatment as every other
+   overlay in the shell. `visibility` rather than `display` for the blur case:
+   monaco reads the widget's box to place it, and a zero-height widget would
+   throw the scroll offset around on every focus change. */
+.monaco-editor .sticky-widget,
+.monaco-editor .sticky-widget-lines-scrollable,
+.monaco-editor .sticky-widget-line-numbers,
+.monaco-editor .sticky-widget-lines {
+  background-color: var(--haru-editor-sticky-bg) !important;
+}
+
+.monaco-editor .sticky-widget {
+  border-bottom: 1px solid var(--haru-editor-sticky-edge) !important;
+  box-shadow: 0 6px 14px -8px var(--haru-editor-sticky-shadow) !important;
+}
+
+.monaco-editor .sticky-widget .sticky-line-content:hover {
+  background-color: var(--overlay-hover) !important;
+}
+
+.monaco-editor:not(.focused) .sticky-widget {
+  visibility: hidden;
+}
+
+/* ── Scrollbars ──
+   3px, centred in monaco's 10px track (which `scrollbar.verticalScrollbarSize`
+   in monacoSetup.ts owns), and visible on hover because the themed ramp
+   climbs from 1.35-2.12:1 at rest to 2.37-7.76:1 while dragging; monaco already
+   keeps the track transparent and reveals it on hover/scroll. The vertical bar
+   sits to the RIGHT of the minimap (`minimapLeft = outerWidth - minimapWidth -
+   verticalScrollbarWidth`), so it never overlaps it; the horizontal bar's
+   3px thumb does cross the minimap's bottom 10px — that strip is `outerHeight`
+   tall because `layoutInfo.height` is not reduced by the horizontal scrollbar
+   (editorOptions.js:1289), and the fix for that is monacoSetup's to make, not
+   CSS's. */
+.monaco-editor .monaco-scrollable-element > .scrollbar > .slider {
+  background-color: var(--haru-editor-scrollbar) !important;
+  border-radius: var(--radius-pill);
+}
+
+.monaco-editor .monaco-scrollable-element > .scrollbar.vertical > .slider {
+  width: 3px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+.monaco-editor .monaco-scrollable-element > .scrollbar.horizontal > .slider {
+  height: 3px !important;
+  top: 50% !important;
+  transform: translateY(-50%);
+}
+
+.monaco-editor .monaco-scrollable-element > .scrollbar > .slider:hover {
+  background-color: var(--haru-editor-scrollbar-hover) !important;
+}
+
+.monaco-editor .monaco-scrollable-element > .scrollbar > .slider.active {
+  background-color: var(--haru-editor-scrollbar-active) !important;
+}
+
+/* ── Editor header row ──
+   The header's absolute path is gone from the JSX. The row is left borderless
+   and fill-free so it reads as part of the tab strip rather than a bar of its
+   own, while still hosting the action cluster (minimap, read-only, save, copy)
+   on the right. */
+.haru-editor-tab > div > div:first-child {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+/* Vim mode: monaco-vim writes the mode, pending keys and ':' input here. It is
+   empty until the mode is enabled, so it reserves no visual space by itself. */
+.haru-vim-status:not(:empty) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  padding: 2px 10px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  box-shadow: var(--dock-ring);
+}
+
+.haru-vim-status:not(:empty) input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font: inherit;
+  min-width: 120px;
+}
+
+
+/* Error Lens: the inline diagnostic text after a line's last character. */
+.haru-error-lens {
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-style: italic;
+  opacity: 0.92;
+  padding-left: 4px;
+}
+
+.haru-error-lens--error { color: var(--error); }
+.haru-error-lens--warning { color: var(--warning); }
+

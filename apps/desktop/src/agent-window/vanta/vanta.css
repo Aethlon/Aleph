@@ -1,0 +1,1644 @@
+.vanta-shell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--vanta-canvas-bg);
+  color: var(--vanta-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  user-select: none;
+}
+
+.vanta-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.vanta-repo-color-0 { background: var(--vanta-repo-0); }
+.vanta-repo-color-1 { background: var(--vanta-repo-1); }
+.vanta-repo-color-2 { background: var(--vanta-repo-2); }
+.vanta-repo-color-3 { background: var(--vanta-repo-3); }
+.vanta-repo-color-4 { background: var(--vanta-repo-4); }
+.vanta-repo-color-5 { background: var(--vanta-repo-5); }
+.vanta-repo-color-6 { background: var(--vanta-repo-6); }
+.vanta-repo-color-7 { background: var(--vanta-repo-7); }
+
+/* â”€â”€ Left Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.vanta-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--vanta-surface);
+  border-right: 1px solid var(--vanta-border);
+  min-height: 0;
+  z-index: 3;
+}
+
+.vanta-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+}
+
+.vanta-brand-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--vanta-text);
+  line-height: 1.2;
+}
+
+.vanta-brand-sub {
+  font-size: 11px;
+  color: var(--vanta-text-faint);
+  margin-top: 2px;
+}
+
+.vanta-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.vanta-icon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--vanta-text) 7%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.vanta-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 10px 10px;
+}
+
+.vanta-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+}
+
+.vanta-nav-item:hover {
+  background: color-mix(in srgb, var(--vanta-text) 5%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-nav-item.is-active {
+  background: color-mix(in srgb, var(--vanta-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--vanta-text) 10%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vanta-nav-badge {
+  font-size: 10px;
+  color: var(--vanta-text-faint);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--vanta-text) 5%, transparent);
+  white-space: nowrap;
+}
+
+.vanta-sidebar-divider {
+  height: 1px;
+  background: var(--vanta-border);
+  margin: 2px 12px 10px;
+}
+
+.vanta-repos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px 6px;
+}
+
+.vanta-repos-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vanta-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vanta-repos-count {
+  font-size: 11px;
+  color: var(--vanta-text-faint);
+  font-weight: 500;
+}
+
+.vanta-repos-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vanta-mini-pill-btn {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--vanta-border);
+  background: color-mix(in srgb, var(--vanta-repo-0) 14%, var(--vanta-panel));
+  color: var(--vanta-text);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vanta-mini-pill-btn:hover {
+  border-color: color-mix(in srgb, var(--vanta-repo-0) 45%, transparent);
+}
+
+.vanta-sidebar-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 10px 8px;
+  padding: 0 8px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+}
+
+.vanta-sidebar-filter-icon {
+  color: var(--vanta-text-faint);
+  flex-shrink: 0;
+}
+
+.vanta-sidebar-filter input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--vanta-text);
+  font-size: 11.5px;
+}
+
+.vanta-sidebar-filter input::placeholder {
+  color: var(--vanta-text-faint);
+}
+
+.vanta-repo-row.is-hidden-repo {
+  opacity: 0.56;
+}
+
+.vanta-repo-solo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vanta-text-faint);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--fast), background var(--fast), color var(--fast);
+  flex-shrink: 0;
+}
+
+.vanta-repo-row:hover .vanta-repo-solo-btn,
+.vanta-repo-row.is-selected .vanta-repo-solo-btn,
+.vanta-repo-solo-btn:focus-visible {
+  opacity: 1;
+}
+
+.vanta-repo-solo-btn:hover {
+  background: color-mix(in srgb, var(--vanta-repo-0) 20%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-repo-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vanta-repo-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px;
+  border-radius: 8px;
+  transition: background var(--fast);
+}
+
+.vanta-repo-row:hover {
+  background: color-mix(in srgb, var(--vanta-text) 5%, transparent);
+}
+
+.vanta-repo-row.is-selected {
+  background: color-mix(in srgb, var(--vanta-text) 8%, transparent);
+}
+
+.vanta-repo-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: var(--vanta-text-faint);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vanta-repo-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vanta-repo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.vanta-repo-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vanta-repo-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--vanta-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vanta-repo-meta {
+  font-size: 10.5px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-repo-index-pill {
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-elevated);
+  color: var(--vanta-text-muted);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.vanta-repo-check {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.vanta-repo-check input {
+  accent-color: var(--vanta-repo-0);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.vanta-module-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 4px 6px 26px;
+}
+
+.vanta-module-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vanta-module-row:hover,
+.vanta-module-row.is-selected {
+  background: color-mix(in srgb, var(--vanta-text) 6%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-mod-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.vanta-mod-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanta-mod-count {
+  font-size: 10.5px;
+  color: var(--vanta-text-faint);
+  font-family: var(--font-mono);
+}
+
+/* â”€â”€ Main Center Column â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.vanta-main-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--vanta-canvas-bg);
+  position: relative;
+  container-type: inline-size;
+}
+
+.vanta-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--vanta-surface);
+  border-bottom: 1px solid var(--vanta-border);
+  z-index: 4;
+}
+
+.vanta-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.vanta-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.vanta-topbar-left {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.vanta-topbar-right {
+  flex: 0 0 auto;
+}
+
+.vanta-topbar-restore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text-muted);
+  cursor: pointer;
+}
+
+.vanta-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vanta-text) 4%, transparent);
+  border: 1px solid var(--vanta-border);
+}
+
+.vanta-mode-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.vanta-mode-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.vanta-mode-pill:hover {
+  color: var(--vanta-text);
+}
+
+.vanta-mode-pill.is-active {
+  background: color-mix(in srgb, var(--vanta-repo-0) 24%, var(--vanta-panel));
+  color: var(--vanta-text);
+}
+
+.vanta-status-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--vanta-repo-0) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vanta-repo-0) 35%, transparent);
+  font-size: 11px;
+  color: var(--vanta-text);
+  max-width: 280px;
+}
+
+.vanta-status-banner span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanta-status-banner button {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  cursor: pointer;
+}
+
+.vanta-multi-badge,
+.vanta-agent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.vanta-agent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--vanta-agent-active);
+}
+
+.vanta-scope-select {
+  height: 30px;
+  max-width: 152px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text);
+  font-size: 12px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.vanta-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 130px;
+  max-width: 248px;
+  min-width: 110px;
+  height: 30px;
+  padding: 0 8px 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+}
+
+.vanta-search-icon {
+  color: var(--vanta-text-faint);
+  flex-shrink: 0;
+}
+
+.vanta-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--vanta-text);
+  font-size: 12px;
+  padding: 0 6px;
+}
+
+.vanta-search-input::placeholder {
+  color: var(--vanta-text-faint);
+}
+
+.vanta-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--vanta-text-faint);
+  border: 1px solid var(--vanta-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.vanta-search-dropdown {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  right: 0;
+  max-height: 340px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-surface);
+  box-shadow: var(--elevation-modal);
+  padding: 4px;
+  z-index: 30;
+}
+
+.vanta-search-empty {
+  padding: 12px;
+  font-size: 12px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-search-hit-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vanta-search-hit-btn:hover {
+  background: color-mix(in srgb, var(--vanta-text) 7%, transparent);
+}
+
+.vanta-hit-kind {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vanta-repo-0) 20%, transparent);
+  color: var(--vanta-text);
+  flex-shrink: 0;
+}
+
+.vanta-hit-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vanta-hit-label {
+  font-size: 12px;
+  color: var(--vanta-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanta-hit-sub {
+  font-size: 10.5px;
+  color: var(--vanta-text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* â”€â”€ Infinite Graph Canvas Stage â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.vanta-canvas-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--vanta-canvas-bg);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.vanta-canvas-stage:active {
+  cursor: grabbing;
+}
+
+.vanta-gl-layer,
+.vanta-hud-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vanta-hud-layer {
+  pointer-events: none;
+}
+
+.vanta-canvas-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.vanta-history-controls {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--vanta-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--vanta-border);
+}
+
+.vanta-quick-group-pills,
+.vanta-quick-toggles {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--vanta-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--vanta-border);
+}
+
+.vanta-quick-pill {
+  padding: 4px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.vanta-quick-pill:hover {
+  color: var(--vanta-text);
+  background: color-mix(in srgb, var(--vanta-text) 6%, transparent);
+}
+
+.vanta-quick-pill.is-active {
+  background: color-mix(in srgb, var(--vanta-repo-0) 24%, var(--vanta-panel));
+  color: var(--vanta-text);
+}
+
+.vanta-canvas-legend {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 216px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vanta-surface) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--vanta-border);
+  font-size: 11px;
+  color: var(--vanta-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.vanta-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--vanta-repo-0);
+}
+
+.vanta-legend-sep {
+  color: var(--vanta-text-faint);
+}
+
+.vanta-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  cursor: pointer;
+}
+
+.vanta-ctrl-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--vanta-text) 8%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.vanta-bottom-right-dock {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 6;
+}
+
+.vanta-float-controls {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--vanta-surface) 92%, transparent);
+  border: 1px solid var(--vanta-border);
+  overflow: hidden;
+}
+
+.vanta-float-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  border: none;
+  border-bottom: 1px solid var(--vanta-border);
+  background: transparent;
+  color: var(--vanta-text-muted);
+  cursor: pointer;
+}
+
+.vanta-float-btn:last-child {
+  border-bottom: none;
+}
+
+.vanta-float-btn:hover,
+.vanta-float-btn.is-active {
+  background: color-mix(in srgb, var(--vanta-text) 8%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-minus-glyph {
+  width: 10px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.vanta-minimap {
+  width: 154px;
+  height: 104px;
+  border-radius: 10px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-surface);
+  overflow: hidden;
+  cursor: crosshair;
+  box-shadow: var(--elevation-card);
+}
+
+.vanta-minimap canvas {
+  width: 152px;
+  height: 102px;
+  display: block;
+}
+
+.vanta-display-popover {
+  position: absolute;
+  right: 58px;
+  bottom: 128px;
+  width: 248px;
+  border-radius: 12px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-surface);
+  box-shadow: var(--elevation-modal);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 20;
+}
+
+.vanta-pop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vanta-pop-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vanta-text-muted);
+}
+
+.vanta-seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.vanta-seg-btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text-muted);
+  font-size: 11px;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.vanta-seg-btn.is-active {
+  border-color: color-mix(in srgb, var(--vanta-repo-0) 55%, transparent);
+  background: color-mix(in srgb, var(--vanta-repo-0) 20%, var(--vanta-panel));
+  color: var(--vanta-text);
+}
+
+.vanta-check-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--vanta-text);
+  cursor: pointer;
+}
+
+.vanta-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--vanta-text-muted);
+}
+
+.vanta-slider-row input {
+  width: 112px;
+  accent-color: var(--vanta-repo-0);
+}
+
+.vanta-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vanta-filter-chip {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text-faint);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.vanta-filter-chip.is-active {
+  color: var(--vanta-text);
+  background: color-mix(in srgb, var(--vanta-repo-0) 18%, var(--vanta-panel));
+  border-color: color-mix(in srgb, var(--vanta-repo-0) 45%, transparent);
+}
+
+.vanta-bm-create {
+  display: flex;
+  gap: 5px;
+}
+
+.vanta-bm-create input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text);
+  font-size: 11px;
+}
+
+.vanta-bm-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-elevated);
+  color: var(--vanta-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.vanta-bm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+.vanta-bm-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.vanta-bm-jump {
+  flex: 1;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--vanta-text-muted);
+  font-size: 11px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.vanta-bm-jump:hover {
+  background: color-mix(in srgb, var(--vanta-text) 6%, transparent);
+  color: var(--vanta-text);
+}
+
+.vanta-bm-del {
+  border: none;
+  background: transparent;
+  color: var(--vanta-text-faint);
+  cursor: pointer;
+  padding: 2px 5px;
+}
+
+/* â”€â”€ Bottom Telemetry & Layout Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.vanta-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 14px;
+  background: var(--vanta-surface);
+  border-top: 1px solid var(--vanta-border);
+  font-size: 11.5px;
+  color: var(--vanta-text-muted);
+  z-index: 4;
+}
+
+.vanta-bottom-stats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vanta-dot-sep {
+  color: var(--vanta-text-faint);
+}
+
+.vanta-fps-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-bottom-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vanta-layout-select {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.vanta-zoom-readout {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--vanta-text-muted);
+  min-width: 38px;
+  text-align: right;
+}
+
+/* â”€â”€ Contextual Right Inspector (mounts only on selection) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.vanta-inspector {
+  display: flex;
+  flex-direction: column;
+  width: 296px;
+  flex-shrink: 0;
+  background: var(--vanta-surface);
+  border-left: 1px solid var(--vanta-border);
+  min-height: 0;
+  z-index: 5;
+}
+
+.vanta-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+}
+
+.vanta-inspector-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vanta-inspector-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.vanta-inspector-titles {
+  min-width: 0;
+}
+
+.vanta-inspector-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vanta-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanta-inspector-kind {
+  font-size: 11.5px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-inspector-tabs {
+  display: flex;
+  gap: 16px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--vanta-border);
+}
+
+.vanta-inspector-tab {
+  position: relative;
+  padding: 8px 0 9px;
+  border: none;
+  background: transparent;
+  color: var(--vanta-text-faint);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vanta-inspector-tab.is-active {
+  color: var(--vanta-text);
+}
+
+.vanta-inspector-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vanta-repo-0);
+}
+
+.vanta-inspector-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.vanta-tab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vanta-stat-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.vanta-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vanta-stat-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vanta-text);
+  letter-spacing: -0.02em;
+}
+
+.vanta-stat-lbl {
+  font-size: 11px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-location-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--vanta-panel);
+  border: 1px solid var(--vanta-border);
+}
+
+.vanta-loc-path {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--vanta-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanta-mini-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-elevated);
+  color: var(--vanta-text);
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vanta-inspector-section h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vanta-text-muted);
+}
+
+.vanta-module-ranks,
+.vanta-rel-list,
+.vanta-insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vanta-rank-row,
+.vanta-rel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--vanta-text);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vanta-rank-row:hover,
+.vanta-rel-row:hover {
+  background: color-mix(in srgb, var(--vanta-text) 6%, transparent);
+}
+
+.vanta-rank-name,
+.vanta-rel-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vanta-rank-val {
+  font-size: 11.5px;
+  color: var(--vanta-text-muted);
+  font-family: var(--font-mono);
+}
+
+.vanta-rel-badge {
+  font-size: 10px;
+  color: var(--vanta-text-faint);
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--vanta-panel);
+}
+
+.vanta-insight-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--vanta-panel);
+  border: 1px solid var(--vanta-border);
+  font-size: 11.5px;
+  color: var(--vanta-text-muted);
+}
+
+.vanta-insight-icon {
+  color: var(--vanta-text-faint);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.vanta-action-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.vanta-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.vanta-secondary-btn:hover {
+  color: var(--vanta-text);
+  background: var(--vanta-elevated);
+}
+
+.vanta-dep-row {
+  padding: 8px 9px;
+  border-radius: 7px;
+  background: var(--vanta-panel);
+  border: 1px solid var(--vanta-border);
+}
+
+.vanta-dep-flow {
+  font-size: 11.5px;
+  color: var(--vanta-text);
+}
+
+.vanta-dep-ev {
+  font-size: 10.5px;
+  color: var(--vanta-text-faint);
+  margin-top: 2px;
+}
+
+.vanta-inspector-foot {
+  padding: 12px 14px;
+  border-top: 1px solid var(--vanta-border);
+}
+
+.vanta-investigate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-elevated);
+  color: var(--vanta-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--fast), border-color var(--fast);
+}
+
+.vanta-investigate-btn:hover {
+  background: color-mix(in srgb, var(--vanta-repo-0) 20%, var(--vanta-elevated));
+  border-color: color-mix(in srgb, var(--vanta-repo-0) 45%, transparent);
+}
+
+/* â”€â”€ Secondary Analytical Views & States â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.vanta-secondary-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vanta-sec-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.vanta-sec-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.vanta-sec-header p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--vanta-text-muted);
+}
+
+.vanta-sec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.vanta-sec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-surface);
+}
+
+.vanta-sec-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vanta-sec-pill {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--vanta-text-muted);
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--vanta-panel);
+  border: 1px solid var(--vanta-border);
+}
+
+.vanta-sec-substats {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-sec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vanta-sec-item-title {
+  font-size: 12px;
+  color: var(--vanta-text);
+}
+
+.vanta-sec-item-sub {
+  font-size: 11px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-sec-action {
+  margin-top: auto;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.vanta-sec-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vanta-dep-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-surface);
+}
+
+.vanta-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: none;
+  background: var(--vanta-panel);
+  color: var(--vanta-text-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.vanta-arch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vanta-arch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vanta-border);
+  background: var(--vanta-panel);
+  color: var(--vanta-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.vanta-arch-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--vanta-text-faint);
+}
+
+.vanta-empty-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--vanta-text-muted);
+  text-align: center;
+}
+
+.vanta-empty-canvas h2 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--vanta-text);
+}
+
+.vanta-empty-canvas p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--vanta-text-faint);
+  max-width: 380px;
+}
+
+.vanta-empty-note {
+  font-size: 11.5px;
+  color: var(--vanta-text-faint);
+  margin: 0;
+}
+
+.vanta-inspector-loading {
+  font-size: 12px;
+  color: var(--vanta-text-faint);
+  padding: 12px 0;
+}
+
+.vanta-spin {
+  animation: vanta-rotate 0.9s linear infinite;
+}
+
+@keyframes vanta-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Narrow center column (right dock open or a small window): keep the mode
+   tabs reachable by dropping the search box, scope select and tab labels. */
+@container (max-width: 560px) {
+  .vanta-topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .vanta-search-box,
+  .vanta-scope-wrap {
+    display: none;
+  }
+
+  .vanta-mode-pill {
+    padding: 5px 8px;
+  }
+
+  .vanta-mode-pill span {
+    display: none;
+  }
+}

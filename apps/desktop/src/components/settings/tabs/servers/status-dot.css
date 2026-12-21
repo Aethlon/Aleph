@@ -1,0 +1,28 @@
+/* Server status dot tones.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+.haru-servers-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.haru-servers-dot[data-tone='online'] {
+  background: var(--success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 14%, transparent);
+}
+
+.haru-servers-dot[data-tone='warn'] {
+  background: var(--warning);
+}
+
+.haru-servers-dot[data-tone='error'] {
+  background: var(--error);
+}
+
+.haru-servers-dot[data-tone='idle'] {
+  background: var(--text-faint);
+}
+

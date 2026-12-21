@@ -1,0 +1,124 @@
+/* -- Conversation overflow menu --------------------------------------------- */
+
+.haw-conv-more {
+  position: relative;
+  display: inline-flex;
+}
+
+.haw-conv-more-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 13.5rem;
+  padding: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-panel);
+  box-shadow: var(--dock-shadow);
+}
+
+.haw-conv-more-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-conv-more-menu button:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-conv-more-menu button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* -- Changes: project-checkout fallback ------------------------------------- */
+
+.haw-review-fallback {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.haw-review-fallback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.haw-review-fallback-count {
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-md);
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.haw-review-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haw-review-fallback-file {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto 1.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.13s ease-out,
+    border-color 0.13s ease-out,
+    color 0.13s ease-out;
+}
+
+.haw-review-fallback-file:hover {
+  background: var(--overlay-hover);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
+}
+
+.haw-review-fallback-action {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--haw-fs-2xs);
+  text-transform: lowercase;
+}
+
+.haw-review-fallback-note {
+  margin: 0.5rem 0.75rem 0.75rem;
+  padding: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-2xs);
+  line-height: 1.5;
+}
+

@@ -1,0 +1,19 @@
+/* ── Motion scale ───────────────────────────────────────────────────────────
+   The style guide's durations and easings as named tokens. These complement
+   (never replace) `--ease`, `--ease-out`, `--fast` and `--smooth` in
+   `foundation.css`.
+
+   Content transitions stay at or under 240ms on the standard ease; running
+   indicators pulse at 1200ms. */
+:root {
+  --motion-duration-micro: 120ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 240ms;
+  --motion-duration-rail: 220ms;
+  --motion-duration-pulse: 1200ms;
+
+  --motion-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

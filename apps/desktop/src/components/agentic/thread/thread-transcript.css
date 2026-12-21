@@ -1,0 +1,2 @@
+/* Re-export shim: canonical styles live in @haru/agent-ui. */
+@import '../../../packages/agent-ui/transcript/thread-transcript.css';

@@ -1,0 +1,2 @@
+/* Compatibility shim: the lattice styles moved to packages/motion. */
+@import '../../packages/motion/styles/lattice-loader.css';

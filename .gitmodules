@@ -1,0 +1,12 @@
+# Vendored upstream repositories, pinned as git submodules.
+#
+# `crates/mermaid-rs-renderer` is compiled into the shipped application (it is
+# both a workspace member and a path dependency). See THIRD-PARTY-NOTICES.md
+# for licences.
+#
+# After cloning:
+#   git submodule update --init --recursive
+
+[submodule "crates/mermaid-rs-renderer"]
+	path = crates/mermaid-rs-renderer
+	url = https://github.com/1jehuang/mermaid-rs-renderer.git

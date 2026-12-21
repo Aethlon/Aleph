@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted @font-face rules live in src/index.css. The normal-latin
+         faces are preloaded here so they are already in the FontFaceSet before
+         the first editor mounts: monaco measures glyph advances and line height
+         once at startup, and with `font-display: block` an un-preloaded face
+         would leave it measuring the fallback (every view line collapses onto
+         line 1 until a re-measure). `crossorigin` is required for font fetches
+         even same-origin. -->
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <title>Aleph</title>
+    <style>
+      html { margin: 0; }
+      body { margin: 0; overflow: hidden; }
+      #haru-splash {
+        position: fixed; inset: 0; z-index: 99999;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        font-family: 'Inter', sans-serif;
+        transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1), visibility 0.5s cubic-bezier(0.16,1,0.3,1);
+      }
+      /* Grain overlay. Was a remote transparenttextures.com URL, which the
+         packaged app's img-src refuses; this is the same noise as an inline
+         SVG filter, so it needs no network and no CSP exception. */
+      #haru-splash::before {
+        content: '';
+        position: absolute; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+        opacity: 0.03;
+        pointer-events: none;
+      }
+      @keyframes splash-fade-in {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes splash-bar-fill {
+        0% { transform: translateX(-100%); }
+        50% { transform: translateX(0%); }
+        100% { transform: translateX(100%); }
+      }
+    </style>
+    <script src="/theme-boot.js"></script>
+  </head>
+
+  <body>
+    <!-- HARU Splash Screen -->
+    <div id="haru-splash">
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;">
+        <span class="splash-title" style="font-family:'Inter',sans-serif;font-size:28px;font-weight:300;letter-spacing:0.1em;animation:splash-fade-in 0.6s cubic-bezier(0.16,1,0.3,1) both;">Aleph</span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

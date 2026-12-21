@@ -1,0 +1,89 @@
+.haw-ckpt .haw-ckpt-intro {
+  align-items: center;
+}
+
+.haw-ckpt .haw-ckpt-title {
+  margin: 0;
+}
+
+.haw-ckpt-count {
+  color: var(--text-dim);
+  font-size: var(--haw-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.haw-ckpt .haw-ckpt-create {
+  gap: var(--dock-gap);
+  flex-wrap: wrap;
+}
+
+.haw-ckpt .haw-ckpt-create input {
+  flex-basis: 7rem;
+}
+
+.haw-ckpt-timeline {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haw-ckpt-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--dock-gap);
+  padding-block: var(--dock-gap);
+}
+
+.haw-ckpt-entry:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: calc(var(--dock-gap) + 1.25rem);
+  height: calc(100% - 1rem);
+  width: 1px;
+  background: color-mix(in srgb, var(--info) 45%, transparent);
+}
+
+.haw-ckpt-marker {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  height: 1.5rem;
+  color: var(--text-dim);
+}
+
+.haw-ckpt-marker:empty::after {
+  content: '';
+  width: 0.55rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--info);
+}
+
+.haw-ckpt-entry .haw-ckpt-label {
+  font-size: var(--haw-fs-md);
+  line-height: 1.5rem;
+}
+
+.haw-ckpt-entry .haw-ckpt-meta {
+  font: var(--haw-fs-xs)/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.haw-ckpt-entry .haw-mini-btn {
+  min-height: 28px;
+}
+
+@container (width < 21rem) {
+  .haw-ckpt-entry .haw-ckpt-main {
+    grid-column: 2 / -1;
+  }
+
+  .haw-ckpt-entry button:first-of-type {
+    grid-column: 2 / 4;
+    justify-self: start;
+  }
+}

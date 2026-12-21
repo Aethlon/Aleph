@@ -1,0 +1,1682 @@
+/* Cloud page: minimal table + usage strip + continue-in-cloud panel. */
+.haru-cloud-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px 26px 32px;
+  background: var(--bg-base, var(--bg-deep));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.haru-cloud-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.haru-cloud-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.haru-cloud-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+}
+
+.haru-cloud-heading h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.haru-cloud-heading p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.haru-cloud-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.haru-cloud-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-cloud-icon-btn:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-cloud-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  border-radius: 9px;
+  background: var(--text-main);
+  color: var(--bg-deep);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.12s ease-out;
+}
+
+.haru-cloud-primary:hover {
+  opacity: 0.88;
+}
+
+.haru-cloud-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.haru-cloud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.haru-cloud-btn:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-cloud-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--error) 35%, var(--border-subtle));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+  font-size: 12px;
+}
+
+.haru-cloud-error button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.haru-cloud-usage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+}
+
+.haru-cloud-usage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-card);
+  display: flex;
+}
+
+.haru-cloud-usage-card span {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.haru-cloud-usage-card strong {
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-cloud-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: 14px;
+  align-items: start;
+  min-height: 0;
+}
+
+@media (max-width: 1080px) {
+  .haru-cloud-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.haru-cloud-table-card,
+.haru-cloud-detail {
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-card);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.haru-cloud-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 10px;
+}
+
+.haru-cloud-card-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-cloud-card-head p {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.haru-cloud-skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px 18px;
+}
+
+.haru-cloud-skeletons span {
+  height: 34px;
+  border-radius: 8px;
+  background: var(--overlay-hover);
+  animation: haru-cloud-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes haru-cloud-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.haru-cloud-empty,
+.haru-cloud-detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 34px 20px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.haru-cloud-empty strong,
+.haru-cloud-detail-empty strong {
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.haru-cloud-empty span,
+.haru-cloud-detail-empty span {
+  max-width: 300px;
+  line-height: 1.45;
+}
+
+.haru-cloud-empty .haru-cloud-primary {
+  margin-top: 6px;
+}
+
+/* shadcn Table primitive, styled for the HARU shell (agent-window.css does
+   not load Tailwind's utilities). */
+.haru-cloud-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+.haru-cloud-table thead tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-cloud-table th {
+  padding: 9px 14px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.haru-cloud-table td {
+  padding: 11px 14px;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.haru-cloud-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+
+.haru-cloud-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.haru-cloud-table tbody tr:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-cloud-table tbody tr[data-selected='true'] {
+  background: var(--overlay-active);
+}
+
+.haru-cloud-task-title {
+  display: block;
+  max-width: 320px;
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-task-sub {
+  display: block;
+  margin-top: 2px;
+  max-width: 320px;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.haru-cloud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.haru-cloud-badge[data-tone='success'] {
+  color: var(--success, var(--text-main));
+  border-color: color-mix(in srgb, var(--success, var(--text-main)) 30%, var(--border-subtle));
+}
+
+.haru-cloud-badge[data-tone='error'] {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 30%, var(--border-subtle));
+}
+
+.haru-cloud-badge[data-tone='active'] {
+  color: var(--text-main);
+  border-color: var(--border-strong, var(--border-subtle));
+}
+
+.haru-cloud-row-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.haru-cloud-row-action:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-cloud-detail {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100ah - 250px);
+  min-height: 320px;
+}
+
+.haru-cloud-detail-head {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-cloud-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-cloud-detail-title h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 6px;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.haru-cloud-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-top: 10px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--error) 30%, var(--border-subtle));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--error);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.haru-cloud-stop:hover {
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+}
+
+.haru-cloud-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 140px;
+  overflow: auto;
+  padding: 14px 16px;
+}
+
+.haru-cloud-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 94%;
+}
+
+.haru-cloud-message[data-role='user'] {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.haru-cloud-message-role {
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.haru-cloud-message p {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface, var(--bg-card));
+  color: var(--text-main);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-cloud-message[data-role='user'] p {
+  background: var(--overlay-active);
+}
+
+.haru-cloud-approvals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+
+.haru-cloud-approval {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface, var(--bg-card));
+  font-size: 11.5px;
+}
+
+.haru-cloud-approval div {
+  display: flex;
+  gap: 6px;
+}
+
+.haru-cloud-approval button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.haru-cloud-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-cloud-composer textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface, var(--bg-card));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.haru-cloud-composer textarea:focus {
+  border-color: var(--border-strong, var(--border-subtle));
+}
+
+.haru-cloud-composer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  border-radius: 9px;
+  background: var(--text-main);
+  color: var(--bg-deep);
+  cursor: pointer;
+}
+
+.haru-cloud-composer button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.haru-cloud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-sans);
+}
+
+.haru-cloud-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.haru-cloud-form input,
+.haru-cloud-form textarea,
+.haru-cloud-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface, var(--bg-card));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.haru-cloud-form textarea {
+  resize: vertical;
+}
+
+.haru-cloud-form input:focus,
+.haru-cloud-form textarea:focus,
+.haru-cloud-form select:focus {
+  border-color: var(--border-strong, var(--border-subtle));
+}
+
+.haru-cloud-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.haru-cloud-spin {
+  animation: haru-cloud-rotate 0.9s linear infinite;
+}
+
+@keyframes haru-cloud-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -- List view + PR-style detail page ------------------------------------- */
+
+.haru-cloud-page {
+  gap: 14px;
+  padding: 22px clamp(18px, 3vw, 36px) 36px;
+}
+
+.haru-cloud-head,
+.haru-cloud-error,
+.haru-cloud-usage,
+.haru-cloud-list-card,
+.haru-cloud-detail-view {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.haru-cloud-head {
+  align-items: center;
+}
+
+.haru-cloud-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--bg-surface);
+}
+
+.haru-cloud-heading h1 {
+  font-size: 18px;
+}
+
+.haru-cloud-heading p {
+  font-size: 12px;
+}
+
+.haru-cloud-usage {
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.haru-cloud-usage-card {
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.haru-cloud-usage-card span {
+  font-size: 10.5px;
+}
+
+.haru-cloud-usage-card strong {
+  font-size: 18px;
+}
+
+/* Task list: one clean row per cloud task, full width. */
+.haru-cloud-list-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.haru-cloud-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px 11px;
+}
+
+.haru-cloud-list-head h2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haru-cloud-list-head p {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.haru-cloud-list-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.haru-cloud-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0 8px 8px;
+  list-style: none;
+}
+
+.haru-cloud-list-item {
+  min-width: 0;
+}
+
+.haru-cloud-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease-out;
+}
+
+.haru-cloud-list-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-cloud-list-row:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haru-cloud-list-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-deep);
+  color: var(--text-muted);
+}
+
+.haru-cloud-list-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-cloud-list-title {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-list-sub {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-list-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 150px;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-list-when {
+  width: 68px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.haru-cloud-list-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: color 0.12s ease-out, transform 0.12s ease-out;
+}
+
+.haru-cloud-list-row:hover .haru-cloud-list-arrow {
+  color: var(--text-main);
+  transform: translateX(2px);
+}
+
+/* Detail page: topbar + hero overview + conversation/runs split. */
+.haru-cloud-detail-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.haru-cloud-detail-topbar {
+  position: sticky;
+  top: -22px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-base, var(--bg-deep));
+}
+
+.haru-cloud-detail-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haru-cloud-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haru-cloud-back:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-cloud-detail-crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-cloud-crumb-title {
+  max-width: min(56vw, 620px);
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-detail-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.haru-cloud-detail-actions .haru-cloud-stop {
+  margin-top: 0;
+}
+
+.haru-cloud-detail-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.haru-cloud-detail-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+
+.haru-cloud-detail-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haru-cloud-detail-kicker {
+  color: var(--text-faint);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haru-cloud-detail-hero-title {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.haru-cloud-detail-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.haru-cloud-detail-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.haru-cloud-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.haru-cloud-detail-stats > div {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-deep);
+}
+
+.haru-cloud-detail-stats dt {
+  color: var(--text-faint);
+  font-size: 9.5px;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haru-cloud-detail-stats dd {
+  margin: 3px 0 0;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.haru-cloud-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.haru-cloud-detail-main,
+.haru-cloud-detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.haru-cloud-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.haru-cloud-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-cloud-panel-head h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.haru-cloud-panel-head span {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.haru-cloud-detail .haru-cloud-messages,
+.haru-cloud-panel .haru-cloud-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 16px;
+}
+
+.haru-cloud-message {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.haru-cloud-message.is-own {
+  align-items: flex-end;
+}
+
+.haru-cloud-message-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.haru-cloud-message-role {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.haru-cloud-message-time {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.haru-cloud-message-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.haru-cloud-message[data-role='user'] .haru-cloud-message-body p {
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border-subtle));
+  border-radius: 12px;
+  border-top-right-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-surface));
+  color: var(--text-main);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-cloud-message[data-role='assistant'] .haru-cloud-message-body {
+  color: var(--text-main);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.haru-cloud-message-body .markdown-body {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.haru-cloud-message-body .markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.haru-cloud-message-body .markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.haru-cloud-composer {
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.haru-cloud-composer textarea {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg-deep);
+  font-size: 12.5px;
+}
+
+.haru-cloud-composer button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.haru-cloud-run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.haru-cloud-run-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-deep);
+}
+
+.haru-cloud-run-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haru-cloud-run-time {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.haru-cloud-run-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.haru-cloud-run-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haru-cloud-side-empty {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.haru-cloud-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px 4px;
+}
+
+.haru-cloud-summary > strong {
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.haru-cloud-summary > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.haru-cloud-summary .haru-cloud-detail-facts {
+  padding: 4px 0 8px;
+}
+
+.haru-cloud-detail-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 8px 16px 12px;
+}
+
+.haru-cloud-detail-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+}
+
+.haru-cloud-detail-facts > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.haru-cloud-detail-facts dt {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.haru-cloud-detail-facts dd {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 11.5px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.haru-cloud-detail-facts dd.haru-cloud-fact-mono {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.haru-cloud-detail-empty .haru-cloud-btn {
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .haru-cloud-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .haru-cloud-page {
+    padding: 14px 12px 28px;
+  }
+
+  .haru-cloud-detail-topbar {
+    top: -14px;
+  }
+
+  .haru-cloud-list-agent,
+  .haru-cloud-list-when {
+    display: none;
+  }
+
+  .haru-cloud-detail-hero {
+    padding: 16px;
+  }
+
+  .haru-cloud-detail-hero-title {
+    font-size: 19px;
+  }
+
+  .haru-cloud-detail-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .haru-cloud-crumb-title {
+    max-width: 46vw;
+  }
+}
+
+/* -- Minimal PR-style detail pass ----------------------------------------- */
+
+.haru-cloud-detail-view {
+  max-width: 1120px;
+  gap: 18px;
+}
+
+.haru-cloud-detail-topbar {
+  top: -22px;
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 80%, transparent);
+  background: var(--bg-base, var(--bg-deep));
+}
+
+.haru-cloud-back {
+  height: 28px;
+  padding: 0 8px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.haru-cloud-back:hover {
+  background: transparent;
+  color: var(--text-main);
+}
+
+.haru-cloud-detail-hero {
+  gap: 8px;
+  padding: 4px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.haru-cloud-detail-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+}
+
+.haru-cloud-detail-hero-title {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.haru-cloud-detail-byline {
+  gap: 5px 12px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.haru-cloud-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 4px;
+}
+
+.haru-cloud-detail-stats > div {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.haru-cloud-detail-stats dt {
+  color: var(--text-faint);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.haru-cloud-detail-stats dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.haru-cloud-detail-layout {
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 28px;
+}
+
+.haru-cloud-detail-main,
+.haru-cloud-detail-side {
+  gap: 16px;
+}
+
+/* Main conversation reads like PR comments: flat rows, hairline dividers. */
+.haru-cloud-detail-main .haru-cloud-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.haru-cloud-detail-main .haru-cloud-panel-head {
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-cloud-detail-main .haru-cloud-panel-head h2 {
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.haru-cloud-detail-main .haru-cloud-messages {
+  gap: 0;
+  min-height: 200px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+
+.haru-cloud-message {
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 72%, transparent);
+}
+
+.haru-cloud-message.is-own {
+  align-items: stretch;
+}
+
+.haru-cloud-message-head {
+  gap: 7px;
+}
+
+.haru-cloud-message-role {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.haru-cloud-message-time {
+  font-size: 10px;
+}
+
+.haru-cloud-message-body {
+  padding-left: 0;
+}
+
+.haru-cloud-message[data-role='user'] .haru-cloud-message-body p {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.haru-cloud-message[data-role='assistant'] .haru-cloud-message-body {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.haru-cloud-message-body .markdown-body {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.haru-cloud-detail-main .haru-cloud-composer {
+  margin-top: 14px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface, var(--bg-card));
+}
+
+.haru-cloud-detail-main .haru-cloud-composer textarea {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+}
+
+.haru-cloud-detail-main .haru-cloud-composer textarea:focus {
+  border-color: transparent;
+}
+
+.haru-cloud-detail-main .haru-cloud-approvals {
+  padding: 12px 0 0;
+}
+
+.haru-cloud-detail-main .haru-cloud-approval {
+  border-color: color-mix(in srgb, var(--warning) 32%, var(--border-subtle));
+  background: color-mix(in srgb, var(--warning) 7%, transparent);
+}
+
+/* Sidebar: quiet PR-style sections with hairline separators and kv rows. */
+.haru-cloud-detail-side {
+  gap: 0;
+}
+
+.haru-cloud-detail-side .haru-cloud-panel {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 75%, transparent);
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.haru-cloud-detail-side .haru-cloud-panel:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.haru-cloud-detail-side .haru-cloud-panel-head {
+  padding: 0 0 6px;
+  border-bottom: 0;
+}
+
+.haru-cloud-detail-side .haru-cloud-panel-head h2 {
+  color: var(--text-dim);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.haru-cloud-run-list {
+  gap: 0;
+  padding: 0;
+}
+
+.haru-cloud-run-row {
+  gap: 3px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 60%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+
+.haru-cloud-run-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.haru-cloud-run-head .haru-cloud-badge {
+  height: 19px;
+  padding: 0 6px;
+  font-size: 9.5px;
+}
+
+.haru-cloud-run-meta {
+  gap: 3px 9px;
+  font-size: 10px;
+}
+
+.haru-cloud-side-empty {
+  padding: 6px 0 0;
+}
+
+.haru-cloud-detail-facts {
+  gap: 0;
+  padding: 0;
+}
+
+.haru-cloud-detail-facts > div {
+  padding: 2px 0;
+  border-bottom: 0;
+}
+
+.haru-cloud-detail-facts dt {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.haru-cloud-detail-facts dd {
+  max-width: 62%;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-cloud-detail-facts dd.haru-cloud-fact-mono {
+  font-size: 10px;
+}
+
+.haru-cloud-detail-empty {
+  padding: 28px 16px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 12px;
+  background: transparent;
+}
+
+@media (max-width: 1024px) {
+  .haru-cloud-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .haru-cloud-detail-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .haru-cloud-detail-side .haru-cloud-panel {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .haru-cloud-detail-side {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .haru-cloud-detail-hero-title {
+    font-size: 20px;
+  }
+}

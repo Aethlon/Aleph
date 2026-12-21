@@ -1,0 +1,276 @@
+/* Editor-owned surfaces added with the diff, the changed-line marks and the
+   references list. Every colour is a var(--*) token or a color-mix() of one, so
+   all 16 themes follow; nothing here paints a literal.
+
+   Monaco writes its own `--vscode-*` block and theming-participant rules into a
+   <style> appended to <head> at RUNTIME — i.e. after this sheet — so an
+   equal-specificity rule here would lose on order. Property overrides on
+   monaco's own elements therefore carry !important, the same treatment
+   `editor-overlays.css` gives the caret, the selection and the current line. */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CHANGED LINES — the third decoration collection (blame, breakpoints, this)
+
+   Read off `git diff` by `gitDiffSource.changedLineMarks`: `added` are lines
+   the last commit does not have, `removed` are the lines where a deletion
+   opened a gap (a deletion has no line of its own in the new document, so
+   without an anchor a removed block would be invisible).
+
+   The mark is a wash, never a solid fill, and never a glyph-margin dot: that
+   margin already carries blame age and breakpoints, and a third dot there
+   would be a lie about which of the three collections owns the gutter. An
+   inset left rule plus a brighter line number reads as "this line moved" from
+   the edge of the text without touching the margin.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.monaco-editor .haru-changed-line {
+  background-color: color-mix(in srgb, var(--success) 11%, transparent) !important;
+  box-shadow: inset 2px 0 0 0 color-mix(in srgb, var(--success) 68%, transparent);
+}
+
+.monaco-editor .haru-changed-line-removed {
+  background-color: color-mix(in srgb, var(--error) 10%, transparent) !important;
+  box-shadow: inset 2px 0 0 0 color-mix(in srgb, var(--error) 62%, transparent);
+}
+
+/* The line number is the one place a mark can be read without the text, which
+   matters for a hunk that is entirely off the right edge of a narrow pane. */
+.monaco-editor .haru-changed-line-number {
+  color: var(--text-main) !important;
+}
+
+.monaco-editor .haru-changed-line-removed-number {
+  color: var(--text-dim) !important;
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--error) 55%, transparent);
+}
+
+/* The band monaco owns in the lines-decorations gutter — the 3px strip beside
+   the line numbers. It is the only one of the three marks that survives a
+   narrow pane with the text scrolled off to the right, and it is invisible to
+   the glyph margin, which blame and breakpoints own. */
+.monaco-editor .haru-changed-line-band::after {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 100%;
+  min-height: 14px;
+  background: color-mix(in srgb, var(--success) 55%, transparent);
+}
+
+.monaco-editor .haru-changed-line-band-removed::after {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 100%;
+  min-height: 14px;
+  background: color-mix(in srgb, var(--error) 48%, transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MERGE CONFLICTS — a fourth decoration collection
+
+   Regions come from the backend (`git_conflicts`), which reads them off the
+   index stages and the markers in the working copy. Nothing here decides a
+   merge: the bands only say WHICH lines belong to which side, so the choice
+   stays with the user in the git panel.
+
+   Three washes, not a diff: the block itself is a neutral warning band, the
+   current branch (ours) leans on `--accent` and the incoming branch (theirs)
+   on `--info`. Accent + info is the pair the theme guarantees are distinct —
+   success/error would read as "added"/"removed", which is a different claim.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.monaco-editor .haru-conflict-region {
+  background-color: color-mix(in srgb, var(--warning) 7%, transparent) !important;
+}
+
+.monaco-editor .haru-conflict-ours {
+  background-color: color-mix(in srgb, var(--accent) 13%, transparent) !important;
+  box-shadow: inset 2px 0 0 0 color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+.monaco-editor .haru-conflict-theirs {
+  background-color: color-mix(in srgb, var(--info) 13%, transparent) !important;
+  box-shadow: inset 2px 0 0 0 color-mix(in srgb, var(--info) 62%, transparent);
+}
+
+/* The markers are chrome, not content: they read as gutter weight so a
+   `<<<<<<<` line is findable by shape when the text is scrolled off. */
+.monaco-editor .haru-conflict-marker {
+  background-color: color-mix(in srgb, var(--warning) 16%, transparent) !important;
+  font-weight: 600;
+}
+
+.monaco-editor .haru-conflict-line-number {
+  color: var(--warning) !important;
+  font-weight: 600;
+}
+
+/* The band monaco owns in the lines-decorations gutter, so a conflict is still
+   visible in a narrow pane with the text scrolled off to the right. */
+.monaco-editor .haru-conflict-marker::after {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 100%;
+  min-height: 14px;
+  background: color-mix(in srgb, var(--warning) 70%, transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   FIND USAGES — the references list for the symbol under the caret
+
+   Bottom-docked inside the editor host, the way a References view belongs: it
+   is editor chrome scoped to the file on screen, not a floating card over the
+   workspace. Nothing here is a spinner or a glyph — running work is
+   ProgressDots, an empty result is one sentence.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.haru-usages {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  max-height: min(40%, 320px);
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: var(--dock-shadow), var(--dock-ring);
+  font-family: var(--font-sans);
+  color: var(--text-main);
+}
+
+.haru-usages__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 6px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.haru-usages__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.haru-usages__symbol {
+  font-family: var(--font-mono);
+  color: var(--text-main);
+}
+
+.haru-usages__count {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+}
+
+.haru-usages__body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 3px 0 5px;
+  scrollbar-width: thin;
+}
+
+.haru-usages__file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 2px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+  z-index: 1;
+}
+
+.haru-usages__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.haru-usages__hit {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 10px 2px 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-usages__hit:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-usages__hit[aria-selected='true'] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  box-shadow: inset 2px 0 0 0 var(--accent);
+}
+
+.haru-usages__hit-line {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.haru-usages__hit-preview {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  min-width: 0;
+}
+
+.haru-usages__empty {
+  padding: 12px 14px;
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DIFF VIEW — the states that are not a diff
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.haru-diff-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haru-diff-state__title {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+}
+
+.haru-diff-state__body {
+  max-width: 420px;
+  line-height: 1.5;
+}

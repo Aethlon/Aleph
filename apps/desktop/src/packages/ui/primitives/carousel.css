@@ -1,0 +1,102 @@
+/* Carousel: a clipped viewport and a translated track. Token-only. */
+.haru-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-carousel-viewport {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: var(--radius-card);
+}
+
+.haru-carousel[data-orientation='vertical'] .haru-carousel-viewport {
+  height: 100%;
+}
+
+.haru-carousel-track {
+  display: flex;
+  min-width: 0;
+  will-change: transform;
+  transition: transform var(--motion-duration-slow, 240ms)
+    var(--motion-ease-standard, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.haru-carousel[data-orientation='vertical'] .haru-carousel-track {
+  flex-direction: column;
+  height: 100%;
+}
+
+.haru-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.haru-carousel[data-orientation='vertical'] .haru-carousel-slide {
+  min-height: 100%;
+}
+
+.haru-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-carousel-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  cursor: pointer;
+  transition:
+    background var(--motion-duration-micro, 120ms) ease-out,
+    width var(--motion-duration-micro, 120ms) ease-out;
+}
+
+.haru-carousel-dot[aria-current='true'] {
+  width: 18px;
+  background: var(--accent);
+}
+
+.haru-carousel-dot:hover {
+  background: var(--text-muted);
+}
+
+.haru-carousel-dot:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-carousel-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-carousel-track {
+    transition: none;
+  }
+}

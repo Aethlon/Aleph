@@ -1,0 +1,977 @@
+/*
+ * agent-panel.css — legacy sheet. No longer styles AgentPanel.tsx (deleted);
+ * the surviving selectors belong to StreamingText, SubAgentDashboard,
+ * PlanReview, RequirementsWizard and the inline message-part renderers.
+ * All colours are var(--*) tokens; running states animate via the shared
+ * keyframes below (1200 ms) or components/agentic/ProgressDots.
+ */
+
+/* --- Keyframes (shared) -----------------------------------------------------*/
+@keyframes mc-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.65); }
+}
+
+@keyframes mc-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* --- KaTeX math styles -----------------------------------------------------*/
+.katex { font-size: 1.05em !important; }
+.katex-display { margin: 0.5em 0 !important; overflow-x: auto; overflow-y: hidden; }
+.katex-display > .katex { font-size: 1.1em !important; }
+
+/* -------------------------------------------------------------------------------
+   StreamingText — Live markdown/text render with streaming cursor
+   Uses: streaming-text, streaming-code-block, streaming-h3, streaming-h4,
+         streaming-li, streaming-blockquote, streaming-p, inline-code,
+         streaming-cursor
+-------------------------------------------------------------------------------*/
+.streaming-text {
+  font-size: var(--font-md);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-main);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.streaming-p {
+  margin: 4px 0;
+}
+
+.streaming-h3 {
+  font-size: var(--font-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 10px 0 4px;
+  color: var(--text-main);
+}
+
+.streaming-h4 {
+  font-size: var(--font-xs);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 8px 0 3px;
+  color: var(--text-muted);
+}
+
+.streaming-li {
+  font-size: var(--font-md);
+  line-height: 1.55;
+  margin: 1px 0;
+}
+
+.streaming-blockquote {
+  border-left: 2px solid var(--border-accent);
+  padding: 4px 12px;
+  margin: 6px 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.streaming-code-block {
+  margin: 6px 0;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--overlay-active);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  -webkit-user-select: text;
+  user-select: text;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--overlay-active);
+  color: var(--text-muted);
+  border: 1px solid var(--overlay-active);
+}
+
+.streaming-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  background: var(--accent);
+  opacity: 0.7;
+  border-radius: 1px;
+  animation: mc-blink 0.8s step-end infinite;
+  vertical-align: middle;
+  margin-left: 1px;
+}
+
+/* -------------------------------------------------------------------------------
+   SubAgentDashboard — Grid/card view of running sub-agents
+   Uses: subagent-dashboard, subagent-dashboard-header, subagent-stats,
+         subagent-stat, subagent-grid, subagent-empty, subagent-card,
+         subagent-card-header, subagent-status-dot,
+         subagent-kind-badge, subagent-card-title,
+         subagent-card-meta, subagent-error, subagent-current-tool,
+         subagent-progress-bar, subagent-progress-fill
+-------------------------------------------------------------------------------*/
+.subagent-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.subagent-dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.subagent-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.subagent-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+}
+
+.subagent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.subagent-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 32px 16px;
+  font-size: var(--font-2xs);
+  font-weight: 300;
+  color: var(--text-dim);
+  font-style: italic;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.subagent-card {
+  background: var(--overlay-hover);
+  border: 1px solid var(--overlay-active);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  cursor: default;
+}
+
+.subagent-card:hover {
+  background: var(--overlay-active);
+  border-color: var(--overlay-pressed);
+}
+
+/* SubAgentDashboard.tsx emits `subagent-card subagent-${status} expanded`, so
+   the expanded state hangs off `.expanded`, not a `.subagent-expanded` class. */
+.subagent-card.expanded {
+  background: var(--overlay-active);
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.subagent-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.subagent-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-dim);
+}
+
+/* SubAgentDashboard.tsx emits `subagent-status-dot subagent-dot-${status}`. */
+.subagent-status-dot.subagent-dot-running {
+  background: var(--accent);
+  animation: mc-pulse 1.2s ease-in-out infinite;
+}
+
+.subagent-status-dot.subagent-dot-done,
+.subagent-status-dot.subagent-dot-completed {
+  background: var(--success);
+}
+
+.subagent-status-dot.subagent-dot-failed,
+.subagent-status-dot.subagent-dot-aborted {
+  background: var(--error);
+}
+
+.subagent-status-dot.subagent-dot-pending {
+  opacity: 0.3;
+}
+
+.subagent-kind-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  background: var(--overlay-active);
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.subagent-kind-badge.code {
+  background: color-mix(in srgb, var(--info) 8%, transparent);
+  color: var(--info);
+}
+
+.subagent-kind-badge.search {
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  color: var(--warning);
+}
+
+.subagent-kind-badge.shell {
+  background: color-mix(in srgb, var(--success) 8%, transparent);
+  color: var(--success);
+}
+
+.subagent-kind-badge.reason {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.subagent-card-title {
+  flex: 1;
+  font-size: var(--font-2xs);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.subagent-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+}
+
+.subagent-error {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--error) 12%, transparent);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.subagent-current-tool {
+  margin-top: 6px;
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.subagent-progress-bar {
+  margin-top: 6px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--overlay-active);
+  overflow: hidden;
+}
+
+.subagent-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.24s cubic-bezier(0.16,1,0.3,1);
+  min-width: 0;
+}
+
+/* SubAgentDashboard.tsx emits `subagent-progress-fill subagent-fill-${status}`. */
+.subagent-progress-fill.subagent-fill-done,
+.subagent-progress-fill.subagent-fill-completed {
+  background: var(--success);
+}
+
+.subagent-progress-fill.subagent-fill-failed,
+.subagent-progress-fill.subagent-fill-aborted {
+  background: var(--error);
+}
+
+/* -------------------------------------------------------------------------------
+   PlanReview — Plan confirmation modal overlay
+   Uses: plan-review-overlay, plan-review-modal, plan-review-header,
+         plan-review-goal, plan-review-steps, plan-review-steps-list,
+         plan-step-card, plan-step-index, plan-step-content, plan-step-kind,
+         plan-step-desc, plan-step-file, plan-step-deps, plan-step-remove,
+         plan-review-footer, plan-btn
+-------------------------------------------------------------------------------*/
+.plan-review-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--text-main) 4%, rgba(0,0,0,0.55));
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  animation: plan-overlay-fade 0.15s ease;
+}
+
+@keyframes plan-overlay-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.plan-review-modal {
+  width: 540px;
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid var(--overlay-pressed);
+  border-radius: 12px;
+  box-shadow: var(--elevation-modal), inset 0 1px 0 var(--overlay-active);
+  animation: plan-modal-slide 0.18s ease;
+}
+
+@keyframes plan-modal-slide {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.plan-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 10px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.plan-review-goal {
+  padding: 0 18px 12px;
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.5;
+  border-bottom: 1px solid var(--overlay-active);
+  flex-shrink: 0;
+}
+
+.plan-review-steps {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 8px 0;
+}
+
+.plan-review-steps::-webkit-scrollbar { display: none; }
+
+.plan-review-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 14px;
+}
+
+.plan-step-card {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--overlay-hover);
+  border: 1px solid var(--overlay-active);
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.plan-step-card:hover {
+  background: var(--overlay-active);
+  border-color: var(--overlay-pressed);
+}
+
+.plan-step-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  background: var(--overlay-active);
+  border: 1px solid var(--overlay-active);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.plan-step-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-step-kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  background: var(--overlay-active);
+  color: var(--text-dim);
+  align-self: flex-start;
+}
+
+.plan-step-kind.code {
+  background: color-mix(in srgb, var(--info) 8%, transparent);
+  color: var(--info);
+}
+
+.plan-step-kind.shell {
+  background: color-mix(in srgb, var(--success) 8%, transparent);
+  color: var(--success);
+}
+
+.plan-step-kind.search {
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  color: var(--warning);
+}
+
+.plan-step-kind.edit {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.plan-step-desc {
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.plan-step-file {
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-step-deps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.plan-step-deps span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  height: 16px;
+  border-radius: 3px;
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  background: var(--overlay-active);
+  border: 1px solid var(--overlay-active);
+}
+
+.plan-step-remove {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  opacity: 0;
+}
+
+.plan-step-card:hover .plan-step-remove {
+  opacity: 1;
+}
+
+.plan-step-remove:hover {
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+}
+
+.plan-review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 18px 14px;
+  border-top: 1px solid var(--overlay-active);
+  flex-shrink: 0;
+}
+
+.plan-btn {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: var(--font-xs);
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease, transform 0.12s ease;
+  border: 1px solid var(--overlay-active);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.plan-btn:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  border-color: var(--overlay-pressed);
+}
+
+.plan-btn.primary {
+  background: var(--accent);
+  color: var(--bg-deep);
+  border-color: transparent;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.plan-btn.primary:hover {
+  opacity: 0.85;
+}
+
+.plan-btn.danger {
+  color: var(--error);
+}
+
+.plan-btn.danger:hover {
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  border-color: color-mix(in srgb, var(--error) 20%, transparent);
+}
+
+/* -------------------------------------------------------------------------------
+   RequirementsWizard — Step-by-step prompt builder wizard
+   Uses: requirements-wizard, wizard-header, wizard-progress-text,
+         wizard-progress-bar, wizard-progress-fill, wizard-question,
+         wizard-question-category, wizard-question-text, wizard-options,
+         wizard-option-btn, wizard-custom-input, wizard-submit-btn,
+         wizard-skip-btn, wizard-loading, wizard-complete, wizard-brief,
+         wizard-complete-actions, wizard-btn-secondary
+-------------------------------------------------------------------------------*/
+.requirements-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wizard-progress-text {
+  font-size: var(--font-3xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  margin-left: auto;
+}
+
+.wizard-progress-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--overlay-active);
+  overflow: hidden;
+  margin: 0;
+}
+
+.wizard-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.24s cubic-bezier(0.16,1,0.3,1);
+}
+
+.wizard-question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: wizard-question-fade 0.2s ease;
+}
+
+@keyframes wizard-question-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.wizard-question-category {
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  opacity: 0.6;
+  font-family: var(--font-sans);
+}
+
+.wizard-question-text {
+  font-size: var(--font-md);
+  font-weight: 400;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.wizard-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wizard-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--overlay-active);
+  background: var(--overlay-hover);
+  font-size: var(--font-xs);
+  font-weight: 300;
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.wizard-option-btn:hover {
+  background: var(--overlay-active);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.wizard-option-btn.selected {
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.wizard-custom-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--overlay-active);
+  background: var(--bg-surface);
+  font-size: var(--font-xs);
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  resize: vertical;
+  min-height: 36px;
+  line-height: 1.4;
+}
+
+.wizard-custom-input:focus {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 1px var(--accent-purple-dim);
+}
+
+.wizard-custom-input::placeholder {
+  color: var(--text-faint);
+  font-weight: 300;
+}
+
+.wizard-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 18px;
+  border-radius: 7px;
+  border: none;
+  background: var(--accent);
+  color: var(--bg-deep);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  align-self: flex-start;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.wizard-submit-btn:hover {
+  opacity: 0.85;
+}
+
+.wizard-submit-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.wizard-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: var(--font-2xs);
+  font-family: var(--font-sans);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.12s ease;
+  align-self: flex-start;
+}
+
+.wizard-skip-btn:hover {
+  color: var(--text-muted);
+}
+
+.wizard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 16px;
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.wizard-complete {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: wizard-question-fade 0.25s ease;
+}
+
+.wizard-brief {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--overlay-active);
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wizard-brief::-webkit-scrollbar { display: none; }
+
+.wizard-complete-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wizard-btn-secondary {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: var(--font-xs);
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease, transform 0.12s ease;
+  border: 1px solid var(--overlay-active);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.wizard-btn-secondary:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  border-color: var(--overlay-pressed);
+}
+
+/* -------------------------------------------------------------------------------
+   PartsRenderer — Inline message part renderers (tool/step/file)
+   Uses: parts-renderer, tool-part, file-part
+-------------------------------------------------------------------------------*/
+.parts-renderer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-part {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  font-size: var(--font-2xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  transition: color 0.12s ease;
+}
+
+.tool-part:hover {
+  color: var(--text-muted);
+}
+
+.file-part {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: var(--font-2xs);
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  transition: color 0.12s ease;
+}
+
+.file-part:hover {
+  color: var(--text-muted);
+}
+
+/* Editable plan (agent window) */
+.plan-step-edit {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--overlay-active);
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  outline: none;
+}
+
+.plan-step-edit:focus {
+  border-color: var(--accent);
+}
+
+.plan-step-requirements {
+  min-height: 2.4rem;
+  resize: vertical;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.45;
+}
+
+.plan-step-add {
+  align-self: flex-start;
+  margin: 2px 14px 6px;
+  padding: 5px 9px;
+  border: 1px dashed var(--overlay-pressed);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+.plan-step-add:hover {
+  background: var(--overlay-hover);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+.plan-review-loading {
+  padding: 2.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  text-align: center;
+}
+
+.plan-editor-error,
+.plan-editor-busy {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1001;
+  transform: translateX(-50%);
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  line-height: 1.4;
+  box-shadow: var(--dock-shadow);
+}
+
+.plan-editor-error {
+  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+  background: color-mix(in srgb, var(--error) 10%, var(--bg-panel));
+  color: var(--error);
+}
+
+.plan-editor-busy {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+}

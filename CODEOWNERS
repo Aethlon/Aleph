@@ -1,0 +1,48 @@
+# HARU code ownership.
+#
+# TODO(owner): replace @Aethlon with the maintainers team handle
+# (e.g. @Aethlon/haru-maintainers) once that team exists on GitHub, and add
+# per-module owners as they are appointed. See GOVERNANCE.md.
+#
+# Ownership here means "review changes in this area", per GOVERNANCE.md.
+
+# Default owner for everything not matched below.
+*                       @Aethlon
+
+# Desktop app (Tauri host + commands)
+apps/desktop/src-tauri/ @Aethlon
+
+# Reusable Rust crates
+crates/haru-host/       @Aethlon
+crates/haru-protocol/   @Aethlon
+crates/haru-runtime/    @Aethlon
+crates/haru-orchestrator/ @Aethlon
+crates/haru-gateway/    @Aethlon
+crates/haru-config/     @Aethlon
+crates/haru-telemetry/  @Aethlon
+crates/haru-cli/        @Aethlon
+crates/haru-server/     @Aethlon
+crates/vanta-*/         @Aethlon
+crates/mermaid-rs-renderer/ @Aethlon
+
+# Frontend
+apps/desktop/src/       @Aethlon
+packages/               @Aethlon
+
+# Docs, automation, deployment
+docs/                   @Aethlon
+.github/                @Aethlon
+scripts/                @Aethlon
+Cargo.toml              @Aethlon
+Cargo.lock              @Aethlon
+package.json            @Aethlon
+README.md               @Aethlon
+LICENSE                 @Aethlon
+NOTICE                  @Aethlon
+THIRD-PARTY-NOTICES.md  @Aethlon
+CODE_OF_CONDUCT.md      @Aethlon
+CONTRIBUTING.md         @Aethlon
+SECURITY.md             @Aethlon
+SUPPORT.md              @Aethlon
+GOVERNANCE.md           @Aethlon
+CODEOWNERS              @Aethlon

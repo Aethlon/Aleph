@@ -1,0 +1,60 @@
+{
+  "description": "A titled surface.",
+  "entry": "Card.tsx",
+  "files": [
+    {
+      "content": "export function Card({ title }: CardProps) { return <div>{title}</div>; }",
+      "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "Card.tsx"
+    }
+  ],
+  "id": "card",
+  "name": "Card",
+  "props": [
+    {
+      "file": "Card.tsx",
+      "kind": "tsx-prop",
+      "line": 1,
+      "name": "title",
+      "prop_type": "string",
+      "value": null
+    }
+  ],
+  "source_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_revision": "vanta:7",
+  "tokens": [
+    {
+      "file": "card.css",
+      "line": 1,
+      "name": "--radius-card",
+      "value": "12px"
+    }
+  ],
+  "usages": [
+    {
+      "file": "Card",
+      "line": null,
+      "snippet": "Card → button (call)"
+    }
+  ],
+  "vanta": {
+    "available": true,
+    "revision": "vanta:7",
+    "symbols": [
+      {
+        "kind": "function",
+        "name": "Card",
+        "path": "src/Card.tsx",
+        "symbol_id": 42
+      }
+    ],
+    "usages": [
+      {
+        "from": "Card",
+        "kind": "call",
+        "symbol": "Card",
+        "to": "button"
+      }
+    ]
+  }
+}

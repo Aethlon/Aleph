@@ -1,0 +1,26 @@
+name: Question
+description: Ask how something works or how to achieve a goal
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For usage questions, [GitHub Discussions](https://github.com/Aethlon/Aleph/discussions) is usually the better home — issues are for tracked defects and proposals. Check `docs/` (especially `docs/FUNCTIONAL_CHECKLIST.md`) and search first. **Never paste secrets** (API keys, tokens, passwords) into a question.
+  - type: input
+    id: version
+    attributes:
+      label: HARU version
+      placeholder: "e.g. 0.1.0 or master @ <commit sha>"
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to achieve, what did you try, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Platform, surface (ADE/IDE/CLI), relevant settings — redacted.

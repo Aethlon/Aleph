@@ -1,0 +1,60 @@
+/* Appearance: one short introduction and one grouped theme surface. */
+
+.haru-appearance-intro {
+  max-width: 760px;
+  margin: 0 0 14px;
+}
+
+.haru-appearance-intro h2 {
+  margin: 0 0 4px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.haru-appearance-intro p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  line-height: 1.55;
+}
+
+.haru-appearance-surface {
+  max-width: 760px;
+  margin-bottom: 30px;
+  padding: 2px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--bg-surface) 52%, transparent);
+}
+
+.haru-appearance-control {
+  width: 300px;
+  max-width: 100%;
+}
+
+.haru-appearance-menu-trigger {
+  justify-content: space-between;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .haru-appearance-surface {
+    padding: 2px 12px;
+  }
+
+  .haru-appearance-control {
+    width: 250px;
+  }
+}
+
+@media (max-width: 560px) {
+  .haru-appearance-control {
+    width: 100%;
+  }
+}

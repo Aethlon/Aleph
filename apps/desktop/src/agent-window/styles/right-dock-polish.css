@@ -1,0 +1,184 @@
+/* -- Right workspace panel polish ----------------------------------------- */
+.haw-review-pane {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-panel) 26%, var(--bg-base)), var(--bg-base));
+  overflow: hidden;
+  transition: opacity 140ms ease;
+}
+
+.haw-review-pane:not(.is-open) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-review-pane { transition: none; }
+}
+
+/* Closed dock, closed handle: the separator collapses to zero width
+   instead of leaving a 1px dead strip (and its hover pill) at the right
+   edge of the conversation. Reopening is button-driven, so no drag
+   affordance is lost. */
+.haru-resize-handle[data-collapsed] {
+  width: 0;
+  min-width: 0;
+  flex-basis: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Dock chrome on the shared grid: the tab bar is 44px tall, inset by the
+   rail's 16px padding, and the active tab is an --overlay-active wash with
+   the same 2px accent hairline the rail uses - no ring box. The bar's
+   bottom border stays the one hairline divider between strip and body. */
+.haw-right-tabs {
+  min-height: 44px;
+  gap: var(--haw-space-1);
+  padding: 0 var(--haw-space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-panel) 30%, transparent);
+}
+
+.haw-right-tab {
+  margin: var(--haw-space-1) 0;
+  border-radius: var(--radius-input);
+  transition:
+    background 0.14s ease-out,
+    color 0.14s ease-out;
+}
+
+.haw-right-tab.haw-active {
+  background: var(--overlay-active);
+  box-shadow: none;
+}
+
+.haw-right-tab.haw-active::after {
+  display: block;
+  /* Land on the tab bar's bottom hairline, not 4px above it. */
+  bottom: calc(-1 * var(--haw-space-1) - 1px);
+}
+
+.haw-right-tab-main {
+  padding: var(--haw-space-2);
+  /* Inside the tab's 4px vertical insets this keeps a 36px+ hit area in
+     the 44px strip, and lets the label ellipsize instead of shrinking. */
+  min-height: 36px;
+  font-size: var(--haw-fs-sm);
+}
+
+.haw-right-resizer::after {
+  left: 3px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.haw-right-body {
+  background: transparent;
+}
+
+/* Body scrollers, copied from the chrome-polish pattern (same token track:
+   a 16% text wash thumb on a transparent track, both the standard and the
+   ::-webkit forms, because scrollbar-width: thin makes Chromium ignore
+   the legacy rules). Padded tab bodies inset at the rail's 16px rhythm
+   (--haw-space-3); this only styles their scrollbar. */
+.haw-review-tab-body,
+.haw-terminal-panel,
+.haw-design-tab,
+.haw-runs-list,
+.haw-runs-items,
+.haw-review-files,
+.haw-review-comments {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-main) 16%, transparent) transparent;
+}
+
+.haw-review-tab-body::-webkit-scrollbar,
+.haw-terminal-panel::-webkit-scrollbar,
+.haw-design-tab::-webkit-scrollbar,
+.haw-runs-list::-webkit-scrollbar,
+.haw-runs-items::-webkit-scrollbar,
+.haw-review-files::-webkit-scrollbar,
+.haw-review-comments::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.haw-review-tab-body::-webkit-scrollbar-thumb,
+.haw-terminal-panel::-webkit-scrollbar-thumb,
+.haw-design-tab::-webkit-scrollbar-thumb,
+.haw-runs-list::-webkit-scrollbar-thumb,
+.haw-runs-items::-webkit-scrollbar-thumb,
+.haw-review-files::-webkit-scrollbar-thumb,
+.haw-review-comments::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-main) 16%, transparent);
+  background-clip: padding-box;
+}
+
+/* Tab bodies stay mounted (keep-alive); only the active one is shown. The
+   `[hidden]` rule is required because the class sets `display: flex`, which
+   would otherwise beat the UA `[hidden] { display: none }` rule. */
+.haw-right-tab-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.haw-right-tab-body > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.haw-right-tab-body[hidden] {
+  display: none;
+}
+
+/* Working state: a continuous shimmer instead of bouncing dots. */
+.haw-shimmer-text {
+  background: linear-gradient(100deg, var(--text-dim) 0%, var(--text-main) 38%, var(--text-dim) 75%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: haw-shimmer 1.7s linear infinite;
+}
+
+@keyframes haw-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+
+.haw-working-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: haw-working-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes haw-working-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.haw-composer-streaming {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+

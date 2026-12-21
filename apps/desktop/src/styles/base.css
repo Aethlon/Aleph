@@ -1,0 +1,91 @@
+/* Layered so it can never outrank a third-party stylesheet: in a production
+   build vendor CSS is emitted before this file, and unlayered rules win on
+   order-independent ties. */
+@layer base {
+*,*::before,*::after {  box-sizing: border-box;  margin: 0;  padding: 0;  -webkit-user-select: none;  user-select: none;}html {  width: 100%;  height: 100%;  overflow: hidden;  background: var(--bg-deep) !important;  color: var(--text-main) !important;  color-scheme: light dark;  -webkit-font-smoothing: antialiased;  -moz-osx-font-smoothing: grayscale;}body,#root {  width: calc(100vw / var(--app-zoom, 1.0));  height: calc(100vh / var(--app-zoom, 1.0));  overflow: hidden;  background: var(--bg-deep) !important;  color: var(--text-main) !important;  font-family: var(--font-sans);  font-size: var(--font-size-base, 18px);  font-weight: 350;  line-height: 1.5;  border: none;  outline: none;}button,input,textarea,select {  font-family: inherit;  font-size: inherit;  color: inherit;  outline: none;  border: none;  background: transparent;}::-webkit-scrollbar { width: 3px; height: 3px; scrollbar-width: thin; }::-webkit-scrollbar-track { background: transparent; }::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 3px; }::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }::-webkit-scrollbar-corner { background: transparent; }
+/* A plain custom property, deliberately NOT @property-registered and NOT in the
+   :root transition list below. Every token in tokens.css is registered and
+   transitioned, and resolving one of those inside ::selection forces the
+   selection paint off the fast path — which on a transparent, DWM-composited
+   window rasterises as a rounded blob instead of glyph-tight rects. */
+::selection {  background: var(--selection-fill, transparent);}
+}
+/* Unlayered, so it wins over the reset above regardless of specificity. Content
+   the user is expected to be able to select. */
+.monaco-editor,.monaco-editor *,.streaming-text,.streaming-text *,.streaming-code-block,.streaming-code-block *,.markdown-body,.markdown-body *,pre,pre *,code,code * { -webkit-user-select: text; user-select: text;}
+/* Selection fill lives with the design tokens now: --selection-fill is the
+   active rung of the editor highlight ladder (foundation.css), so DOM text
+   selection and the Monaco editor paint the same wash in every theme and the
+   selected text keeps its own foreground instead of flipping to a fixed ink. */.custom-scroll::-webkit-scrollbar { width: 3px; }.custom-scroll::-webkit-scrollbar-track { background: transparent; }.custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 3px; }.custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(168,85,247,0.4); }.animate-fade-in { animation: haruFadeIn 0.2s ease-out both; }.bg-grid {  background-image:    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);  background-size: 48px 48px;}.haru-vignette {  pointer-events: none;  position: absolute;  inset: 0;  background: radial-gradient(ellipse 80% 60% at 50% 50%, transparent 50%, rgba(6,6,6,0.6) 100%);  z-index: 0;}@keyframes haruFadeIn  { from { opacity: 0; } to { opacity: 1; } }@keyframes haruSlideDown { from { transform: translateY(-10px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Registered custom properties for smooth theme interpolation ───── */
+@property --bg-deep { syntax: '<color>'; inherits: true; initial-value: #060606; }
+@property --bg-base { syntax: '<color>'; inherits: true; initial-value: #121214; }
+@property --bg-surface { syntax: '<color>'; inherits: true; initial-value: #18181b; }
+@property --bg-panel { syntax: '<color>'; inherits: true; initial-value: #1c1c1f; }
+@property --bg-hover { syntax: '<color>'; inherits: true; initial-value: #27272a; }
+@property --bg-active { syntax: '<color>'; inherits: true; initial-value: #303033; }
+@property --text-main { syntax: '<color>'; inherits: true; initial-value: #e4e4e7; }
+@property --text-muted { syntax: '<color>'; inherits: true; initial-value: #71717a; }
+@property --text-dim { syntax: '<color>'; inherits: true; initial-value: #3f3f46; }
+@property --border { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,0.04); }
+@property --border-strong { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,0.07); }
+@property --border-accent { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,0.11); }
+@property --accent-purple { syntax: '<color>'; inherits: true; initial-value: #a78bfa; }
+@property --success { syntax: '<color>'; inherits: true; initial-value: #4ade80; }
+@property --error { syntax: '<color>'; inherits: true; initial-value: #f87171; }
+@property --warning { syntax: '<color>'; inherits: true; initial-value: #fb923c; }
+@property --info { syntax: '<color>'; inherits: true; initial-value: #60a5fa; }
+
+/* ── Single root transition — all elements update simultaneously ────── */
+:root {
+  transition:
+    --bg-deep 0.15s ease-in-out,
+    --bg-base 0.15s ease-in-out,
+    --bg-surface 0.15s ease-in-out,
+    --bg-panel 0.15s ease-in-out,
+    --bg-hover 0.15s ease-in-out,
+    --bg-active 0.15s ease-in-out,
+    --text-main 0.15s ease-in-out,
+    --text-muted 0.15s ease-in-out,
+    --text-dim 0.15s ease-in-out,
+    --border 0.15s ease-in-out,
+    --border-strong 0.15s ease-in-out,
+    --border-accent 0.15s ease-in-out,
+    --accent-purple 0.15s ease-in-out,
+    --success 0.15s ease-in-out,
+    --error 0.15s ease-in-out,
+    --warning 0.15s ease-in-out,
+    --info 0.15s ease-in-out;
+}
+
+/* Prevent theme transitions on initial page load */
+html.no-theme-transition,
+html.no-theme-transition::before,
+html.no-theme-transition::after {
+  transition-duration: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── GPU compositing hints ─────────────────────────────────────────── */
+[class*="AnimatePresence"],
+[class*="motion-"] {
+  will-change: transform, opacity;
+}
+
+/* Contain layout within panel boundaries — avoids full-page reflow */
+.app-container {
+  contain: layout style;
+}
+
+/* Optimize scroll containers to avoid repaint storms */
+.custom-scroll {
+  will-change: scroll-position;
+}

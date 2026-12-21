@@ -1,0 +1,159 @@
+/* -- Checkpoints in the rail ------------------------------------------------- */
+
+.haw-ckpt-rail {
+  margin-top: var(--haw-space-3);
+  padding-top: var(--haw-space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-ckpt-rail > .haw-rail-projhead {
+  min-height: 36px;
+  padding: 6px var(--haw-space-2);
+}
+
+.haw-ckpt-rail .haw-rail-projname {
+  font-size: calc(var(--haw-fs-md) + 1px);
+}
+
+.haw-ckpt-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    border-color 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.haw-ckpt-new:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--text-main) 14%, transparent);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-ckpt-new:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.haw-rail-ckpt-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-rail-ckpt-count {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--overlay-active);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.haw-rail-ckpt-empty {
+  padding: var(--haw-space-2) var(--haw-space-2) var(--haw-space-2) var(--haw-space-3);
+  color: var(--text-faint);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.55;
+}
+
+.haw-rail-ckpt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--haw-space-2);
+  padding: var(--haw-space-2) var(--haw-space-2) var(--haw-space-2) var(--haw-space-3);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition:
+    background 0.12s ease-out,
+    border-color 0.12s ease-out;
+}
+
+.haw-rail-ckpt + .haw-rail-ckpt {
+  margin-top: 2px;
+}
+
+.haw-rail-ckpt:hover {
+  border-color: var(--border-subtle);
+  background: var(--overlay-hover);
+}
+
+.haw-rail-ckpt-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.haw-rail-ckpt-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.haw-rail-ckpt-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+  font-size: calc(var(--haw-fs-md) + 1px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.haw-rail-ckpt-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: calc(var(--haw-fs-xs) + 1px);
+  line-height: 1.45;
+}
+
+.haw-rail-ckpt-actions {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  transform: none;
+  opacity: 0.55;
+  pointer-events: auto;
+  transition: opacity 0.12s ease-out;
+}
+
+.haw-rail-ckpt:hover .haw-rail-ckpt-actions,
+.haw-rail-ckpt:focus-within .haw-rail-ckpt-actions {
+  opacity: 1;
+}

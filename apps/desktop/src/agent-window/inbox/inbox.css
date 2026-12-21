@@ -1,0 +1,985 @@
+/* Inbox — Notion-like minimal table by default, kanban as an option. */
+
+.haw-inbox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  padding: 22px 24px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+}
+
+.haw-inbox-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.haw-inbox-heading h1 {
+  margin: 0;
+  font-size: var(--font-2xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.haw-inbox-heading p {
+  margin: 4px 0 0;
+  max-width: 70ch;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+.haw-inbox-summary {
+  color: var(--text-faint);
+}
+
+.haw-inbox-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.haw-inbox-viewswitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--overlay-hover);
+}
+
+.haw-inbox-viewbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haw-inbox-viewbtn:hover {
+  color: var(--text-main);
+}
+
+.haw-inbox-viewbtn[data-active='true'] {
+  background: var(--bg-panel);
+  color: var(--text-main);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--bg-deep) 28%, transparent);
+}
+
+.haw-inbox-viewbtn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-inbox-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.haw-inbox-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-shrink: 0;
+}
+
+.haw-inbox-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.haw-inbox-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haw-inbox-filter span {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-inbox-filter:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-inbox-filter[data-active='true'] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text-main);
+}
+
+.haw-inbox-filter:focus-visible,
+.haw-inbox-toggle:focus-visible,
+.haw-inbox-select:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-inbox-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.haw-inbox-select {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+}
+
+.haw-inbox-toggle {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.haw-inbox-toggle:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-inbox-toggle[data-active='true'] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text-main);
+}
+
+/* ── Table view (default) ──────────────────────────────────────────────── */
+
+.haw-inbox-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haw-inbox-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-2xs);
+}
+
+.haw-inbox-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  text-transform: none;
+}
+
+.haw-inbox-table th:nth-child(1) {
+  width: auto;
+}
+
+.haw-inbox-table th:nth-child(2) {
+  width: 118px;
+}
+
+.haw-inbox-table th:nth-child(3) {
+  width: 138px;
+}
+
+.haw-inbox-table th:nth-child(4) {
+  width: 128px;
+}
+
+.haw-inbox-table th:nth-child(5) {
+  width: 86px;
+}
+
+.haw-inbox-table th:nth-child(6) {
+  width: 84px;
+}
+
+.haw-inbox-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.haw-inbox-table tbody tr {
+  transition: background 0.1s ease-out;
+}
+
+.haw-inbox-table tbody tr:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-inbox-cell-name {
+  min-width: 0;
+}
+
+.haw-inbox-row-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-inbox-row-btn:disabled {
+  cursor: default;
+}
+
+.haw-inbox-row-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.haw-inbox-unread-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.haw-inbox-unread-dot[data-visible='true'] {
+  background: var(--accent);
+}
+
+.haw-inbox-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.haw-inbox-row-title {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-inbox-table tr[data-unread='true'] .haw-inbox-row-title {
+  font-weight: 600;
+}
+
+.haw-inbox-row-sub {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-inbox-cell-muted,
+.haw-inbox-cell-time {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-inbox-cell-time {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+.haw-inbox-cell-action {
+  text-align: right;
+}
+
+/* ── Shared badges ─────────────────────────────────────────────────────── */
+
+.haw-inbox-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.haw-inbox-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.haw-inbox-pill[data-tone='danger'] {
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  color: var(--error);
+}
+
+.haw-inbox-pill[data-tone='warning'] {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.haw-inbox-pill[data-tone='info'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.haw-inbox-pill[data-tone='success'] {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+
+/* ── Kanban view (option) ──────────────────────────────────────────────── */
+
+.haw-inbox-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.haw-inbox-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.haw-inbox-column-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haw-inbox-column-head h2 {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.haw-inbox-column-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--text-faint);
+}
+
+.haw-inbox-column[data-column='attention'] .haw-inbox-column-dot {
+  background: var(--warning);
+}
+
+.haw-inbox-column[data-column='progress'] .haw-inbox-column-dot {
+  background: var(--accent);
+}
+
+.haw-inbox-column[data-column='done'] .haw-inbox-column-dot {
+  background: var(--success);
+}
+
+.haw-inbox-column-count {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-inbox-column-hint {
+  margin: 4px 0 8px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haw-inbox-column-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.haw-inbox-column-empty {
+  margin: 8px 2px;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haw-inbox-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haw-inbox-card:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-inbox-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.haw-inbox-card-top .haw-inbox-source {
+  gap: 6px;
+}
+
+.haw-inbox-card-title {
+  margin: 1px 0 0;
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 550;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.haw-inbox-card[data-unread='true'] .haw-inbox-card-title {
+  font-weight: 600;
+}
+
+.haw-inbox-card-subtitle,
+.haw-inbox-card-detail {
+  margin: 0;
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.haw-inbox-card-subtitle {
+  color: var(--text-muted);
+}
+
+.haw-inbox-card-detail {
+  color: var(--text-dim);
+}
+
+.haw-inbox-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.haw-inbox-time {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haw-inbox-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+  transition: background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haw-inbox-card-action:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-inbox-card-action:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haw-inbox-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 220px;
+  padding: 24px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-card);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: var(--font-2xs);
+}
+
+.haw-inbox-empty strong {
+  color: var(--text-main);
+  font-weight: 550;
+}
+
+.haw-inbox-empty p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .haw-inbox-board {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .haw-inbox-column {
+    min-height: 180px;
+  }
+
+  .haw-inbox-column-list {
+    overflow: visible;
+  }
+
+  .haw-inbox-table th:nth-child(4),
+  .haw-inbox-table td:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .haw-inbox {
+    padding: 14px 12px 20px;
+  }
+
+  .haw-inbox-table th:nth-child(2),
+  .haw-inbox-table td:nth-child(2),
+  .haw-inbox-table th:nth-child(5),
+  .haw-inbox-table td:nth-child(5) {
+    display: none;
+  }
+}
+
+/* -- Compact pass ---------------------------------------------------------
+   Tighter rhythm, clearer margins, surface table shell and compact kanban
+   cards. Keeps the same DOM and controls, just denser and calmer. */
+
+.haw-inbox {
+  gap: 10px;
+  padding: 16px 18px 18px;
+}
+
+.haw-inbox-head {
+  align-items: center;
+  gap: 10px;
+}
+
+.haw-inbox-heading h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.haw-inbox-heading p {
+  margin-top: 2px;
+  max-width: 76ch;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.haw-inbox-summary {
+  color: var(--text-faint);
+}
+
+.haw-inbox-head-actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.haw-inbox-markread {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.haw-inbox-markread:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.haw-inbox-markread-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1;
+}
+
+.haw-inbox-viewswitch {
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.haw-inbox-viewbtn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+}
+
+.haw-inbox-refresh {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.haw-inbox-toolbar {
+  gap: 6px 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haw-inbox-filters {
+  gap: 3px;
+}
+
+.haw-inbox-filter {
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.haw-inbox-filter span {
+  font-size: 10px;
+}
+
+.haw-inbox-filter[data-active='true'] {
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  color: var(--text-main);
+}
+
+.haw-inbox-tools {
+  gap: 5px;
+}
+
+.haw-inbox-select,
+.haw-inbox-toggle {
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+}
+
+.haw-inbox-select {
+  background: var(--bg-surface);
+}
+
+/* Table: one quiet surface, compact rows, hairline separators. */
+.haw-inbox-table-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  background: var(--bg-surface);
+}
+
+.haw-inbox-table {
+  font-size: 11.5px;
+}
+
+.haw-inbox-table th {
+  padding: 7px 10px;
+  background: var(--bg-surface);
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.haw-inbox-table th:first-child,
+.haw-inbox-table td:first-child {
+  padding-left: 12px;
+}
+
+.haw-inbox-table th:last-child,
+.haw-inbox-table td:last-child {
+  padding-right: 12px;
+}
+
+.haw-inbox-table th:nth-child(2) { width: 108px; }
+.haw-inbox-table th:nth-child(3) { width: 126px; }
+.haw-inbox-table th:nth-child(4) { width: 120px; }
+.haw-inbox-table th:nth-child(5) { width: 76px; }
+.haw-inbox-table th:nth-child(6) { width: 74px; }
+
+.haw-inbox-table td {
+  padding: 6px 10px;
+  border-bottom-color: color-mix(in srgb, var(--border-subtle) 72%, transparent);
+}
+
+.haw-inbox-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.haw-inbox-table tbody tr:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-inbox-row-btn {
+  gap: 8px;
+}
+
+.haw-inbox-unread-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.haw-inbox-row-main {
+  gap: 0;
+}
+
+.haw-inbox-row-title {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.haw-inbox-row-sub {
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.haw-inbox-cell-muted,
+.haw-inbox-cell-time {
+  font-size: 10.5px;
+}
+
+.haw-inbox-source {
+  gap: 4px;
+  font-size: 10.5px;
+}
+
+.haw-inbox-pill {
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+.haw-inbox-card-action {
+  height: 23px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+}
+
+.haw-inbox-table tbody tr .haw-inbox-card-action {
+  opacity: 0.72;
+  transition: opacity 0.12s ease-out, background 0.12s ease-out, color 0.12s ease-out;
+}
+
+.haw-inbox-table tbody tr:hover .haw-inbox-card-action,
+.haw-inbox-table tbody tr .haw-inbox-card-action:focus-visible {
+  opacity: 1;
+}
+
+/* Kanban: compact cards on the same surface language. */
+.haw-inbox-board {
+  gap: 12px;
+}
+
+.haw-inbox-column-head {
+  gap: 6px;
+  padding: 2px 2px 6px;
+}
+
+.haw-inbox-column-head h2 {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.haw-inbox-column-count {
+  font-size: 10px;
+}
+
+.haw-inbox-column-hint {
+  margin: 3px 2px 7px;
+  font-size: 10px;
+}
+
+.haw-inbox-column-list {
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.haw-inbox-card {
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  transition: border-color 0.12s ease-out, background 0.12s ease-out;
+}
+
+.haw-inbox-card:hover {
+  border-color: color-mix(in srgb, var(--text-main) 14%, var(--border-subtle));
+  background: var(--bg-surface);
+}
+
+.haw-inbox-card[data-unread='true'] {
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border-subtle));
+}
+
+.haw-inbox-card-title {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.haw-inbox-card-subtitle,
+.haw-inbox-card-detail {
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.haw-inbox-card-foot {
+  margin-top: 4px;
+}
+
+.haw-inbox-time {
+  font-size: 10px;
+}
+
+.haw-inbox-column-empty {
+  margin: 6px 2px;
+  font-size: 10.5px;
+}
+
+.haw-inbox-empty {
+  min-height: 180px;
+  gap: 5px;
+  padding: 22px;
+  border-radius: 11px;
+  font-size: 11.5px;
+}
+
+.haw-inbox-empty strong {
+  font-size: 12.5px;
+}
+
+.haw-inbox-empty p {
+  font-size: 10.5px;
+}
+
+@media (max-width: 1080px) {
+  .haw-inbox-table th:nth-child(4),
+  .haw-inbox-table td:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .haw-inbox {
+    padding: 12px 12px 16px;
+  }
+
+  .haw-inbox-head {
+    align-items: flex-start;
+  }
+
+  .haw-inbox-toolbar {
+    padding-bottom: 8px;
+  }
+
+  .haw-inbox-table th:nth-child(2),
+  .haw-inbox-table td:nth-child(2),
+  .haw-inbox-table th:nth-child(5),
+  .haw-inbox-table td:nth-child(5) {
+    display: none;
+  }
+}

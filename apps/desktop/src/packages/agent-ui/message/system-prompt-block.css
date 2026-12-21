@@ -1,0 +1,146 @@
+/* System prompt block: a quiet collapsible shell around verbatim prompt text.
+ *
+ * The body is the one inset surface (monospace on --bg-deep); the header is a
+ * flat line, matching the transcript's borderless register.
+ */
+
+.haru-system-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  margin: 2px 0;
+}
+
+.haru-system-prompt-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-system-prompt-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 1px 2px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-system-prompt-toggle:hover {
+  color: var(--text-main);
+}
+
+.haru-system-prompt-toggle:focus-visible,
+.haru-system-prompt-copy:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-system-prompt-caret {
+  flex: none;
+  color: var(--text-faint);
+  transition: transform 0.14s ease-out;
+}
+
+.haru-system-prompt-toggle[aria-expanded='true'] .haru-system-prompt-caret {
+  transform: rotate(90deg);
+}
+
+.haru-system-prompt-title {
+  flex: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.haru-system-prompt-count {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-system-prompt-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  height: 20px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.13s ease-out, color 0.13s ease-out;
+}
+
+.haru-system-prompt-copy:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+}
+
+.haru-system-prompt-copy:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.haru-system-prompt-body {
+  overflow: hidden;
+}
+
+/* Soft-wrapped, comfortable line height, bounded: a 40k-character prompt
+   scrolls inside the block instead of pushing the thread off screen. */
+.haru-system-prompt-text {
+  max-height: 20rem;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: var(--radius-input);
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-system-prompt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-system-prompt-caret,
+  .haru-system-prompt-copy {
+    transition: none;
+  }
+}

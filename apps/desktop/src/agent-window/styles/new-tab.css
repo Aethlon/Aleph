@@ -1,0 +1,170 @@
+/* New-tab launcher: four tiles instead of a text menu. */
+.haw-right-launcher {
+  width: 320px;
+  padding: var(--haw-space-2);
+}
+
+.haw-right-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--haw-space-2);
+}
+
+.haw-right-launcher-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 92px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.haw-right-launcher-tile:hover,
+.haw-right-launcher-tile:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: var(--overlay-hover);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.haw-right-launcher-tile .haw-right-launcher-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.haw-right-launcher-tile .haw-right-launcher-copy > span:first-child {
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.haw-right-launcher-tile .haw-right-launcher-copy > span:last-child {
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.haw-right-launcher-tile kbd {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-faint);
+  background: transparent;
+  border: none;
+}
+
+/* The + surface is a panel, not a popover: it owns the dock body. */
+.haw-right-launcher-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--haw-space-3);
+  padding: var(--haw-space-3);
+  background: var(--bg-base);
+}
+
+.haw-right-launcher-panel .haw-right-launcher-head {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+}
+
+.haw-right-launcher-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haw-right-launcher-title {
+  font-family: var(--font-sans);
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.haw-right-launcher-panel .haw-right-launcher-grid {
+  grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
+  gap: var(--haw-space-2);
+}
+
+.haw-right-launcher-panel .haw-right-launcher-tile {
+  min-height: 112px;
+  padding: var(--haw-space-3);
+}
+
+.haw-right-launcher-recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--haw-space-2);
+}
+
+.haw-right-launcher-section {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.haw-right-launcher-recents {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.haw-right-launcher-recent-row {
+  display: flex;
+  align-items: center;
+  gap: var(--haw-space-2);
+  width: 100%;
+  padding: var(--haw-space-2);
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-right-launcher-recent-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-right-launcher-recent-row span {
+  flex: 1;
+  min-width: 0;
+}
+
+.haw-right-launcher-recent-row kbd {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-faint);
+}
+

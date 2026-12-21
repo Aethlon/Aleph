@@ -1,0 +1,1192 @@
+/* Source Control sidebar refinement.
+   Loaded by ScmSidebar.tsx and scoped above scm.css/capy.css so the permanent
+   sidebar keeps its layout at every width while floating menus stay above the
+   canvas instead of being clipped at the sidebar edge. */
+
+.haru-scm-root aside.haru-scm-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 296px;
+  min-width: 240px;
+  max-width: 320px;
+  min-height: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 1120px) {
+  .haru-scm-root aside.haru-scm-sidebar {
+    width: 264px;
+    min-width: 224px;
+  }
+}
+
+@media (max-width: 960px) {
+  .haru-scm-root aside.haru-scm-sidebar {
+    width: 244px;
+    min-width: 208px;
+  }
+}
+
+@media (max-width: 860px) {
+  .haru-scm-root aside.haru-scm-sidebar {
+    width: 224px;
+    min-width: 192px;
+  }
+
+  .haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-header {
+    padding: 0 10px 0 12px;
+  }
+
+  .haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-scroll {
+    padding: 8px 8px 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .haru-scm-root aside.haru-scm-sidebar {
+    width: 208px;
+    min-width: 188px;
+  }
+}
+
+/* Header */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Scroll region: never allow horizontal drift or clipped left text. */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--haw-space-2, 8px) 10px 18px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-main) 16%, transparent) transparent;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-sidebar-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--text-main) 16%, transparent);
+  background-clip: padding-box;
+}
+
+/* Sections */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 85%, transparent);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 2px 6px;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 4px;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-toggle:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-toggle > svg:first-child {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-toggle > span:not(.haru-scm-section-count) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-count {
+  margin-left: 2px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.9);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-section-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* Icon buttons and shared buttons */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-icon-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-icon-btn-xs {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm, 6px);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input, 8px);
+  background: color-mix(in srgb, var(--bg-card) 65%, transparent);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-btn-xs {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--radius-input, 8px);
+  font-size: calc(var(--font-3xs) * 0.95);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-btn-primary {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  font-weight: 600;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent-fill, var(--accent)) 88%, var(--text-main));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+/* GitHub account block */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card, 12px);
+  background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: var(--radius-circle, 50%);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-dot.online {
+  background: var(--success);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-dot.offline {
+  background: var(--text-dim);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-title {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-sub {
+  display: block;
+  min-width: 0;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.92);
+  line-height: 1.45;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--success) 26%, var(--border-subtle));
+  border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--success);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-3xs) * 0.88);
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-badge-muted {
+  border-color: var(--border-subtle);
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-gh-card .haru-scm-btn {
+  align-self: flex-start;
+}
+
+/* Repository rows */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-block {
+  min-width: 0;
+  border-radius: var(--radius-card, 12px);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 6px 7px 4px;
+  border-radius: var(--radius-card, 12px);
+  transition: background var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-row.selected {
+  background: var(--overlay-active);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-chevron-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: background var(--fast), opacity var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-chevron-btn:hover {
+  background: var(--overlay-hover);
+  opacity: 1;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-main {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-name-wrap > svg {
+  flex-shrink: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-row.selected .haru-scm-repo-name {
+  font-weight: 600;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-kind-tag {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-3xs) * 0.82);
+  line-height: 1.25;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-ab-badge {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.86);
+  white-space: nowrap;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.86);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-count-pill:hover {
+  background: var(--overlay-pressed, var(--overlay-active));
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-count-pill.conflict {
+  background: color-mix(in srgb, var(--error) 18%, transparent);
+  color: var(--error);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-clean-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-more-btn {
+  opacity: 0;
+  transition: opacity var(--fast), background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-row:hover .haru-scm-more-btn,
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-row:focus-within .haru-scm-more-btn,
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-more-btn[aria-expanded='true'] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .haru-scm-root aside.haru-scm-sidebar .haru-scm-more-btn {
+    opacity: 1;
+  }
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-left: 19px;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 6px);
+  background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.92);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-branch-pill:hover,
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-branch-pill[aria-expanded='true'] {
+  border-color: var(--border-strong);
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-branch-pill-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-branch-pill > svg {
+  flex-shrink: 0;
+}
+
+/* Expanded repo quick list */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 6px 8px 28px;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-repo-submeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding-bottom: 2px;
+  color: var(--text-dim);
+  font-size: calc(var(--font-3xs) * 0.9);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-mini-file-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.92);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-mini-file-row:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-mini-file-row .haru-scm-truncate {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-file-badge {
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+  font-size: calc(var(--font-3xs) * 0.86);
+  font-weight: 600;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-file-badge.staged {
+  color: var(--success);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-file-badge.unstaged {
+  color: var(--warning);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-file-badge.conflicted {
+  color: var(--error);
+}
+
+/* Pull requests */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-section-body {
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  margin: 0 0 8px;
+  padding: 3px;
+  border-radius: var(--radius-input, 8px);
+  background: color-mix(in srgb, var(--overlay-hover) 75%, transparent);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-filter-pill {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: none;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-3xs) * 0.94);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-filter-pill:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-filter-pill.active {
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--border-subtle);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  border: none;
+  border-radius: var(--radius-card, 12px);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-row:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-row.selected {
+  background: var(--overlay-active);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-provider-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  opacity: 0.9;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-num {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.88);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-row-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 0;
+  color: var(--text-dim);
+  font-size: calc(var(--font-3xs) * 0.9);
+  line-height: 1.35;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-pr-repo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-dot-sep {
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-status-text {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Git navigation */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-git-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-git-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-input, 8px);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-git-nav-item > svg {
+  flex-shrink: 0;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-git-nav-item:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-git-nav-item.active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  font-weight: 550;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-git-nav-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-nav-badge {
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.88);
+}
+
+/* Empty states and inline links */
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-empty-note {
+  padding: 8px 6px 6px;
+  color: var(--text-dim);
+  font-size: calc(var(--font-3xs) * 0.95);
+  line-height: 1.5;
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-empty-inline {
+  padding: 4px 6px;
+  color: var(--text-faint);
+  font-size: calc(var(--font-3xs) * 0.92);
+}
+
+.haru-scm-root aside.haru-scm-sidebar .haru-scm-inline-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Floating menus (portaled to the agent shell or body). */
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu {
+  position: fixed;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card, 12px);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  box-shadow: var(--elevation-modal);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu.haru-scm-branch-popover,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu.haru-scm-branch-popover {
+  width: min(292px, calc(100vw - 16px));
+  min-width: 0;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  gap: 2px;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--radius-input, 8px);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 450;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item:hover,
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item.active,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item:hover,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item.active {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item.active,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item.active {
+  background: var(--overlay-active);
+  font-weight: 500;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item-danger:hover,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item-danger:hover {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  color: var(--error);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item > svg,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item > svg {
+  flex-shrink: 0;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item > .haru-scm-truncate,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-item > .haru-scm-truncate {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-ab,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-ab {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.86);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-tag,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-tag {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 1px 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.82);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-group-label,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-group-label {
+  flex-shrink: 0;
+  padding: 6px 8px 3px;
+  color: var(--text-faint);
+  font-size: calc(var(--font-3xs) * 0.82);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-create-row,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-create-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-tools,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-divider,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-menu-divider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--border-subtle);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-mini-input,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-mini-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  outline: none;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-mini-input::placeholder,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-mini-input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-mini-input:focus,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-mini-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input, 8px);
+  background: color-mix(in srgb, var(--bg-card) 65%, transparent);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn-xs,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn-xs {
+  height: 28px;
+  padding: 0 10px;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn-primary,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn-primary {
+  border-color: transparent;
+  background: var(--accent-fill, var(--accent));
+  color: var(--accent-fill-fg, var(--accent-fg));
+  font-weight: 600;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn-primary:hover:not(:disabled),
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent-fill, var(--accent)) 88%, var(--text-main));
+  color: var(--accent-fill-fg, var(--accent-fg));
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-icon-btn,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-icon-btn:hover:not(:disabled),
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-icon-btn:hover:not(:disabled) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-scroll,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-branch-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 240px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-empty-inline,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu .haru-scm-empty-inline {
+  padding: 6px 8px;
+  color: var(--text-faint);
+  font-size: calc(var(--font-3xs) * 0.92);
+}
+
+/* Focus and reduced motion */
+
+.haru-scm-root aside.haru-scm-sidebar :is(button, input, a):focus-visible,
+.haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu :is(button, input, a):focus-visible,
+body > .haru-scm-popover-menu.haru-scm-sidebar-menu :is(button, input, a):focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-agent-shell .haru-scm-popover-menu.haru-scm-sidebar-menu *,
+  body > .haru-scm-popover-menu.haru-scm-sidebar-menu * {
+    transition: none !important;
+  }
+}

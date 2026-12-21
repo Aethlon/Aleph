@@ -1,0 +1,100 @@
+/* -- Home suggestions ------------------------------------------------------- */
+
+.haw-home-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+/* Scoped past new-session.css (loaded later, lower specificity) so the
+   suggestions keep a steady 0.75rem under the scope bar at every width. */
+.haw-home-compose .haw-home-suggestions {
+  margin-top: 0.75rem;
+}
+
+.haw-suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--text-main) 6%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background 0.13s ease-out,
+    border-color 0.13s ease-out,
+    color 0.13s ease-out;
+}
+
+/* The arrow marks each suggestion as an action (it seeds the composer), and
+   takes the full text colour on hover so the invitation reads at a glance. */
+.haw-suggestion-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: color 0.13s ease-out;
+}
+
+.haw-suggestion:hover .haw-suggestion-arrow {
+  color: var(--text-main);
+}
+
+.haw-suggestion:hover {
+  background: var(--overlay-hover);
+  border-color: color-mix(in srgb, var(--text-main) 11%, transparent);
+  color: var(--text-main);
+}
+
+.haw-suggestion:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.haw-conv-jump {
+  position: absolute;
+  bottom: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in srgb, var(--text-main) 9%, transparent);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  box-shadow: var(--dock-shadow);
+  cursor: pointer;
+  transition:
+    color 0.13s ease-out,
+    transform 0.13s ease-out;
+}
+
+.haw-conv-jump:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.haw-conv-jump:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+@container (max-width: 700px) {
+  .haw-review-changes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .haw-review-files {
+    max-height: 170px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}

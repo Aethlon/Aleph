@@ -1,0 +1,61 @@
+/* ── Shared window chrome ───────────────────────────────────────────── */
+
+/* Unified titlebar height (rem-based → scales with --font-size-base). */
+:root {
+  --titlebar-height: 2.75rem; /* 44px at 16px base */
+}
+
+.haru-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.haru-window-ctrl {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0.3125rem;
+  border-radius: var(--radius-button, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+.haru-window-ctrl:hover {
+  color: var(--text-main);
+  background: var(--bg-surface);
+}
+
+.haru-window-ctrl-close:hover {
+  background: var(--error);
+  color: #fff;
+}
+
+.haru-window-ctrl.compact {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
+}
+
+/* Maximized windows: shrink padding so content keeps its breathing room
+   (native titlebars disappear; our chrome is the only frame). */
+html[data-window-maximized='true'] .haru-titlebar,
+html[data-window-maximized='true'] .haru-selector-titlebar {
+  padding-left: 0.75rem;
+  padding-right: 0.5rem;
+}
+
+/* Short windows: tighten vertical chrome. */
+@media (max-height: 700px) {
+  :root {
+    --titlebar-height: 2.5rem;
+  }
+}

@@ -1,0 +1,91 @@
+/* Chat workspace dock — the IDE chat's Files and Server files surfaces. It
+   sits between the thread and the composer so the conversation stays mounted
+   and usable. The dock chrome is the shared `DockPanel`/`DockTabs`; this file
+   owns only the chat-side footprint and its surface overrides. Token-only. */
+
+.haru-chat-dock {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: clamp(200px, 36%, 300px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.haru-chat-dock > .haru-chat-dock-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--bg-base);
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+/* The tab row sits on the dock's own surface, not a second ladder step. */
+.haru-chat-dock .haru-workbench-tabstrip {
+  min-height: 2rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.haru-chat-dock-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.haru-chat-dock-close:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-chat-dock-empty {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.haru-chat-dock-empty strong {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 550;
+}
+
+.haru-chat-dock-empty span {
+  max-width: 34ch;
+  font-size: var(--font-xs);
+  line-height: 1.55;
+}
+
+/* The dock toggle lives in the chat header, so its selected state is owned by
+   the chat dock stylesheet rather than the shell's shared chrome rules. */
+.haru-chat-action.is-active {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.haru-chat-action.is-active:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+
+@media (max-height: 640px) {
+  .haru-chat-dock {
+    height: clamp(170px, 34%, 240px);
+  }
+}

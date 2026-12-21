@@ -1,0 +1,159 @@
+/* List/canvas switch and canvas stage layout.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* -- List / Canvas view --------------------------------------------------- */
+
+.haru-servers-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+}
+
+.haru-servers-view__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.13s ease-out, color 0.13s ease-out;
+}
+
+.haru-servers-view__btn:hover:not([aria-pressed='true']) {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-servers-view__btn[aria-pressed='true'] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-servers-view__btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-servers-canvas-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haru-servers-canvas-hint span {
+  flex: 1;
+  min-width: 0;
+}
+
+.haru-servers-canvas-hint button {
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-servers-canvas-hint button:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-servers-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.haru-servers-stage.is-canvas {
+  height: clamp(480px, calc(100vh - 260px), 760px);
+}
+
+.haru-servers-stage.is-canvas .haru-conncanvas {
+  height: 100%;
+}
+
+.haru-servers-stage.is-canvas .haru-servers-workspace {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  pointer-events: none;
+}
+
+.haru-servers-stage.is-canvas .haru-server-list {
+  display: none;
+}
+
+.haru-servers-stage.is-canvas .haru-server-detail {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 54px;
+  width: min(360px, calc(100% - 28px));
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-panel);
+  box-shadow: var(--elevation-modal);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.haru-servers-stage.is-canvas .haru-server-detail[data-empty] {
+  display: none;
+}
+
+.haru-servers-stage.is-canvas .haru-server-detail .haru-server-preview {
+  height: 100%;
+  max-height: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-servers-stage.is-canvas .haru-server-detail .haru-server-preview__head {
+  padding-right: 26px;
+}
+
+@media (max-width: 900px) {
+  .haru-servers-stage.is-canvas {
+    height: 560px;
+  }
+
+  .haru-servers-stage.is-canvas .haru-server-detail {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 54px;
+    width: auto;
+    max-height: 56%;
+  }
+}

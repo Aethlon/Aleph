@@ -1,0 +1,32 @@
+/* Breakpoint gutter glyphs (Monaco glyph-margin decorations).
+   Colors come exclusively from var(--*) theme tokens — mirrors the
+   blame-gutter.css precedent. Breakpoints take visual priority over
+   git-blame dots on shared lines (blame skips those runs — see
+   MonacoEditor.tsx applyBlame). */
+
+.haru-bp-glyph {
+  cursor: pointer;
+}
+
+/* Enabled: solid error-red dot */
+.haru-bp-glyph::before {
+  content: '';
+  position: absolute; /* positioned by monaco's margin overlay */
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: var(--error, #f87171);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--error, #f87171) 55%, transparent);
+}
+
+/* Disabled state modifier: hollow dot */
+.haru-bp-glyph-disabled::before {
+  background: transparent;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--error, #f87171) 75%, transparent);
+  box-shadow: none;
+}

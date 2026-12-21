@@ -1,0 +1,160 @@
+/* Server editor modal.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* -- Server editor -------------------------------------------------------- */
+
+.haru-server-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg-deep) 74%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.haru-server-modal {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  background: var(--bg-panel);
+  box-shadow: var(--dock-shadow);
+}
+
+.haru-server-modal > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.haru-server-modal h4 {
+  margin: 3px 0 0;
+  font-size: var(--font-md);
+  font-weight: 550;
+}
+
+.haru-server-modal__close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: var(--font-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.haru-server-modal__close:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-server-modal__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 10px;
+}
+
+.haru-server-modal__grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.haru-server-modal__grid label > span {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-modal__grid input:not([type='checkbox']) {
+  height: 31px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haru-server-modal__grid select {
+  height: 31px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haru-server-modal__wide {
+  grid-column: 1 / -1;
+}
+
+.haru-server-modal__grid input:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-server-modal__check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 7px !important;
+  padding-top: 16px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+.haru-server-modal__check input {
+  accent-color: var(--accent);
+}
+
+.haru-server-modal__auth {
+  display: flex;
+  gap: 2px;
+  margin: 11px 0;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+}
+
+.haru-server-modal__auth button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-server-modal__auth button[data-active] {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-server-modal__lead {
+  margin: 12px 0 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.55;
+}
+

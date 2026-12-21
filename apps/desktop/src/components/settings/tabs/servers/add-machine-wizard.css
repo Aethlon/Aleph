@@ -1,0 +1,419 @@
+/* Add-machine wizard, fields and review step.
+   Split from servers-tab.css; the entry stylesheet imports it in source order. */
+
+/* -- Add-machine wizard --------------------------------------------------- */
+
+.haru-server-modal {
+  width: min(560px, calc(100vw - 32px));
+  padding: 20px;
+}
+
+.haru-server-modal h4 {
+  font-size: var(--font-lg);
+  letter-spacing: -0.015em;
+}
+
+.haru-server-steps {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-base);
+}
+
+.haru-server-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+.haru-server-steps button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--overlay-hover);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.64);
+}
+
+.haru-server-steps button[data-active] {
+  background: var(--bg-panel);
+  color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--border-subtle);
+}
+
+.haru-server-steps button[data-active] span {
+  background: var(--text-main);
+  color: var(--bg-base);
+}
+
+.haru-server-steps button[data-done] {
+  color: var(--text-muted);
+}
+
+.haru-server-steps button[data-done] span {
+  background: var(--overlay-active);
+  color: var(--text-muted);
+}
+
+.haru-server-steps button:disabled {
+  cursor: default;
+}
+
+.haru-server-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.haru-server-wizard__intro {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.haru-server-wizard__note {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haru-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.haru-field > span {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: 500;
+}
+
+.haru-field > span em {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.haru-field input,
+.haru-field textarea,
+.haru-field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+}
+
+.haru-field input,
+.haru-field select {
+  height: 36px;
+  padding: 0 10px;
+}
+
+.haru-field textarea {
+  min-height: 92px;
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.haru-field input:focus,
+.haru-field textarea:focus,
+.haru-field select:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.haru-field small {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.55;
+}
+
+.haru-field small code {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.haru-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 10px;
+  align-items: start;
+}
+
+.haru-field--port {
+  max-width: 120px;
+}
+
+.haru-server-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-base);
+}
+
+.haru-server-target > span {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+}
+
+.haru-server-target code {
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-auth-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.haru-auth-choice button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-base);
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease-out, border-color 0.13s ease-out;
+}
+
+.haru-auth-choice button:hover {
+  background: var(--overlay-hover);
+}
+
+.haru-auth-choice button[data-active] {
+  border-color: color-mix(in srgb, var(--text-main) 30%, var(--border-subtle));
+  background: var(--overlay-hover);
+}
+
+.haru-auth-choice__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-input);
+  background: var(--overlay-active);
+  color: var(--text-muted);
+}
+
+.haru-auth-choice__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.haru-auth-choice__copy strong {
+  color: var(--text-main);
+  font-size: var(--font-xs);
+  font-weight: 550;
+}
+
+.haru-auth-choice__copy small {
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.45;
+}
+
+.haru-server-advanced {
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-base);
+}
+
+.haru-server-advanced summary {
+  padding: 9px 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+.haru-server-advanced[open] summary {
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.haru-server-advanced .haru-field {
+  padding-bottom: 10px;
+}
+
+.haru-server-review {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--border-subtle);
+}
+
+.haru-server-review > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--bg-base);
+}
+
+.haru-server-review > div > span {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.64);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haru-server-review > div > strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: var(--font-xs);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-server-review > div > code,
+.haru-server-review > div > small {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  text-overflow: ellipsis;
+}
+
+.haru-server-review > div > small {
+  white-space: normal;
+}
+
+.haru-server-modal > footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.haru-server-modal > footer .haru-servers-btn {
+  min-width: 84px;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .haru-field-row,
+  .haru-auth-choice,
+  .haru-server-review {
+    grid-template-columns: 1fr;
+  }
+
+  .haru-field--port {
+    max-width: none;
+  }
+}
+
+.haru-server-modal__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 12px 0 0;
+  color: var(--text-faint);
+  font-size: var(--font-3xs);
+  line-height: 1.5;
+}
+
+.haru-server-modal > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+@container (max-width: 900px) {
+  .haru-servers-workspace {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .haru-server-preview {
+    min-height: 0;
+  }
+}
+
+@container (max-width: 640px) {
+  .haru-servers-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .haru-server-list {
+    min-height: 0;
+  }
+
+  .haru-server-list__items {
+    max-height: 166px;
+  }
+  .haru-servers-head {
+    flex-direction: column;
+  }
+
+  .haru-servers-head-actions {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 720px) {
+  .haru-server-map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .haru-server-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+

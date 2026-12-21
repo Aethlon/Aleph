@@ -1,0 +1,923 @@
+/* Shared Aleph built-in themes.
+   Generated from HARU desktop's actual theme tokens:
+   apps/desktop/src/packages/ui/tokens/{foundation,aliases,themes}.css
+   Scoped to html[data-aleph-theme="<id>"] for the built-ins listed in
+   apps/desktop/src/lib/theme/themes.ts. Desktop's .theme-* classes and
+   local custom themes are intentionally untouched. */
+
+/* Shared derived desktop tokens (dark defaults; palettes and light groups override below). */
+html[data-aleph-theme] {
+  --ctx-bg: var(--bg-deep);
+  --ws-bg: var(--bg-deep);
+  --qr-plate: #ffffff;
+  --qr-ink: #111111;
+  --syntax-comment: var(--text-dim);
+  --syntax-keyword: var(--accent);
+  --syntax-string: var(--success);
+  --syntax-number: var(--warning);
+  --syntax-type: var(--accent-2);
+  --syntax-function: var(--info);
+  --sem-function: var(--info, #60a5fa);
+  --sem-method: color-mix(in srgb, var(--info, #60a5fa) 60%, var(--accent-2, #b5b0a8) 40%);
+  --sem-type: var(--accent-2, #b5b0a8);
+  --sem-parameter: color-mix(in srgb, var(--text-main, #f0ede8) 72%, var(--info, #60a5fa) 28%);
+  --sem-property: color-mix(in srgb, var(--text-main, #f0ede8) 76%, var(--success, #5ec490) 24%);
+  --sem-variable: var(--text-main, #f0ede8);
+  --sem-constant: var(--warning, #fbbf24);
+  --sem-namespace: color-mix(in srgb, var(--text-muted, #8a8880) 68%, var(--info, #60a5fa) 32%);
+  --sem-decorator: color-mix(in srgb, var(--accent, #E6E2DA) 50%, var(--warning, #fbbf24) 50%);
+  --sem-macro: color-mix(in srgb, var(--accent, #E6E2DA) 68%, var(--warning, #fbbf24) 32%);
+  --sem-modifier: var(--text-dim, #6f6c66);
+  --sem-operator: var(--text-muted, #8a8880);
+  --sem-library: color-mix(in srgb, var(--text-main, #f0ede8) 66%, var(--bg-base, #0d0d0b) 34%);
+  --border-subtle: color-mix(in srgb, var(--text-main) 6%, var(--bg-deep));
+  --elevation-raised: 0 2px 8px rgba(0,0,0,0.3);
+  --elevation-card: 0 10px 28px rgba(0, 0, 0, 0.24);
+  --elevation-modal: 0 8px 32px rgba(0,0,0,0.5);
+  --vanta-canvas-bg: var(--bg-deep);
+  --vanta-surface: var(--bg-surface);
+  --vanta-panel: var(--bg-panel);
+  --vanta-elevated: var(--bg-elevated);
+  --vanta-border: var(--border);
+  --vanta-text: var(--text-main);
+  --vanta-text-muted: var(--text-muted);
+  --vanta-text-faint: var(--text-dim);
+  --error: #f87171;
+  --warning: #fbbf24;
+  --success: #5ec490;
+  --info: #60a5fa;
+  --diff-added: color-mix(in srgb, var(--success) 14%, transparent);
+  --diff-added-strong: color-mix(in srgb, var(--success) 28%, transparent);
+  --diff-removed: color-mix(in srgb, var(--error) 14%, transparent);
+  --diff-removed-strong: color-mix(in srgb, var(--error) 28%, transparent);
+  --diff-modified: color-mix(in srgb, var(--info) 14%, transparent);
+  --diff-modified-strong: color-mix(in srgb, var(--info) 28%, transparent);
+  --editor-selection: color-mix(in srgb, var(--accent) 20%, var(--bg-base));
+  --editor-selection-idle: color-mix(in srgb, var(--text-main) 9%, var(--bg-base));
+  --editor-selection-edge: var(--accent);
+  --editor-occurrence: color-mix(in srgb, var(--accent) 11%, var(--bg-base));
+  --editor-occurrence-strong: color-mix(in srgb, var(--accent) 12%, var(--bg-base));
+  --editor-find-match: color-mix(in srgb, var(--warning) 25%, var(--bg-base));
+  --editor-find-active: color-mix(in srgb, var(--warning) 45%, var(--bg-base));
+  --editor-range-highlight: color-mix(in srgb, var(--accent) 6%, var(--bg-base));
+  --selection-fill: var(--editor-selection);
+  --lane-1: #3a3a44;
+  --lane-2: #5c5c66;
+  --lane-3: #9e9ea8;
+  --lane-4: #5c5c66;
+  --lane-5: #9e9ea8;
+  --term-bg: var(--bg-deep);
+  --term-tab-bg: var(--bg-surface);
+  --term-input-bg: var(--bg-surface);
+  --term-dropdown-bg: var(--bg-deep);
+  --sidebar-bg: var(--bg-deep);
+  --sidebar-rail-bg: var(--bg-deep);
+  --overlay-hover: color-mix(in srgb, var(--text-main) 5%, transparent);
+  --overlay-active: color-mix(in srgb, var(--text-main) 9%, transparent);
+  --overlay-pressed: color-mix(in srgb, var(--text-main) 13%, transparent);
+  --dock-ring: 0 0 0 0.5px color-mix(in srgb, var(--text-main) 7%, transparent);
+  --dock-shadow: var(--dock-ring), 0 -0.5px 0 color-mix(in srgb, var(--text-main) 3%, transparent), 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 18px rgba(0, 0, 0, 0.16);
+  --kbd-chip-bg: color-mix(in srgb, var(--text-main) 7%, transparent);
+  --glyph-keep: 90%;
+  --glyph-shift-to: #ffffff;
+  --surface-window: var(--bg-deep);
+  --surface-canvas: var(--bg-base);
+  --surface-panel: var(--bg-surface);
+  --surface-raised: var(--bg-panel);
+  --surface-card: var(--bg-card);
+  --surface-overlay: var(--bg-elevated);
+  --surface-hover: var(--bg-hover);
+  --surface-active: var(--bg-active);
+  --ink-primary: var(--text-main);
+  --ink-secondary: var(--text-muted);
+  --ink-tertiary: var(--text-tertiary);
+  --ink-muted: var(--text-dim);
+  --ink-faint: var(--text-faint);
+  --stroke-hairline: var(--border-subtle);
+  --stroke-default: var(--border);
+  --stroke-strong: var(--border-strong);
+  --wash-hover: var(--overlay-hover);
+  --wash-active: var(--overlay-active);
+  --wash-pressed: var(--overlay-pressed);
+  --accent-fill: var(--accent);
+  --accent-fill-fg: var(--accent-fg);
+  --state-error: var(--error);
+  --state-warning: var(--warning);
+  --state-success: var(--success);
+  --state-info: var(--info);
+}
+
+/* HARU — the Tauri desktop app's default warm-black palette (Inter + JetBrains
+   Mono, hairline warm borders, lichen-green accent). */
+html[data-aleph-theme="haru"] {
+  --bg-deep: #0D0D0B;
+  --bg-base: #0D0D0B;
+  --bg-surface: #141412;
+  --bg-panel: #1A1A18;
+  --bg-card: #161614;
+  --bg-elevated: #1E1E1C;
+  --bg-hover: #1B1B19;
+  --bg-active: #232320;
+  --text-main: #F0EDE8;
+  --text-muted: #B5B0A8;
+  --text-tertiary: #9E9C94;
+  --text-dim: #8A8880;
+  --text-faint: #6F6C66;
+  --accent: #E6E2DA;
+  --accent-fg: #111110;
+  --accent-2: #B5B0A8;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #232320;
+  --border-strong: #2B2B28;
+  --error: #F0958A;
+  --warning: #F2C879;
+  --success: #A9C99B;
+  --info: #9CC0E8;
+}
+
+/* Linear — dark monochrome (matches the aleph.aethlon.xyz landing) */
+html[data-aleph-theme="linear"] {
+  --bg-deep: #07070A;
+  --bg-base: #050505;
+  --bg-surface: #0B0B0F;
+  --bg-panel: #0B0B0F;
+  --bg-card: #0B0B0F;
+  --bg-elevated: #111117;
+  --bg-hover: #111117;
+  --bg-active: #17171F;
+  --text-main: #F4F4F2;
+  --text-muted: #8B8B93;
+  --text-tertiary: #7C7C85;
+  --text-dim: #6A6A73;
+  --text-faint: #55555D;
+  --accent: #5B76FF;
+  --accent-fg: #FFFFFF;
+  --accent-2: #9DB0FF;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --success: #5EC490;
+  --info: #5B76FF;
+}
+
+/* Ashen — dark (dark) */
+html[data-aleph-theme="dark"] {
+  --bg-deep: #0E1114;
+  --bg-base: #12161A;
+  --bg-surface: #171C21;
+  --bg-panel: #1D2329;
+  --bg-card: #232A31;
+  --bg-elevated: #283039;
+  --bg-hover: #2D363F;
+  --bg-active: #34404B;
+  --text-main: #E8EDF2;
+  --text-muted: #B0BAC5;
+  --text-tertiary: #8B97A4;
+  --text-dim: #6F7C8A;
+  --text-faint: #56626F;
+  --accent: #DCE3E8;
+  --accent-fg: #0E1114;
+  --accent-2: #C2B8A8;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #28313A;
+  --border-strong: #38434E;
+}
+
+/* Porcelain — light (light) */
+html[data-aleph-theme="light"] {
+  --bg-deep: #EEF1F3;
+  --bg-base: #F7F8F8;
+  --bg-surface: #FCFCFB;
+  --bg-panel: #F1F3F4;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #E8ECEE;
+  --bg-active: #DDE3E6;
+  --text-main: #182027;
+  --text-muted: #4E5A66;
+  --text-tertiary: #677582;
+  --text-dim: #818D99;
+  --text-faint: #96A2AD;
+  --accent: #267A5C;
+  --accent-fg: #FFFFFF;
+  --accent-2: #6B6459;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #DCE1E5;
+  --border-strong: #C7CFD5;
+  --error: #B42318;
+  --warning: #8A5A00;
+  --success: #177245;
+  --info: #1D4ED8;
+}
+
+/* Midnight Blue — midnight (dark) */
+html[data-aleph-theme="midnight"] {
+  --bg-deep: #0A0F1E;
+  --bg-base: #0F1526;
+  --bg-surface: #151E33;
+  --bg-panel: #1B2740;
+  --bg-card: #22304C;
+  --bg-elevated: #283A5C;
+  --bg-hover: #2D4264;
+  --bg-active: #354D75;
+  --text-main: #E9EEFA;
+  --text-muted: #B4C0D8;
+  --text-tertiary: #8E9BB8;
+  --text-dim: #6E7B99;
+  --text-faint: #53617C;
+  --accent: #85ABFF;
+  --accent-fg: #081124;
+  --accent-2: #C9BFAE;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #26334B;
+  --border-strong: #364866;
+}
+
+/* Crew — crew (dark) */
+html[data-aleph-theme="crew"] {
+  --bg-deep: #0A0A0B;
+  --bg-base: #0E0E10;
+  --bg-surface: #141416;
+  --bg-panel: #18181B;
+  --bg-card: #1C1C20;
+  --bg-elevated: #222227;
+  --bg-hover: #26262B;
+  --bg-active: #2E2E35;
+  --text-main: #F2F2F3;
+  --text-muted: #A1A1AA;
+  --text-tertiary: #8B8B94;
+  --text-dim: #71717A;
+  --text-faint: #52525B;
+  --accent: #7C93FF;
+  --accent-fg: #081124;
+  --accent-fill: #3D5AF1;
+  --accent-fill-fg: #FFFFFF;
+  --accent-2: #A9B59A;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #26262B;
+  --border-strong: #3A3A42;
+  --error: #F0958A;
+  --warning: #F2C879;
+  --success: #A9C99B;
+  --info: #9CC0E8;
+}
+
+/* Warm Sand — sand (light) */
+html[data-aleph-theme="sand"] {
+  --bg-deep: #F1EBDD;
+  --bg-base: #F8F3E7;
+  --bg-surface: #FEFBF2;
+  --bg-panel: #F2ECDF;
+  --bg-card: #FFFDF7;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #EAE1D0;
+  --bg-active: #DED3BE;
+  --text-main: #241F17;
+  --text-muted: #665D4E;
+  --text-tertiary: #7A6F5C;
+  --text-dim: #8E826C;
+  --text-faint: #A89A82;
+  --accent: #8A5A2B;
+  --accent-fg: #FFFFFF;
+  --accent-2: #6B6458;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #E4DAC8;
+  --border-strong: #D0C3AC;
+  --error: #A93226;
+  --warning: #8A5A00;
+  --success: #25724A;
+  --info: #2B5C9E;
+}
+
+/* Graphite — opencode-dark (dark) */
+html[data-aleph-theme="opencode-dark"] {
+  --bg-deep: #08090A;
+  --bg-base: #0E1012;
+  --bg-surface: #14171A;
+  --bg-panel: #1A1E22;
+  --bg-card: #20252A;
+  --bg-elevated: #262C32;
+  --bg-hover: #2B3239;
+  --bg-active: #333B44;
+  --text-main: #ECEEF0;
+  --text-muted: #B3B9C0;
+  --text-tertiary: #8C949D;
+  --text-dim: #6C747D;
+  --text-faint: #4F565E;
+  --accent: #7DA2F7;
+  --accent-fg: #07101F;
+  --accent-2: #B9C0C8;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #262D34;
+  --border-strong: #343D46;
+}
+
+/* Dracula — dracula (dark) */
+html[data-aleph-theme="dracula"] {
+  --bg-deep: #0B0D12;
+  --bg-base: #10131A;
+  --bg-surface: #161A24;
+  --bg-panel: #1D2230;
+  --bg-card: #242A3A;
+  --bg-elevated: #2B3245;
+  --bg-hover: #30384C;
+  --bg-active: #3A4358;
+  --text-main: #F3F1FA;
+  --text-muted: #B9B2D0;
+  --text-tertiary: #968FB5;
+  --text-dim: #777296;
+  --text-faint: #5C5877;
+  --accent: #C39BF9;
+  --accent-fg: #160A24;
+  --accent-2: #A8D8C0;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #2A3040;
+  --border-strong: #3A4256;
+}
+
+/* Nord — nord (dark) */
+html[data-aleph-theme="nord"] {
+  --bg-deep: #101419;
+  --bg-base: #151A20;
+  --bg-surface: #1A2028;
+  --bg-panel: #20272F;
+  --bg-card: #262E38;
+  --bg-elevated: #2C3540;
+  --bg-hover: #313B47;
+  --bg-active: #3A4553;
+  --text-main: #E9EEF4;
+  --text-muted: #B3C2D4;
+  --text-tertiary: #8FA3B8;
+  --text-dim: #6F8298;
+  --text-faint: #566A80;
+  --accent: #8FD0DF;
+  --accent-fg: #071519;
+  --accent-2: #A9B8C9;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #2A3440;
+  --border-strong: #394554;
+}
+
+/* Tokyo Night — tokyo-night (dark) */
+html[data-aleph-theme="tokyo-night"] {
+  --bg-deep: #05070F;
+  --bg-base: #0A0D19;
+  --bg-surface: #101425;
+  --bg-panel: #161B31;
+  --bg-card: #1C233D;
+  --bg-elevated: #232B49;
+  --bg-hover: #283152;
+  --bg-active: #303B60;
+  --text-main: #D5DCF7;
+  --text-muted: #A2AAD0;
+  --text-tertiary: #7F88B0;
+  --text-dim: #656D92;
+  --text-faint: #4D5576;
+  --accent: #8DB4FF;
+  --accent-fg: #081124;
+  --accent-2: #C0B7E0;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #252D4A;
+  --border-strong: #344063;
+}
+
+/* Catppuccin — catppuccin (dark) */
+html[data-aleph-theme="catppuccin"] {
+  --bg-deep: #080810;
+  --bg-base: #0D0D17;
+  --bg-surface: #13131F;
+  --bg-panel: #191929;
+  --bg-card: #202033;
+  --bg-elevated: #26263D;
+  --bg-hover: #2C2C46;
+  --bg-active: #353552;
+  --text-main: #D9DEF7;
+  --text-muted: #B4B8D8;
+  --text-tertiary: #8E92B5;
+  --text-dim: #717596;
+  --text-faint: #565A78;
+  --accent: #D2ABFA;
+  --accent-fg: #1A0B2A;
+  --accent-2: #B7C6E1;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #242438;
+  --border-strong: #33334C;
+}
+
+/* Obsidian — obsidian (dark) */
+html[data-aleph-theme="obsidian"] {
+  --bg-deep: #000000;
+  --bg-base: #060608;
+  --bg-surface: #0C0C10;
+  --bg-panel: #121217;
+  --bg-card: #18181F;
+  --bg-elevated: #1E1E27;
+  --bg-hover: #242430;
+  --bg-active: #2C2C3A;
+  --text-main: #F4F4F8;
+  --text-muted: #B9B9C7;
+  --text-tertiary: #9595A5;
+  --text-dim: #747482;
+  --text-faint: #55555F;
+  --accent: #B27CF7;
+  --accent-fg: #150826;
+  --accent-2: #B5C0CA;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #20202A;
+  --border-strong: #2E2E3A;
+  --syntax-comment: #73737f;
+  --syntax-keyword: #7ee0b8;
+  --syntax-string: #7ddb9f;
+  --syntax-number: #ffd166;
+  --syntax-type: #b6b9c6;
+  --syntax-function: #8ab4ff;
+}
+
+/* Rose Pine — rose-pine (dark) */
+html[data-aleph-theme="rose-pine"] {
+  --bg-deep: #08070E;
+  --bg-base: #0D0C15;
+  --bg-surface: #13111D;
+  --bg-panel: #191725;
+  --bg-card: #201D2E;
+  --bg-elevated: #262238;
+  --bg-hover: #2C2742;
+  --bg-active: #36304F;
+  --text-main: #EAE6F8;
+  --text-muted: #C0B9DC;
+  --text-tertiary: #9C95BB;
+  --text-dim: #7C7598;
+  --text-faint: #60597A;
+  --accent: #CBA7ED;
+  --accent-fg: #1B0C2A;
+  --accent-2: #D1B6A6;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #2A243A;
+  --border-strong: #3A3250;
+}
+
+/* GitHub Dark — github-dark (dark) */
+html[data-aleph-theme="github-dark"] {
+  --bg-deep: #010409;
+  --bg-base: #0A0D12;
+  --bg-surface: #0F141A;
+  --bg-panel: #151B22;
+  --bg-card: #1B232C;
+  --bg-elevated: #212B35;
+  --bg-hover: #26303B;
+  --bg-active: #2F3B48;
+  --text-main: #E6EDF3;
+  --text-muted: #B1BAC4;
+  --text-tertiary: #8B949E;
+  --text-dim: #6E7681;
+  --text-faint: #525A64;
+  --accent: #6CB6FF;
+  --accent-fg: #06121F;
+  --accent-2: #A6B1BC;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #262F3A;
+  --border-strong: #36414D;
+}
+
+/* Paper — opencode-light (light) */
+html[data-aleph-theme="opencode-light"] {
+  --bg-deep: #F6F7F8;
+  --bg-base: #FBFBFB;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #F2F3F4;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #EAECEE;
+  --bg-active: #E0E3E6;
+  --text-main: #15181B;
+  --text-muted: #4D5359;
+  --text-tertiary: #646B72;
+  --text-dim: #7C858E;
+  --text-faint: #98A1AA;
+  --accent: #2563EB;
+  --accent-fg: #FFFFFF;
+  --accent-2: #5B6470;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #E1E4E7;
+  --border-strong: #CDD2D7;
+  --error: #C0352B;
+  --warning: #8B5E00;
+  --success: #147A4B;
+  --info: #1A63C8;
+}
+
+/* Nord Light — nord-light (light) */
+html[data-aleph-theme="nord-light"] {
+  --bg-deep: #E1E6EE;
+  --bg-base: #E9EDF4;
+  --bg-surface: #F1F4F8;
+  --bg-panel: #E6EAF1;
+  --bg-card: #F8FAFC;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #DDE3EB;
+  --bg-active: #D3DAE4;
+  --text-main: #26303D;
+  --text-muted: #4E5D70;
+  --text-tertiary: #5C6D82;
+  --text-dim: #748496;
+  --text-faint: #8898AA;
+  --accent: #3E6A95;
+  --accent-fg: #FFFFFF;
+  --accent-2: #4F6F8E;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #CFD7E1;
+  --border-strong: #BCC7D4;
+  --error: #B23A48;
+  --warning: #8A5A00;
+  --success: #27704F;
+  --info: #3B6EA5;
+}
+
+/* Solarized — solarized-light (light) */
+html[data-aleph-theme="solarized-light"] {
+  --bg-deep: #EAE3CE;
+  --bg-base: #F5EFDC;
+  --bg-surface: #FBF6E6;
+  --bg-panel: #F0E9D6;
+  --bg-card: #FDF9EE;
+  --bg-elevated: #FFFDF7;
+  --bg-hover: #E6DEC9;
+  --bg-active: #DAD0B8;
+  --text-main: #3D5259;
+  --text-muted: #55696D;
+  --text-tertiary: #687A7D;
+  --text-dim: #748382;
+  --text-faint: #8A9693;
+  --accent: #C22D76;
+  --accent-fg: #FFFFFF;
+  --accent-2: #5E7275;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #DCD3BE;
+  --border-strong: #C9BEA5;
+  --error: #B52B27;
+  --warning: #876500;
+  --success: #5F7000;
+  --info: #1F6F9E;
+}
+
+/* GitHub Light — github-light (light) */
+html[data-aleph-theme="github-light"] {
+  --bg-deep: #EFF2F5;
+  --bg-base: #F6F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #EEF1F4;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #E7EBEF;
+  --bg-active: #DCE2E8;
+  --text-main: #1F2328;
+  --text-muted: #4B535C;
+  --text-tertiary: #626A73;
+  --text-dim: #7E8790;
+  --text-faint: #98A0A8;
+  --accent: #0969DA;
+  --accent-fg: #FFFFFF;
+  --accent-2: #59636E;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #D8DEE4;
+  --border-strong: #C4CCD4;
+  --error: #CF222E;
+  --warning: #9A6700;
+  --success: #1A7F37;
+  --info: #0969DA;
+}
+
+/* Catppuccin Latte — catppuccin-latte (light) */
+html[data-aleph-theme="catppuccin-latte"] {
+  --bg-deep: #E4E7F0;
+  --bg-base: #EDEFF6;
+  --bg-surface: #F4F5FA;
+  --bg-panel: #E8EBF3;
+  --bg-card: #FAFBFE;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #DFE2EC;
+  --bg-active: #D4D8E5;
+  --text-main: #3C4056;
+  --text-muted: #5E637D;
+  --text-tertiary: #6A6F88;
+  --text-dim: #82879E;
+  --text-faint: #9498A9;
+  --accent: #7A30D8;
+  --accent-fg: #FFFFFF;
+  --accent-2: #6E7590;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #D6DAE6;
+  --border-strong: #C2C7D6;
+  --error: #C42B3A;
+  --warning: #8A6500;
+  --success: #277044;
+  --info: #1E5FBF;
+}
+
+/* Tokyo Day — tokyo-day (light) */
+html[data-aleph-theme="tokyo-day"] {
+  --bg-deep: #DDE0E8;
+  --bg-base: #E8EAF0;
+  --bg-surface: #F1F2F6;
+  --bg-panel: #E2E5EC;
+  --bg-card: #F8F9FB;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #D9DCE4;
+  --bg-active: #CED2DC;
+  --text-main: #274690;
+  --text-muted: #445FA0;
+  --text-tertiary: #6073A5;
+  --text-dim: #6B7AA3;
+  --text-faint: #8591B0;
+  --accent: #2E5AA8;
+  --accent-fg: #FFFFFF;
+  --accent-2: #4C608F;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #CCD1DC;
+  --border-strong: #B8BFCE;
+  --error: #B3263A;
+  --warning: #8A5D00;
+  --success: #196B4A;
+  --info: #2F5AA8;
+}
+
+/* Rose Pine Dawn — rose-pine-dawn (light) */
+html[data-aleph-theme="rose-pine-dawn"] {
+  --bg-deep: #EFE5DB;
+  --bg-base: #F7EEE5;
+  --bg-surface: #FCF5ED;
+  --bg-panel: #F0E7DD;
+  --bg-card: #FFF9F3;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #E8DDD2;
+  --bg-active: #DDD0C3;
+  --text-main: #4A4465;
+  --text-muted: #6B6580;
+  --text-tertiary: #736D87;
+  --text-dim: #857F94;
+  --text-faint: #9893A5;
+  --accent: #755B8D;
+  --accent-fg: #FFFFFF;
+  --accent-2: #7C7069;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #DDD0C2;
+  --border-strong: #C9BAA9;
+  --error: #B03A48;
+  --warning: #8A5A00;
+  --success: #2F7A5A;
+  --info: #3C6CA6;
+}
+
+/* Gruvbox — gruvbox-light (light) */
+html[data-aleph-theme="gruvbox-light"] {
+  --bg-deep: #E4D5B2;
+  --bg-base: #F0E6C8;
+  --bg-surface: #F7EFD9;
+  --bg-panel: #E9DDC0;
+  --bg-card: #FBF4E4;
+  --bg-elevated: #FDF9F0;
+  --bg-hover: #E0D2B4;
+  --bg-active: #D4C4A2;
+  --text-main: #332F2B;
+  --text-muted: #544B43;
+  --text-tertiary: #6D6259;
+  --text-dim: #8A7D70;
+  --text-faint: #978A79;
+  --accent: #9C3300;
+  --accent-fg: #FFFFFF;
+  --accent-2: #5A5048;
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim: color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --border-accent: color-mix(in srgb, var(--accent) 26%, transparent);
+  --border: #D2C3A2;
+  --border-strong: #BFAF8E;
+  --error: #9D1C1C;
+  --warning: #8A5A00;
+  --success: #4F7000;
+  --info: #1F6A8A;
+}
+
+/* Light surfaces sit on paper, so the dark-theme shadow ramp reads as soot. */
+html[data-aleph-theme="light"],
+html[data-aleph-theme="sand"],
+html[data-aleph-theme="opencode-light"],
+html[data-aleph-theme="nord-light"],
+html[data-aleph-theme="solarized-light"],
+html[data-aleph-theme="github-light"],
+html[data-aleph-theme="catppuccin-latte"],
+html[data-aleph-theme="tokyo-day"],
+html[data-aleph-theme="rose-pine-dawn"],
+html[data-aleph-theme="gruvbox-light"] {
+  --elevation-raised: 0 2px 8px rgba(24, 32, 39, 0.07);
+  --elevation-card: 0 10px 28px rgba(24, 32, 39, 0.10);
+  --elevation-modal: 0 8px 32px rgba(24, 32, 39, 0.16);
+  --dock-shadow:
+    var(--dock-ring),
+    0 -0.5px 0 color-mix(in srgb, var(--text-main) 6%, transparent),
+    0 1px 2px rgba(24, 32, 39, 0.05),
+    0 6px 18px rgba(24, 32, 39, 0.07);
+}
+
+/* Light themes: invert the glyph pole. */
+html[data-aleph-theme="light"],
+html[data-aleph-theme="sand"],
+html[data-aleph-theme="opencode-light"],
+html[data-aleph-theme="nord-light"],
+html[data-aleph-theme="solarized-light"],
+html[data-aleph-theme="github-light"],
+html[data-aleph-theme="catppuccin-latte"],
+html[data-aleph-theme="tokyo-day"],
+html[data-aleph-theme="rose-pine-dawn"],
+html[data-aleph-theme="gruvbox-light"] {
+  --glyph-keep: 66%;
+  --glyph-shift-to: #000000;
+}
+
+/* Native control / scrollbar polarity for each built-in mode. */
+html[data-aleph-theme="haru"],
+html[data-aleph-theme="linear"],
+html[data-aleph-theme="dark"],
+html[data-aleph-theme="midnight"],
+html[data-aleph-theme="crew"],
+html[data-aleph-theme="opencode-dark"],
+html[data-aleph-theme="dracula"],
+html[data-aleph-theme="nord"],
+html[data-aleph-theme="tokyo-night"],
+html[data-aleph-theme="catppuccin"],
+html[data-aleph-theme="obsidian"],
+html[data-aleph-theme="rose-pine"],
+html[data-aleph-theme="github-dark"] {
+  color-scheme: dark;
+}
+
+html[data-aleph-theme="light"],
+html[data-aleph-theme="sand"],
+html[data-aleph-theme="opencode-light"],
+html[data-aleph-theme="nord-light"],
+html[data-aleph-theme="solarized-light"],
+html[data-aleph-theme="github-light"],
+html[data-aleph-theme="catppuccin-latte"],
+html[data-aleph-theme="tokyo-day"],
+html[data-aleph-theme="rose-pine-dawn"],
+html[data-aleph-theme="gruvbox-light"] {
+  color-scheme: light;
+}

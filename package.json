@@ -1,0 +1,18 @@
+{
+  "name": "haru",
+  "private": true,
+  "description": "HARU workspace entry points. The desktop app lives in apps/desktop (React UI) and apps/desktop/src-tauri (Tauri/Rust), with reusable Rust crates in crates/.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/tauri.mjs dev",
+    "build": "node scripts/tauri.mjs build",
+    "build:app": "node scripts/tauri.mjs build --no-bundle",
+    "lint": "npm --prefix apps/desktop run lint",
+    "test": "npm --prefix apps/desktop run test",
+    "build:web": "npm --prefix apps/desktop run build",
+    "check:rust": "cargo check -p haru",
+    "test:rust": "cargo test -p haru --lib"
+  }
+}

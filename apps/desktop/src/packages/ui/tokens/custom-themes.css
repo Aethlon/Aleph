@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM THEMES
+   applyCustomTheme() (lib/theme/themes.ts) writes exactly 8 tokens
+   as INLINE styles on <html> — --bg-deep, --bg-base, --bg-surface,
+   --bg-card, --accent, --text-main, --text-muted, --border — and
+   then adds .theme-custom-dark / .theme-custom-light. Inline values
+   outrank any stylesheet rule, so these two blocks must NOT
+   redeclare those 8; they derive the remaining ~90 tokens from them
+   with the same color-mix() ladder the built-in palettes use.
+
+   Every mix is "text-main over bg-base" or "border over bg-base", so
+   the SAME derivations are correct for both flavors: a light theme's
+   --text-main is dark, so its hover/active/dim ramps darken. Only
+   shadow alpha differs per flavor and lives in the flavor blocks.
+   ═══════════════════════════════════════════════════════════════ */
+
+.theme-custom-dark,
+.theme-custom-light {
+  /* Surface ladder — depth from lightness steps, never borders. */
+  --bg-panel:   var(--bg-surface);
+  --bg-elevated: color-mix(in srgb, var(--bg-card) 70%, var(--bg-surface));
+  --bg-hover:   color-mix(in srgb, var(--text-main) 5%,  var(--bg-base));
+  --bg-active:  color-mix(in srgb, var(--text-main) 10%, var(--bg-base));
+
+  --ctx-bg: var(--bg-deep);
+  --ws-bg:  var(--bg-deep);
+
+  /* Terminal + sidebar track the deepest surface. */
+  --term-bg: var(--bg-deep);
+  --term-tab-bg: var(--bg-surface);
+  --term-input-bg: var(--bg-surface);
+  --term-dropdown-bg: var(--bg-deep);
+  --sidebar-bg: var(--bg-deep);
+  --sidebar-rail-bg: var(--bg-deep);
+
+  /* Typographic tones — dimmer as it recedes from --text-main. */
+  --text-tertiary: color-mix(in srgb, var(--text-main) 72%, var(--bg-base));
+  --text-dim:      color-mix(in srgb, var(--text-main) 56%, var(--bg-base));
+  --text-faint:    color-mix(in srgb, var(--text-main) 38%, var(--bg-base));
+
+  /* Borders — 1px hairlines lifted off the user-chosen --border. */
+  --border-strong: color-mix(in srgb, var(--border) 55%, var(--text-main));
+  --border-subtle: color-mix(in srgb, var(--border) 55%, var(--bg-base));
+  --border-accent: color-mix(in srgb, var(--accent) 25%, transparent);
+
+  /* Accent family — one hue, five intensities. */
+  --accent-color: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-purple-dim: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-purple-glow: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-dim:  color-mix(in srgb, var(--accent) 4%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  /* QR plates stay light-on-dark for scanner contrast. */
+  --qr-plate: #ffffff;
+  --qr-ink: #111111;
+  --accent-2: var(--text-muted);
+
+  /* Syntax layer — same mapping monacoSetup.ts / syntax.css expect. */
+  --syntax-comment: var(--text-dim);
+  --syntax-keyword: var(--accent);
+  --syntax-string: var(--success);
+  --syntax-number: var(--warning);
+  --syntax-type: var(--accent-2);
+  --syntax-function: var(--info);
+
+  /* Agent-lane ladder — off --text-main so it inverts with the theme
+     (the :root lane greys are dark-only and vanish on light themes). */
+  --lane-1: color-mix(in srgb, var(--text-main) 18%, var(--bg-base));
+  --lane-2: color-mix(in srgb, var(--text-main) 30%, var(--bg-base));
+  --lane-3: color-mix(in srgb, var(--text-main) 45%, var(--bg-base));
+  --lane-4: color-mix(in srgb, var(--text-main) 60%, var(--bg-base));
+  --lane-5: color-mix(in srgb, var(--text-main) 78%, var(--bg-base));
+
+  /* Alpha overlays — the borderless hover/active/pressed washes. */
+  --overlay-hover:   color-mix(in srgb, var(--text-main) 5%,  transparent);
+  --overlay-active:  color-mix(in srgb, var(--text-main) 9%,  transparent);
+  --overlay-pressed: color-mix(in srgb, var(--text-main) 13%, transparent);
+  --dock-ring: 0 0 0 0.5px color-mix(in srgb, var(--text-main) 7%, transparent);
+  --kbd-chip-bg: color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.theme-custom-dark {
+  --elevation-raised: 0 2px 8px rgba(0,0,0,0.4);
+  --elevation-modal: 0 8px 32px rgba(0,0,0,0.6);
+  --dock-shadow:
+    var(--dock-ring),
+    0 -0.5px 0 color-mix(in srgb, var(--text-main) 3%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.theme-custom-light {
+  --elevation-raised: 0 2px 8px rgba(0,0,0,0.06);
+  --elevation-modal: 0 8px 32px rgba(0,0,0,0.12);
+  --dock-shadow:
+    var(--dock-ring),
+    0 -0.5px 0 color-mix(in srgb, var(--text-main) 6%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 6px 18px rgba(0, 0, 0, 0.07);
+}

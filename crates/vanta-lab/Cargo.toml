@@ -1,0 +1,36 @@
+[package]
+name = "vanta-lab"
+version = "0.1.0"
+edition = "2021"
+description = "VANTA cross-crate experiments and falsification benchmarks. Not linked into the app."
+license = "MIT"
+publish = false
+
+[dependencies]
+vanta-core = { path = "../vanta-core" }
+vanta-parser = { path = "../vanta-parser" }
+vanta-incremental = { path = "../vanta-incremental" }
+vanta-index = { path = "../vanta-index" }
+vanta-query = { path = "../vanta-query" }
+vanta-world = { path = "../vanta-world" }
+serde_json = "1"
+
+# The falsification harness replays the legacy transitive-impact walk, so it
+# needs the same SQLite driver the app uses.
+rusqlite = { version = "0.31.0", features = ["bundled", "bundled-full"] }
+
+[[example]]
+name = "naive_vs_delta"
+path = "examples/naive_vs_delta.rs"
+
+[[example]]
+name = "vanta_bench"
+path = "examples/vanta_bench.rs"
+
+[[example]]
+name = "large_repo_sim"
+path = "examples/large_repo_sim.rs"
+
+[[example]]
+name = "measure_real"
+path = "examples/measure_real.rs"

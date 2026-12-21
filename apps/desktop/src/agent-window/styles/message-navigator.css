@@ -1,0 +1,194 @@
+/* -- Message navigator / hover preview -------------------------------- */
+
+.haw-conv-chat {
+  position: relative;
+}
+
+.haw-chat-minimap {
+  position: absolute;
+  /* Bottom inset tracks the tightened composer dock (conversation.css);
+     the preview card below sizes to the wider transcript measure. */
+  inset: 74px 2px 124px auto;
+  z-index: 36;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.haw-chat-minimap-bars {
+  display: flex;
+  max-height: 100%;
+  flex-direction: column;
+  padding: 4px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.haw-chat-minimap-bar {
+  display: grid;
+  flex: 0 0 14px;
+  width: 34px;
+  padding: 0 5px 0 2px;
+  align-items: center;
+  justify-items: end;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.haw-chat-minimap-bar::after {
+  content: '';
+  width: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-muted);
+  opacity: 0.5;
+  transition: width 200ms cubic-bezier(0.2, 0.8, 0.2, 1), height 160ms ease, opacity 160ms ease, background-color 160ms ease;
+}
+
+/* The current message is only emphasized while the navigator is hovered or
+   focused - otherwise every bar stays a quiet tick. */
+.haw-chat-minimap:hover .haw-chat-minimap-bar[data-distance='2']::after,
+.haw-chat-minimap:focus-within .haw-chat-minimap-bar[data-distance='2']::after {
+  width: 10px;
+}
+
+.haw-chat-minimap:hover .haw-chat-minimap-bar[data-distance='1']::after,
+.haw-chat-minimap:focus-within .haw-chat-minimap-bar[data-distance='1']::after {
+  width: 16px;
+  opacity: 0.7;
+}
+
+.haw-chat-minimap:hover .haw-chat-minimap-bar[data-distance='0']::after,
+.haw-chat-minimap:focus-within .haw-chat-minimap-bar[data-distance='0']::after {
+  width: 26px;
+  height: 3px;
+  opacity: 1;
+  background: var(--text-main);
+}
+
+.haw-chat-minimap-bar:hover {
+  background: var(--overlay-hover);
+}
+
+.haw-chat-minimap-bar:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.haw-chat-minimap-preview {
+  position: fixed;
+  width: min(300px, 60vw);
+  max-height: min(160px, 44vh);
+  padding: 10px 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  box-shadow: var(--elevation-modal);
+  color: var(--text-main);
+  z-index: 120;
+  pointer-events: none;
+  transition: top 130ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: hawMinimapPreview 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haw-chat-minimap-bar::after,
+  .haw-chat-minimap-preview {
+    animation: none;
+    transition: none;
+  }
+}
+
+.haw-chat-minimap-title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.haw-chat-minimap-reply {
+  display: -webkit-box;
+  margin: 7px 0 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+@keyframes hawMinimapPreview {
+  from { opacity: 0; transform: translateX(6px) scale(0.98); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Tool approvals are window-level, not canvas-level: a run started from the hub
+   blocks on the same gate as one started from the composer. A right-side card
+   keeps the centered thread readable instead of covering its header. */
+.haw-approval-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 8.5rem;
+  z-index: 70;
+  width: min(420px, calc(100vw - 2rem));
+  max-height: calc(100vh - 10rem);
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.haw-approval-dock > * {
+  pointer-events: auto;
+}
+
+.haw-approval-dock .haru-approval-wrap,
+.haw-approval-dock .haru-item {
+  width: 100%;
+}
+
+.haw-approval-dock .haru-item {
+  box-shadow: var(--elevation-modal);
+}
+
+/* The card is narrow, so the three actions get their own row under the
+   sentence. Leaving them inline squeezed the content into a word column and
+   pushed "Always allow" under "Approve". */
+.haw-approval-dock .haru-confirmation {
+  flex-wrap: wrap;
+}
+
+.haw-approval-dock .haru-item-actions {
+  flex-basis: 100%;
+  margin-left: 0;
+  padding-top: 2px;
+  justify-content: flex-end;
+}
+
+.haw-approval-dock .haru-item-title {
+  font-size: var(--font-sm);
+  line-height: 1.45;
+}
+
+.haw-approval-dock .haru-item-description {
+  font-size: var(--font-xs);
+}
+
+.haw-approval-dock .haru-confirmation-action {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: var(--font-xs);
+}
+
+

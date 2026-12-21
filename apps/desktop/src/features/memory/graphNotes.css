@@ -1,0 +1,596 @@
+/* Graph notes — the collaboration surface between the person in the Graph
+   panel and the agent's `vanta op=graph_notes` tool.
+   Every colour is a theme token; only geometry, weights and timings are fixed.
+   The inspector is 300px wide in split view and a bottom sheet on narrow
+   panels, so this reads in one column at ~260px. */
+
+.haru-gn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--row-gap);
+  margin-top: 2px;
+  box-shadow: 0 -0.5px 0 color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.haru-graph-loadbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.haru-graph-loadbar > div {
+  width: 35%;
+  height: 100%;
+  background: var(--accent);
+  animation: haru-graph-load-sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes haru-graph-load-sweep {
+  0% {
+    transform: translateX(-105%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* -- Canvas surface ---------------------------------------------------------
+   The canvas is a place, not a blank div: a dot grid beneath cytoscape's
+   transparent core gives pan and zoom a fixed reference without drawing a
+   second graph. The pitch and offset are CSS variables written once per
+   animation frame by the viewport handler; the fallbacks are what the first
+   paint and a reduced-motion frame use. */
+.haru-graph-root {
+  flex: 1 1 0%;
+  width: 100%;
+  min-width: 0;
+}
+
+.haru-graph-canvas-wrap {
+  width: 100%;
+  min-width: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--accent) 4%, transparent),
+    transparent 70%
+  );
+}
+
+.haru-graph-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text-main) 14%, transparent) 1px,
+    transparent 1.3px
+  );
+  background-size: var(--graph-dot-size, 20px) var(--graph-dot-size, 20px);
+  background-position: var(--graph-dot-x, 0px) var(--graph-dot-y, 0px);
+  opacity: 0.28;
+}
+
+/* Obsidian-style bottom-right floating zoom & fit dock */
+.haru-graph-zoom-dock {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-panel) 84%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text-main) 9%, transparent),
+    var(--dock-shadow);
+}
+
+.haru-graph-zoom-dock .haru-memory-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+}
+
+.haru-graph-dock-sep {
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: color-mix(in srgb, var(--text-main) 10%, transparent);
+}
+
+/* Current zoom readout inline inside the Obsidian floating zoom dock */
+.haru-graph-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 22px;
+  padding: 0 5px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(var(--font-3xs) * 0.8);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.haru-graph-filled-dock {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-panel) 84%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text-main) 9%, transparent),
+    var(--dock-shadow);
+}
+
+/* Obsidian-style translucent Display & Forces settings card */
+.haru-graph-display-card {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 14;
+  width: 232px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--bg-panel) 90%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text-main) 10%, transparent),
+    var(--dock-shadow);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+
+.haru-graph-display-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.haru-graph-display-reset {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haru-graph-display-reset:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-graph-display-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.haru-graph-display-toggle input {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.haru-graph-display-range {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+}
+
+.haru-graph-display-range > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.haru-graph-display-range > div span:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+}
+
+.haru-graph-display-range input[type='range'] {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Fullscreen is the same panel at the window's size. The inline height is
+   already 100%; the explicit background keeps the browser's black backdrop from
+   showing through a transparent theme. */
+.haru-graph-root:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haru-graph-dots {
+    background-position: 0 0;
+  }
+}
+
+.haru-gn-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.haru-gn-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--font-2xs);
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.haru-gn-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--font-3xs);
+  line-height: 1;
+}
+
+.haru-gn-link,
+.haru-gn-add {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color 0.12s ease-out,
+    background 0.12s ease-out,
+    border-color 0.12s ease-out;
+}
+
+.haru-gn-link {
+  margin-left: auto;
+}
+
+.haru-gn-add {
+  border-color: color-mix(in srgb, var(--text-main) 12%, transparent);
+  color: var(--text-dim);
+}
+
+.haru-gn-link:hover,
+.haru-gn-add:hover {
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.haru-gn-add[aria-expanded='true'] {
+  color: var(--accent);
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.haru-gn-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: var(--row-radius);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.haru-gn-kinds {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.haru-gn-kinds button {
+  border: 1px solid color-mix(in srgb, var(--text-main) 10%, transparent);
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.03em;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    color 0.12s ease-out,
+    border-color 0.12s ease-out,
+    background 0.12s ease-out;
+}
+
+.haru-gn-kinds button:hover {
+  color: var(--text-main);
+}
+
+.haru-gn-kinds button[data-active='true'] {
+  color: var(--accent);
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.haru-gn-kinds button[data-kind='risk'][data-active='true'] {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 45%, transparent);
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+}
+
+.haru-gn-kinds button[data-kind='question'][data-active='true'] {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+}
+
+.haru-gn-input {
+  width: 100%;
+  min-height: 54px;
+  max-height: 180px;
+  resize: vertical;
+  border: 1px solid color-mix(in srgb, var(--text-main) 9%, transparent);
+  border-radius: var(--radius-input);
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  padding: 6px 7px;
+}
+
+.haru-gn-input::placeholder {
+  color: var(--text-faint);
+}
+
+.haru-gn-input:focus-visible {
+  outline: none;
+  border-color: var(--border-accent);
+}
+
+.haru-gn-compose-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.haru-gn-hint {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  line-height: 1.35;
+}
+
+.haru-gn-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border-accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background 0.12s ease-out,
+    opacity 0.12s ease-out;
+}
+
+.haru-gn-send:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.haru-gn-send:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.haru-gn-error {
+  color: var(--error);
+  font-size: var(--font-2xs);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.haru-gn-empty {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haru-gn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haru-gn-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 7px;
+  border-radius: var(--row-radius);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-main) 6%, transparent);
+}
+
+.haru-gn-note[data-status='resolved'] {
+  opacity: 0.62;
+}
+
+.haru-gn-note-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.haru-gn-author {
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+
+.haru-gn-author[data-author='agent'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.haru-gn-kind {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.haru-gn-note[data-kind='risk'] .haru-gn-kind {
+  color: var(--error);
+}
+
+.haru-gn-note[data-kind='question'] .haru-gn-kind {
+  color: var(--warning);
+}
+
+.haru-gn-note[data-kind='plan'] .haru-gn-kind {
+  color: var(--accent);
+}
+
+.haru-gn-resolved {
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--success);
+}
+
+.haru-gn-spacer {
+  flex: 1;
+}
+
+.haru-gn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition:
+    color 0.12s ease-out,
+    background 0.12s ease-out;
+}
+
+.haru-gn-icon:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.haru-gn-body {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-gn-note-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  color: var(--text-faint);
+}
+
+.haru-gn-note-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.haru-gn-note-actions button:hover {
+  color: var(--text-main);
+}
+
+.haru-gn-note-actions .haru-gn-danger:hover {
+  color: var(--error);
+}
+
+.haru-gn-age {
+  margin-right: auto;
+}

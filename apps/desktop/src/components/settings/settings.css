@@ -1,0 +1,363 @@
+/* Full-page settings.
+ *
+ * One fixed rail for the task-grouped section list and one fluid detail pane.
+ * The rail is a darker surface; the detail is the app canvas. A single
+ * hairline separates them, the page bar is the only header, and the content
+ * column is centred at a comfortable reading measure. No cards around the
+ * page, no second navigation strip.
+ */
+
+.haru-settings-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+/* -- Rail ---------------------------------------------------------------- */
+
+.haru-settings-rail {
+  width: 236px;
+  flex: 0 0 236px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 9px 11px;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.haru-settings-rail-top {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 1px;
+  flex-shrink: 0;
+}
+
+.haru-settings-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: auto;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+  transition: background 0.13s ease-out, color 0.13s ease-out;
+}
+.haru-settings-back:hover { background: var(--overlay-hover); color: var(--text-main); }
+.haru-settings-back:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-settings-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 6px 0;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--bg-base) 62%, transparent);
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+.haru-settings-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+}
+.haru-settings-search input::placeholder { color: var(--text-faint); }
+.haru-settings-search:focus-within {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.haru-settings-nav {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 3px 0 10px;
+  border: none;
+  border-right: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-settings-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.haru-settings-nav-group-label {
+  padding: 6px 9px 5px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.haru-settings-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.13s ease-out, color 0.13s ease-out;
+}
+.haru-settings-nav-item:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+.haru-settings-nav-item.active {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+.haru-settings-nav-item:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.haru-settings-nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-settings-nav-empty {
+  overflow-wrap: anywhere;
+  padding: 8px 8px 10px;
+  color: var(--text-dim);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+}
+
+/* -- Detail -------------------------------------------------------------- */
+
+.haru-settings-detail {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.haru-settings-pagebar {
+  flex-shrink: 0;
+  height: 52px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--bg-base) 94%, var(--bg-deep));
+  user-select: none;
+}
+
+.haru-settings-pagebar-rule {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.haru-settings-pagebar-inner {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.haru-settings-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.haru-settings-heading-root {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  font-weight: 500;
+}
+
+.haru-settings-heading-sep {
+  flex-shrink: 0;
+  color: var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-settings-page-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--font-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-main);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-settings-pagebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.haru-settings-detail-inner {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(20px, 2.6vw, 32px) clamp(20px, 3vw, 36px) 72px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Embedded in the agent work area: fills the canvas, no second window bar. */
+.haru-settings-screen.is-embedded {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--bg-base);
+}
+
+/* Let wide controls take their own line before the description gets squeezed. */
+.haru-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 13px 0;
+}
+.haru-setting-row + .haru-setting-row {
+  border-top: 1px solid var(--border-subtle);
+}
+.haru-setting-copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.haru-setting-control {
+  min-width: 0;
+  max-width: 100%;
+}
+.haru-setting-row.is-stacked > * { flex: 0 0 100%; }
+.haru-setting-switch { min-width: 5em; justify-content: center; }
+
+/* -- Shared control focus states ----------------------------------------- */
+
+.haru-setting-ghost:focus-visible,
+.haru-setting-switch:focus-visible,
+.haru-setting-segment:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.haru-setting-number-input:focus-visible {
+  border-radius: 3px;
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* -- Section error ------------------------------------------------------- */
+
+.haru-settings-tab-error {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--error) 30%, var(--border-subtle));
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--error) 6%, var(--bg-surface));
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+}
+.haru-settings-tab-error strong { color: var(--text-main); font-weight: 500; }
+.haru-settings-tab-error span {
+  color: var(--error);
+  font-size: var(--font-2xs);
+  line-height: 1.5;
+  word-break: break-word;
+}
+.haru-settings-tab-error button {
+  align-self: flex-start;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+

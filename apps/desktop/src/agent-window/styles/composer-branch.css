@@ -1,0 +1,160 @@
+/* -- Composer polish + branch scope --------------------------------------- */
+.haw-composer-context {
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem 0;
+}
+
+.haw-composer-context .haw-project-chip {
+  height: 26px;
+  padding: 0 0.55rem;
+  border-radius: var(--radius-input);
+  font-size: var(--haw-fs-xs);
+}
+
+.haw-composer-pills {
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem 0;
+}
+
+.haw-composer-attachments {
+  padding: 0.45rem 0.9rem 0;
+}
+
+.haw-composer-input-wrap {
+  padding: 1.05rem 1.2rem 0.45rem;
+}
+
+.haw-composer-compact .haw-composer-input-wrap {
+  padding: 0.75rem 0.95rem 0.3rem;
+}
+
+.haw-composer-textarea {
+  min-height: 66px;
+  padding-top: 2px;
+  line-height: 1.58;
+}
+
+.haw-composer .haw-composer-footer {
+  padding: 0.35rem 0.65rem 0.55rem 0.75rem;
+  border-top: none;
+  background: transparent;
+}
+
+.haw-branch-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--haw-fs-xs);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.haw-branch-scope:hover {
+  color: var(--text-main);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+}
+
+.haw-branch-scope[data-active='true'] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-surface));
+}
+
+.haw-branch-scope.haw-static {
+  cursor: default;
+}
+
+.haw-branch-scope-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haw-branch-scope-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 320;
+  width: 276px;
+  padding: 6px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+  box-shadow: var(--dock-ring), var(--dock-shadow);
+}
+
+.haw-branch-scope-head {
+  padding: 5px 8px 7px;
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.haw-branch-scope-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.haw-branch-scope-option:hover,
+.haw-branch-scope-option[data-active='true'] {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haw-branch-scope-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.haw-branch-scope-option-text > span:first-child {
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  color: var(--text-main);
+}
+
+.haw-branch-scope-option-text > span:last-child {
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  color: var(--text-dim);
+}
+
+/* Untrusted workspace: same inline notice shape as the provider prompt, with
+   a one-click trust action so a send never dead-ends in a toast. */
+.haw-trust-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.haw-trust-notice .haw-mini-btn {
+  flex-shrink: 0;
+}
+

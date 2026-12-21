@@ -1,0 +1,398 @@
+/* Compact canonical thread transcript for the IDE chat. Quiet rows, one
+   scrolling body, and no second history. Token-only. */
+
+.haru-thread-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.haru-thread-scroll {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px var(--chat-gutter) 16px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.haru-thread-scroll:hover {
+  scrollbar-color: var(--border) transparent;
+}
+
+.haru-thread-state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 0;
+  padding: 24px var(--chat-gutter);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.55;
+}
+
+.haru-thread-state--error {
+  color: var(--error);
+}
+
+.haru-thread-state button {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-thread-state button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+
+.haru-thread-empty {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: auto 0;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.haru-thread-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-card);
+  background: var(--overlay-hover);
+  box-shadow: var(--dock-ring);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.haru-thread-empty strong {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 550;
+}
+
+.haru-thread-empty > span:not(.haru-thread-empty-icon) {
+  max-width: 280px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+.haru-thread-empty-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.haru-thread-empty-actions button {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-thread-empty-actions button:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-thread-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.haru-thread-examples button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.haru-thread-examples button:hover {
+  background: var(--overlay-active);
+  color: var(--text-main);
+}
+
+.haru-thread-examples button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Turns ───────────────────────────────────────────────────────────────── */
+
+/* Bounded-tail reveal: older turns are mounted on demand so a very long
+   thread paints a window, not its whole history. */
+.haru-thread-earlier {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-thread-earlier:hover {
+  background: var(--overlay-hover);
+  color: var(--text-main);
+}
+
+.haru-thread-earlier-count {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-thread-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.haru-thread-turn[data-role='user'] {
+  align-self: flex-end;
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: var(--radius-input);
+  background: var(--overlay-hover);
+}
+
+.haru-thread-turn[data-role='system'] {
+  color: var(--text-faint);
+}
+
+.haru-thread-turn-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.haru-thread-role {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.haru-thread-turn[data-role='assistant'] .haru-thread-role {
+  color: var(--text-muted);
+}
+
+.haru-thread-meta {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+}
+
+.haru-thread-meta.is-error {
+  color: var(--error);
+}
+
+.haru-thread-prose {
+  min-width: 0;
+  color: var(--assistant-text, var(--text-main));
+  font-family: var(--font-assistant, var(--font-sans));
+  font-size: var(--font-sm);
+  line-height: 1.65;
+}
+
+.haru-thread-plain {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.haru-thread-working {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+/* ── Queue / alerts / latest ─────────────────────────────────────────────── */
+
+.haru-thread-queue {
+  margin-top: 2px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--bg-panel);
+}
+
+.haru-thread-queue-head {
+  padding-bottom: 4px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--font-3xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.haru-thread-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.haru-thread-queue-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.haru-thread-queue-row button {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--font-3xs);
+  cursor: pointer;
+}
+
+.haru-thread-queue-row button:hover {
+  color: var(--error);
+}
+
+.haru-thread-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+  line-height: 1.45;
+}
+
+.haru-thread-alert > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.haru-thread-alert button {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--error);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-thread-unavailable {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 10px 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.haru-thread-unavailable > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.haru-thread-unavailable button {
+  border: none;
+  background: transparent;
+  color: var(--warning);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  cursor: pointer;
+}
+
+.haru-thread-latest {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-2xs);
+  box-shadow: var(--dock-shadow);
+  cursor: pointer;
+}
+
+.haru-thread-latest:hover {
+  color: var(--text-main);
+}
